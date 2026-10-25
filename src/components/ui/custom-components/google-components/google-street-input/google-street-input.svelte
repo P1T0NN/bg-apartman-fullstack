@@ -49,13 +49,23 @@
 		}
 	});
 
-	function selectSuggestion(suggestion: StreetSuggestion) {
+	function rememberAddress() {
 		previousAddress = {
 			city: context.inputValue('address.city'),
 			country: context.inputValue('address.country'),
 			postalCode: context.inputValue('address.postalCode')
 		};
+	}
+
+	function selectSuggestion(suggestion: StreetSuggestion) {
+		rememberAddress();
 		void search.select(suggestion);
+	}
+
+	function handleKeydown(event: KeyboardEvent) {
+		// Enter picks the active suggestion inside the search hook, so remember the address first.
+		if (event.key === 'Enter' && search.active >= 0) rememberAddress();
+		search.keydown(event, optionId);
 	}
 </script>
 
@@ -78,7 +88,7 @@
 		aria-busy={search.busy}
 		oninput={(event) => search.change(event.currentTarget.value)}
 		onClear={() => search.change('')}
-		onkeydown={(event) => search.keydown(event, optionId)}
+		onkeydown={handleKeydown}
 		onblur={search.close}
 	>
 		{#snippet dropdown()}

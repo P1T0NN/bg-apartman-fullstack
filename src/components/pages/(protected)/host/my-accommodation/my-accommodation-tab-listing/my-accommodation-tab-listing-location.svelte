@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import GoogleMap from '@/components/ui/custom-components/google-components/google-map/google-map.svelte';
 	import AccommodationTimeZone from '@/features/accommodations/components/accommodation-time-zone/accommodation-time-zone.svelte';
 	import { useAccommodationTimeZone } from '@/features/accommodations/hooks/useAccommodationTimeZone.svelte.js';
@@ -46,44 +47,47 @@
 	}
 
 	function locateAddress(key: string): Attachment<HTMLElement> {
-		return () => {
-			if (pinAddress === key) return;
+		return () =>
+			// Re-run only when the address key changes; clearing the pin and time zone writes
+			// form values this body reads, so tracking them would loop forever.
+			untrack(() => {
+				if (pinAddress === key) return;
 
-			context.setValue('latitude', undefined);
-			context.setValue('longitude', undefined);
-			pinAddress = '';
-			timeZone.clear();
-			mapStatus = 'idle';
-			if (!addressComplete) return;
+				context.setValue('latitude', undefined);
+				context.setValue('longitude', undefined);
+				pinAddress = '';
+				timeZone.clear();
+				mapStatus = 'idle';
+				if (!addressComplete) return;
 
-			mapStatus = 'searching';
-			const controller = new AbortController();
-			let cancelled = false;
-			const timeout = setTimeout(async () => {
-				try {
-					const result = await geocodeAccommodationAddress(address, controller.signal);
-					if (cancelled || pinAddress === key) return;
-					if (!result.position) {
-						mapStatus = 'noResult';
-						return;
+				mapStatus = 'searching';
+				const controller = new AbortController();
+				let cancelled = false;
+				const timeout = setTimeout(async () => {
+					try {
+						const result = await geocodeAccommodationAddress(address, controller.signal);
+						if (cancelled || pinAddress === key) return;
+						if (!result.position) {
+							mapStatus = 'noResult';
+							return;
+						}
+						// Store Google's English city and country ("Belgrade", "Serbia") so guest search finds it.
+						// Set it before the pin so the pin is keyed to the corrected address.
+						if (result.city) context.setValue('address.city', result.city);
+						if (result.countryCode)
+							context.setValue('address.country', getCountryName(result.countryCode));
+						setPosition(result.position);
+					} catch {
+						if (!cancelled) mapStatus = 'noResult';
 					}
-					// Store Google's English city and country ("Belgrade", "Serbia") so guest search finds it.
-					// Set it before the pin so the pin is keyed to the corrected address.
-					if (result.city) context.setValue('address.city', result.city);
-					if (result.countryCode)
-						context.setValue('address.country', getCountryName(result.countryCode));
-					setPosition(result.position);
-				} catch {
-					if (!cancelled) mapStatus = 'noResult';
-				}
-			}, 600);
+				}, 600);
 
-			return () => {
-				cancelled = true;
-				clearTimeout(timeout);
-				controller.abort();
-			};
-		};
+				return () => {
+					cancelled = true;
+					clearTimeout(timeout);
+					controller.abort();
+				};
+			});
 	}
 </script>
 
