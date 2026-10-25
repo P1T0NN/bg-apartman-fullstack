@@ -12,12 +12,12 @@
  * `static/logo/`) · DESCRIPTION · CURRENCY · WHATSAPP_NUMBER · ADDRESS · HOURS · INSTAGRAM_URL ·
  * PHONE · OG_IMAGE (replace the asset in `static/assets/`).
  */
-const WHATSAPP_NUMBER = '+1 555 555 0100';
+const WHATSAPP_NUMBER = 'To be added soon';
 
 export const COMPANY_DATA = {
 	NAME: 'BGApartman',
-	EMAIL: 'ognjen.tapuskovic@gmail.com',
-	RESEND_EMAIL: 'onboarding@resend.dev',
+	EMAIL: 'admin@bgapartman.com',
+	RESEND_EMAIL: 'info@bgapartman.com',
 	EMAIL_COPY: {
 		FOOTER_NOTICE: 'You are receiving this email because of activity on your account.',
 		IGNORE_NOTICE: 'If you did not request this email, you can safely ignore it.'
@@ -30,10 +30,10 @@ export const COMPANY_DATA = {
 	TIMEZONE: 'UTC',
 	WHATSAPP_NUMBER,
 	WHATSAPP_CONTACT_URL: `https://wa.me/${WHATSAPP_NUMBER}`,
-	INSTAGRAM_URL: 'https://www.instagram.com/companyname/',
+	INSTAGRAM_URL: 'https://www.instagram.com/bgapartman/',
 	/** Display phone, INCLUDING the country code — structured data strips the spaces to build
 	 *  the E.164 `telephone`, so the country must live here rather than in code. */
-	PHONE: '+1 555 555 0100',
+	PHONE: 'To be added soon',
 	OG_IMAGE: '/assets/og-image.png',
 	OG_IMAGE_WIDTH: 1200,
 	OG_IMAGE_HEIGHT: 630
