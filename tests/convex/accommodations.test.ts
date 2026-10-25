@@ -5,7 +5,7 @@ import actionRetrierTest from '@convex-dev/action-retrier/test';
 import aggregateTest from '@convex-dev/aggregate/test';
 import r2Test from '@convex-dev/r2/test';
 import rateLimiterTest from '@convex-dev/rate-limiter/test';
-import { expect, test, vi, beforeEach } from 'vitest';
+import { expect, test, vi, beforeEach, afterEach } from 'vitest';
 import { convexTest } from 'convex-test';
 import {
 	defineSchema,
@@ -27,6 +27,7 @@ import { reviewAggregate } from '../../src/convex/tables/reviews/aggregates/revi
 
 // CONFIG
 import * as accommodationConfig from '../../src/shared/features/accommodations/config.js';
+import { PAYMENTS_CONFIG } from '../../src/shared/features/payments/config.js';
 import {
 	ACCOMMODATION_CONFIG,
 	ACCOMMODATION_BILLING_PLANS
@@ -63,7 +64,16 @@ beforeEach(() => {
 	vi.spyOn(hostPayouts, 'getHostPayoutsEnabled').mockResolvedValue(true);
 });
 
+const defaultOnlinePayments = PAYMENTS_CONFIG.onlinePaymentsEnabled;
+/** Payout readiness is only required while online payments are on. */
+function setOnlinePayments(enabled: boolean) {
+	// SAFETY: `as const` only makes the config readonly in TypeScript; afterEach restores it.
+	(PAYMENTS_CONFIG as { onlinePaymentsEnabled: boolean }).onlinePaymentsEnabled = enabled;
+}
+afterEach(() => setOnlinePayments(defaultOnlinePayments));
+
 test('publication requires payout readiness independently of billing', () => {
+	setOnlinePayments(true);
 	const now = Date.now();
 	for (const billingPlanId of ['flat_fee', 'booking_fee', 'free'] as const) {
 		const listing = {
@@ -73,6 +83,10 @@ test('publication requires payout readiness independently of billing', () => {
 			billingPeriodEndsAt: now + 1000
 		};
 		expect(isAccommodationVisible(listing, false, now)).toBe(false);
+		setOnlinePayments(false);
+		expect(isAccommodationVisible(listing, false, now)).toBe(true);
+		expect(isAccommodationVisible({ ...listing, status: 'unpublished' }, false, now)).toBe(false);
+		setOnlinePayments(true);
 		expect(isAccommodationVisible(listing, true, now)).toBe(true);
 		expect(isAccommodationVisible({ ...listing, status: 'unpublished' }, true, now)).toBe(false);
 		expect(
@@ -256,6 +270,7 @@ const listing = {
 };
 
 test('billing plans control initial visibility and cannot be bypassed through listing edits', async () => {
+	setOnlinePayments(true);
 	const t = setup();
 	const host = t.withIdentity({ subject: 'host', tokenIdentifier: 'issuer|host' });
 	const stranger = t.withIdentity({ subject: 'stranger', tokenIdentifier: 'issuer|stranger' });
@@ -328,6 +343,18 @@ test('billing plans control initial visibility and cannot be bypassed through li
 	await expect(host.mutation(update, forgedPayoutUpdate)).rejects.toThrow();
 	await host.mutation(publish, { id: bookingId, status: 'published' });
 	expect(await detailQuery(bookingId)).toBeNull();
+	// Cash only: the same unready host's listing is public and searchable.
+	setOnlinePayments(false);
+	expect((await detailQuery(bookingId))?.status).toBe('published');
+	expect(
+		(
+			await t.query(
+				api.tables.accommodations.queries.fetchAccommodationsSearch.fetchAccommodationsSearch,
+				searchArgs
+			)
+		).items.map((item) => item._id)
+	).toEqual([bookingId]);
+	setOnlinePayments(true);
 	vi.mocked(hostPayouts.getHostPayoutsEnabled).mockResolvedValue(true);
 	const publicBookingFee = await detailQuery(bookingId);
 	expect(publicBookingFee?.status).toBe('published');

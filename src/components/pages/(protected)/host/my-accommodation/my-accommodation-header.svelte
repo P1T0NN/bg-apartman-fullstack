@@ -20,6 +20,8 @@
 		UNPROTECTED_PAGE_ENDPOINTS
 	} from '@/shared/constants/pageEndpoints.js';
 
+	import { PAYMENTS_CONFIG } from '@/shared/features/payments/config.js';
+
 	// HOOKS
 	import { useClock } from '@/hooks/useClock.svelte.js';
 
@@ -46,7 +48,9 @@
 			clock.now
 		)
 	);
-	const requiresPayouts = $derived(page.data.currentUser?.payoutsEnabled !== true);
+	const requiresPayouts = $derived(
+		PAYMENTS_CONFIG.onlinePaymentsEnabled && page.data.currentUser?.payoutsEnabled !== true
+	);
 </script>
 
 <header class="flex flex-col gap-5">

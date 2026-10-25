@@ -1,3 +1,6 @@
+// CONFIG
+import { PAYMENTS_CONFIG } from '../../payments/config.js';
+
 // TYPES
 import type { Doc } from '../../../../convex/_generated/dataModel.js';
 
@@ -14,7 +17,8 @@ export function isAccommodationVisible<T extends VisibilityFields>(
 ): accommodation is T {
 	if (!accommodation || accommodation.status !== 'published') return false;
 	if (accommodation.billingStatus !== 'active') return false;
-	if (!payoutsEnabled) return false;
+	// Payouts only matter while guests can pay online; cash goes straight to the host.
+	if (PAYMENTS_CONFIG.onlinePaymentsEnabled && !payoutsEnabled) return false;
 
 	return (
 		accommodation.billingPlanId === 'booking_fee' ||

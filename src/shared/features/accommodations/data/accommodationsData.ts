@@ -27,12 +27,22 @@ export const AMENITIES = [
 	{ key: 'heating', group: 'essentials', icon: 'icon-[lucide--heater]' },
 	{ key: 'towels', group: 'essentials', icon: 'icon-[lucide--bath]' },
 	{ key: 'washer', group: 'essentials', icon: 'icon-[lucide--washing-machine]' },
+	{ key: 'dryer', group: 'essentials', icon: 'icon-[lucide--wind]' },
+	{ key: 'dishwasher', group: 'essentials', icon: 'icon-[lucide--utensils]' },
+	{ key: 'refrigerator', group: 'essentials', icon: 'icon-[lucide--refrigerator]' },
+	{ key: 'coffee-maker', group: 'essentials', icon: 'icon-[lucide--coffee]' },
+	{ key: 'breakfast', group: 'essentials', icon: 'icon-[lucide--croissant]' },
+	{ key: 'baby-friendly', group: 'essentials', icon: 'icon-[lucide--baby]' },
+	{ key: 'self-check-in', group: 'essentials', icon: 'icon-[lucide--key-round]' },
 	{ key: 'workspace', group: 'work', icon: 'icon-[lucide--monitor]' },
 	{ key: 'tv', group: 'work', icon: 'icon-[lucide--tv]' },
 	{ key: 'parking', group: 'outdoors', icon: 'icon-[lucide--car-front]' },
 	{ key: 'elevator', group: 'outdoors', icon: 'icon-[lucide--arrow-up-down]' },
 	{ key: 'garden', group: 'outdoors', icon: 'icon-[lucide--trees]' },
-	{ key: 'pool', group: 'outdoors', icon: 'icon-[lucide--waves]' }
+	{ key: 'balcony-terrace', group: 'outdoors', icon: 'icon-[lucide--sun]' },
+	{ key: 'pool', group: 'outdoors', icon: 'icon-[lucide--waves]' },
+	{ key: 'spa-wellness', group: 'outdoors', icon: 'icon-[lucide--sparkles]' },
+	{ key: 'gym', group: 'outdoors', icon: 'icon-[lucide--dumbbell]' }
 ] as const;
 
 export const AMENITY_KEYS = AMENITIES.map((amenity) => amenity.key);

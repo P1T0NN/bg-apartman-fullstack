@@ -16,6 +16,7 @@
 
 	// CONFIG
 	import { PROTECTED_PAGE_ENDPOINTS } from '@/shared/constants/pageEndpoints.js';
+	import { PAYMENTS_CONFIG } from '@/shared/features/payments/config.js';
 
 	// HOOKS
 	import { useClock } from '@/hooks/useClock.svelte.js';
@@ -40,7 +41,9 @@
 	const isVisible = $derived(
 		isAccommodationVisible(accommodation, page.data.currentUser?.payoutsEnabled === true, clock.now)
 	);
-	const requiresPayouts = $derived(page.data.currentUser?.payoutsEnabled !== true);
+	const requiresPayouts = $derived(
+		PAYMENTS_CONFIG.onlinePaymentsEnabled && page.data.currentUser?.payoutsEnabled !== true
+	);
 	const isExpired = $derived(
 		accommodation.billingPlanId === 'flat_fee' &&
 			accommodation.billingPeriodEndsAt !== null &&

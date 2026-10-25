@@ -121,8 +121,8 @@ export const accommodationAmenitiesStepSchema = z.object({
 });
 
 export const accommodationPhotosSchema = z.object({
-	name: z.string().trim().min(5).max(100),
-	description: z.string().trim().min(30).max(5000),
+	name: z.string().trim().min(3).max(100),
+	description: z.string().trim().min(20).max(5000),
 	imageKeys: z.array(z.string()).min(5).max(STORAGE_CONFIG.maxFilesPerUpload)
 });
 

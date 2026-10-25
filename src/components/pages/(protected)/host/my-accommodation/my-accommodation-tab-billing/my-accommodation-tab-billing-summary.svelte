@@ -12,6 +12,9 @@
 	import * as Card from '@/components/ui/card/index.js';
 	import AccommodationBillingStatusBadge from '@/features/accommodations/components/accommodation-billing-status-badge/accommodation-billing-status-badge.svelte';
 
+	// CONFIG
+	import { PAYMENTS_CONFIG } from '@/shared/features/payments/config.js';
+
 	// UTILS
 	import { cn } from '@/utils/utils.js';
 
@@ -58,7 +61,7 @@
 			? 'hidden'
 			: data.status !== 'published'
 				? 'paused'
-				: page.data.currentUser?.payoutsEnabled !== true
+				: PAYMENTS_CONFIG.onlinePaymentsEnabled && page.data.currentUser?.payoutsEnabled !== true
 					? 'payoutsRequired'
 					: 'visible'
 	);

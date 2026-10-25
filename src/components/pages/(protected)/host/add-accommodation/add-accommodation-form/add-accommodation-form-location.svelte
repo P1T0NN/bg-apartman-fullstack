@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { resolve } from '$app/paths';
 	import { z } from 'zod';
 
 	// COMPONENTS
@@ -21,6 +20,9 @@
 	// CONTEXT
 	import { getAccommodationFormContext } from '@/features/accommodations/context/accommodationFormContext.js';
 
+	// UTILS
+	import { geocodeAccommodationAddress } from '@/features/accommodations/utils/geocodeAccommodationAddress.js';
+
 	// TYPES
 	import type {
 		FormFieldContext,
@@ -33,7 +35,6 @@
 		lat: z.number().finite().min(-90).max(90),
 		lng: z.number().finite().min(-180).max(180)
 	});
-	const geocodeResponseSchema = z.object({ position: positionSchema.nullable() });
 
 	let { context }: { context: FormFieldContext<FormValue> } = $props();
 
@@ -92,23 +93,16 @@
 			let cancelled = false;
 			const timeout = setTimeout(async () => {
 				try {
-					const response = await fetch(resolve('/api/geocode'), {
-						method: 'POST',
-						headers: { 'Content-Type': 'application/json' },
-						body: JSON.stringify({
-							street: address.street,
-							streetNumber: address.streetNumber,
-							city: address.city,
-							postalCode: address.postalCode,
-							country: address.country
-						}),
-						signal: controller.signal
-					});
-					if (!response.ok) throw new Error('Geocoding failed');
-					const result = geocodeResponseSchema.parse(await response.json());
+					const result = await geocodeAccommodationAddress(address, controller.signal);
 					if (cancelled || form.state.pinAddress === key) return;
-					if (result.position) setPosition(result.position);
-					else mapStatus = 'noResult';
+					if (!result.position) {
+						mapStatus = 'noResult';
+						return;
+					}
+					// Store Google's city name ("Belgrade", not "Beograd") so guest search finds it.
+					// Set it before the pin so the pin is keyed to the corrected address.
+					if (result.city) context.setValue('address.city', result.city);
+					setPosition(result.position);
 				} catch {
 					if (!cancelled) mapStatus = 'failed';
 				}

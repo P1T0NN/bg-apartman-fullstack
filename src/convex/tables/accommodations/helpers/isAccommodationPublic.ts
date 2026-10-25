@@ -1,6 +1,9 @@
 // HELPERS
 import { getHostPayoutsEnabled } from '../../../betterAuth/helpers/getHostPayoutsEnabled.js';
 
+// CONFIG
+import { PAYMENTS_CONFIG } from '../../../../shared/features/payments/config.js';
+
 // UTILS
 import { isAccommodationVisible } from '../../../../shared/features/accommodations/utils/isAccommodationVisible.js';
 
@@ -13,5 +16,6 @@ export async function isAccommodationPublic(
 	accommodation: Doc<'accommodations'> | null
 ): Promise<boolean> {
 	if (!isAccommodationVisible(accommodation, true)) return false;
+	if (!PAYMENTS_CONFIG.onlinePaymentsEnabled) return true;
 	return getHostPayoutsEnabled(ctx, accommodation.ownerId);
 }

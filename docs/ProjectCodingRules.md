@@ -838,6 +838,10 @@ Current app-facing functions are:
   30-minute slots, and photos require at least five keys.
 - `/api/geocode` requires authentication and the add flow only stores
   coordinates after it succeeds; editing the address clears stale coordinates.
+  It also returns the English city name guest search resolves to ("Belgrade",
+  not street-level "Beograd"), which replaces the host's city in the add and
+  edit forms (`geocodeAccommodationAddress`). Editing a saved address clears
+  and re-locates its pin.
   `address.streetNumber` is optional text, and country controls store the
   country name.
 - A viewport `bounds` replaces the destination scope so panning across cities
@@ -990,7 +994,12 @@ Current app-facing functions are:
 - Better Auth `user.payoutsEnabled` is the single server-owned, provider-neutral
   readiness value for all accommodations owned by that user. It defaults to false,
   accepts no client input, and missing legacy values require setup. Listing records
-  do not store payout state.
+  do not store payout state. Readiness is required only while
+  `PAYMENTS_CONFIG.onlinePaymentsEnabled` is true; in cash-only mode guests pay
+  hosts directly, so `isAccommodationVisible`, `isAccommodationPublic`, search and
+  the owner "payout setup required" states skip it, and `/settings` hides the
+  Payouts tab. Its `+page.ts` redirects any unavailable `?tab=` value to
+  `/settings` (Profile); keep its tab list in sync with `+page.svelte`.
 - `getHostPayoutsEnabled` reads the owner's Better Auth user. `isAccommodationPublic`
   combines that value with the shared publication/billing check for public details,
   featured listings, favorites, reviews and new bookings. Search and map queries use

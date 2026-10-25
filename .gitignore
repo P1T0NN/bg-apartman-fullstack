@@ -21,3 +21,7 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Production snapshots and migration output (contain personal data)
+production-db-backup/
+migration-output/

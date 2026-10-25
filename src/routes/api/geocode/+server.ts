@@ -16,9 +16,66 @@ const addressSchema = z.object({
 const responseSchema = z.object({
 	status: z.string(),
 	results: z.array(
-		z.object({ geometry: z.object({ location: z.object({ lat: z.number(), lng: z.number() }) }) })
+		z.object({
+			address_components: z.array(
+				z.object({ long_name: z.string(), short_name: z.string(), types: z.array(z.string()) })
+			),
+			geometry: z.object({ location: z.object({ lat: z.number(), lng: z.number() }) })
+		})
 	)
 });
+
+const autocompleteResponseSchema = z.object({
+	suggestions: z
+		.array(z.object({ placePrediction: z.object({ placeId: z.string() }).optional() }))
+		.optional()
+});
+
+const placeDetailsResponseSchema = z.object({
+	addressComponents: z
+		.array(z.object({ longText: z.string().optional(), types: z.array(z.string()) }))
+		.optional()
+});
+
+/**
+ * Street-level Google data names Belgrade "Beograd", but guest search matches the city
+ * exactly against the English locality its destination lookup returns ("Belgrade").
+ * Resolve the name through that same lookup (locality suggestion, then its details).
+ */
+async function resolveGuestCity(name: string, regionCode: string): Promise<string | null> {
+	const apiKey = env.GOOGLE_PLACES_NEW_API_KEY?.trim();
+	if (!apiKey) return null;
+
+	const autocomplete = await fetch('https://places.googleapis.com/v1/places:autocomplete', {
+		method: 'POST',
+		headers: { 'Content-Type': 'application/json', 'X-Goog-Api-Key': apiKey },
+		body: JSON.stringify({
+			input: name,
+			includedPrimaryTypes: ['locality'],
+			includedRegionCodes: [regionCode.toLowerCase()],
+			languageCode: 'en'
+		}),
+		signal: AbortSignal.timeout(10000)
+	});
+	if (!autocomplete.ok) return null;
+	const suggestions = autocompleteResponseSchema.safeParse(await autocomplete.json());
+	const placeId = suggestions.data?.suggestions?.find((suggestion) => suggestion.placePrediction)
+		?.placePrediction?.placeId;
+	if (!placeId) return null;
+
+	const details = await fetch(
+		`https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}?languageCode=en`,
+		{
+			headers: { 'X-Goog-Api-Key': apiKey, 'X-Goog-FieldMask': 'addressComponents' },
+			signal: AbortSignal.timeout(10000)
+		}
+	);
+	if (!details.ok) return null;
+	const parsed = placeDetailsResponseSchema.safeParse(await details.json());
+	const component = (type: string) =>
+		parsed.data?.addressComponents?.find((part) => part.types.includes(type))?.longText;
+	return component('locality') ?? component('postal_town') ?? null;
+}
 
 export const POST: RequestHandler = async ({ request }) => {
 	if (!getAuthState().isAuthenticated) throw error(401);
@@ -36,6 +93,7 @@ export const POST: RequestHandler = async ({ request }) => {
 		[street, streetNumber, city, postalCode].filter(Boolean).join(', ')
 	);
 	url.searchParams.set('components', `country:${country}`);
+	url.searchParams.set('language', 'en');
 	url.searchParams.set('key', apiKey);
 
 	const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
@@ -43,8 +101,19 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	const result = responseSchema.safeParse(await response.json());
 	if (!result.success) throw error(502, 'Unexpected geocoding response');
-	if (result.data.status === 'ZERO_RESULTS') return json({ position: null });
+	if (result.data.status === 'ZERO_RESULTS') return json({ position: null, city: null });
 	if (result.data.status !== 'OK') throw error(502, 'Geocoding failed');
 
-	return json({ position: result.data.results[0]?.geometry.location ?? null });
+	const [first] = result.data.results;
+	const component = (type: string) =>
+		first?.address_components.find((part) => part.types.includes(type));
+	const streetCity = component('locality') ?? component('postal_town');
+	const regionCode = component('country')?.short_name;
+	// A failed city lookup must not block the pin; the host's own city is kept then.
+	const guestCity =
+		streetCity && regionCode
+			? await resolveGuestCity(streetCity.long_name, regionCode).catch(() => null)
+			: null;
+
+	return json({ position: first?.geometry.location ?? null, city: guestCity });
 };

@@ -15,6 +15,9 @@
 	import TabsUrl from '@/components/ui/custom-components/tabs-url/tabs-url.svelte';
 	import * as Tabs from '@/components/ui/tabs/index.js';
 
+	// CONFIG
+	import { PAYMENTS_CONFIG } from '@/shared/features/payments/config.js';
+
 	const user = $derived(page.data.currentUser);
 </script>
 
@@ -37,9 +40,11 @@
 						<Tabs.Trigger value="security">
 							{m['GuestSettingsPage.GuestSettingsTabs.security']()}
 						</Tabs.Trigger>
-						<Tabs.Trigger value="payouts">
-							{m['HostSettingsPage.HostSettingsTabs.payouts']()}
-						</Tabs.Trigger>
+						{#if PAYMENTS_CONFIG.onlinePaymentsEnabled}
+							<Tabs.Trigger value="payouts">
+								{m['HostSettingsPage.HostSettingsTabs.payouts']()}
+							</Tabs.Trigger>
+						{/if}
 						<Tabs.Trigger value="danger">
 							{m['GuestSettingsPage.GuestSettingsTabs.dangerZone']()}
 						</Tabs.Trigger>
@@ -53,9 +58,12 @@
 						<GuestSettingsTabSecurity />
 					{/if}
 				</Tabs.Content>
-				<Tabs.Content value="payouts">
-					<HostSettingsTabPayouts />
-				</Tabs.Content>
+				<!-- Payouts only matter once guests can pay online; cash goes straight to the host. -->
+				{#if PAYMENTS_CONFIG.onlinePaymentsEnabled}
+					<Tabs.Content value="payouts">
+						<HostSettingsTabPayouts />
+					</Tabs.Content>
+				{/if}
 				<Tabs.Content value="danger">
 					<GuestSettingsTabDangerZone {user} />
 				</Tabs.Content>

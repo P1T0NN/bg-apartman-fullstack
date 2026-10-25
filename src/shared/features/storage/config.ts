@@ -8,8 +8,8 @@ export const STORAGE_OPTIMIZE_CONFIG = {
 
 /** Object storage. */
 export const STORAGE_CONFIG = {
-	/** Existing maximum number of images in a submission. */
-	maxFilesPerUpload: 10,
+	/** Maximum number of images in a submission, which is also the per-listing photo limit. */
+	maxFilesPerUpload: 30,
 	/** Hard boundary for the total bytes transferred in one form submission (50 MiB). */
 	maxTotalUploadBytes: 50 * 1024 * 1024,
 	/** Hard boundary for one original image (20 MiB). */

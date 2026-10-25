@@ -174,8 +174,12 @@
 		"HeroSection": {
 			"imageAlt": "Belgrade at sunset, Serbia",
 			"eyebrow": "Serbia and the Balkans",
-			"title": "The best stays in Serbia. At the best prices.",
-			"subtitle": "Quality places to stay across Serbia, priced fairly.",
+			"titleLead": "The best stays",
+			"titleMiddle": "in",
+			"titleCountry": "Serbia.",
+			"titleTail": "At the",
+			"titlePrices": "best prices.",
+			"subtitle": "Quality places to stay across Serbia.",
 			"verifiedReviews": "Reviews from real stays",
 			"noAccount": "No account needed to book",
 			"cancellation": "Clear cancellation terms"
@@ -1217,11 +1221,21 @@
 			"heating": "Heating",
 			"towels": "Towels",
 			"washer": "Washing machine",
+			"dryer": "Dryer",
+			"dishwasher": "Dishwasher",
+			"refrigerator": "Refrigerator",
+			"coffee-maker": "Coffee maker",
+			"breakfast": "Breakfast",
+			"baby-friendly": "Baby-friendly",
+			"self-check-in": "Self check-in",
 			"tv": "TV",
 			"workspace": "Workspace",
 			"elevator": "Elevator",
 			"garden": "Garden",
+			"balcony-terrace": "Balcony or terrace",
 			"pool": "Pool",
+			"spa-wellness": "Spa & wellness",
+			"gym": "Gym",
 			"selected": "{count} selected",
 			"popular": "Popular amenities",
 			"additional": "+{count} more selected"
@@ -2060,7 +2074,7 @@
 			"amenitiesTitle": "What does your property offer?",
 			"amenitiesHint": "Select what is available to guests. You can add more later.",
 			"photosTitle": "Help guests picture their stay",
-			"photosHint": "Add 5?10 photos. The first photo is your cover. Use the arrows to reorder.",
+			"photosHint": "Add 5–30 photos. The first photo is your cover. Use the arrows to reorder.",
 			"pricingTitle": "Set your price and accepted payments",
 			"pricingHint": "Choose your platform payment plan, nightly rate, stay limits and guest payment methods.",
 			"rulesTitle": "Choose how guests book and set their stay rules",
@@ -2124,10 +2138,10 @@
 		"AddAccommodationFormPhotos": {
 			"name": "Listing title",
 			"namePlaceholder": "Sunny apartment near the old town",
-			"nameHint": "A clear title, between 5 and 100 characters.",
+			"nameHint": "A clear title, between 3 and 100 characters.",
 			"description": "Description",
 			"descriptionPlaceholder": "Quiet, bright apartment with a balcony and a view of the park.",
-			"descriptionHint": "At least 30 characters. Tell guests what makes the space comfortable.",
+			"descriptionHint": "At least 20 characters. Tell guests what makes the space comfortable.",
 			"photoCount": "{count} of 5 required photos added",
 			"previous": "Back"
 		},
@@ -2307,7 +2321,8 @@
 			"back": "Back to listing",
 			"cancel": "Cancel",
 			"mapTitle": "Map location",
-			"mapHint": "Drag the pin or click the map to adjust the exact location."
+			"mapHint": "Drag the pin or click the map to adjust the exact location.",
+			"mapPinRequired": "Place the pin on the map before saving."
 		},
 		"MyAccommodationTabListingSaveButton": {
 			"save": "Save changes"

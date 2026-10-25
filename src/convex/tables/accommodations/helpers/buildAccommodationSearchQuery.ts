@@ -8,6 +8,9 @@ import { getAccommodationsByRecommendedSort } from './getAccommodationsByRecomme
 import { getAccommodationsByGuestRatingSort } from './getAccommodationsByGuestRatingSort.js';
 import { getAccommodationsByPriceSort } from './getAccommodationsByPriceSort.js';
 
+// CONFIG
+import { PAYMENTS_CONFIG } from '../../../../shared/features/payments/config.js';
+
 // SCHEMAS
 import { accommodationSearchFiltersSchema } from '../../../../shared/features/accommodations/schemas/accommodationSchemas.js';
 
@@ -141,6 +144,7 @@ export function buildAccommodationSearchQuery(ctx: QueryCtx, args: Accommodation
 		// Keep the changing clock out of the database query so continuation cursors stay valid.
 		if (!isAccommodationVisible(item, true, now)) return false;
 		if (!amenities.every((key) => item.amenities.includes(key))) return false;
+		if (!PAYMENTS_CONFIG.onlinePaymentsEnabled) return true;
 		let payouts = payoutsByOwner.get(item.ownerId);
 		if (!payouts) {
 			payouts = getHostPayoutsEnabled(ctx, item.ownerId);
