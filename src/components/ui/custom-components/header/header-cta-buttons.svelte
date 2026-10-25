@@ -9,6 +9,7 @@
 	import AuthDialog from '@/features/auth/components/auth-dialog/auth-dialog.svelte';
 	import HeaderMenu from './header-menu.svelte';
 	import { Button } from '@/components/ui/button/index.js';
+	import LanguageOptions from '@/features/i18n/components/language-switcher/language-options.svelte';
 	import { Separator } from '@/components/ui/separator/index.js';
 
 	const uid = $props.id();
@@ -87,6 +88,8 @@
 				<span class="icon-[lucide--house-plus] size-4" aria-hidden="true"></span>
 				{m['Components.Header.listYourProperty']()}
 			</Button>
+			<Separator class="my-1" />
+			<LanguageOptions class={menuItemClass} />
 		</nav>
 	{/snippet}
 </HeaderMenu>

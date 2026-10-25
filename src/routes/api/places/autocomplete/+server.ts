@@ -5,6 +5,9 @@ import { error, json } from '@sveltejs/kit';
 // LIBRARIES
 import { z } from 'zod';
 
+// UTILS
+import { toIntlLocale } from '@/shared/utils/intlLocale.js';
+
 // TYPES
 import type { RequestHandler } from '@sveltejs/kit';
 
@@ -58,7 +61,8 @@ export const POST: RequestHandler = async ({ request }) => {
 				parsedRequest.data.kind === 'street' ? ['route'] : ['locality', 'country'],
 			includedRegionCodes:
 				parsedRequest.data.kind === 'location' ? ['rs', 'me', 'ba', 'hr'] : undefined,
-			languageCode: parsedRequest.data.languageCode,
+			languageCode:
+				parsedRequest.data.languageCode && toIntlLocale(parsedRequest.data.languageCode),
 			sessionToken: parsedRequest.data.sessionToken
 		}),
 		signal: AbortSignal.timeout(10000)

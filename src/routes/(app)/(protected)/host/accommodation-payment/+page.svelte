@@ -4,6 +4,7 @@
 	import { api } from '@convex/_generated/api.js';
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { Button } from '@/components/ui/button/index.js';
 	import ErrorComponent from '@/components/ui/custom-components/error-component/error-component.svelte';
 	import SvelteHead from '@/components/ui/custom-components/svelte-head/svelte-head.svelte';
@@ -22,7 +23,7 @@
 	const payment = $derived(checkout.data);
 	const amount = $derived(
 		payment
-			? new Intl.NumberFormat(getLocale(), {
+			? new Intl.NumberFormat(toIntlLocale(getLocale()), {
 					style: 'currency',
 					currency: payment.terms.currency
 				}).format(payment.terms.amountMinor / 100)

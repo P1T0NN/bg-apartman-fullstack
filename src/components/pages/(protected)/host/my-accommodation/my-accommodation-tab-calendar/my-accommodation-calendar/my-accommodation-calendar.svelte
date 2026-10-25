@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// COMPONENTS
 	import MyAccommodationCalendarHeader from './my-accommodation-calendar-header.svelte';
@@ -47,7 +48,7 @@
 	{minValue}
 	{isDateDisabled}
 	excludeDisabled
-	locale={getLocale()}
+	locale={toIntlLocale(getLocale())}
 	weekStartsOn={1}
 	weekdayFormat="short"
 	calendarLabel={m['MyAccommodationPage.MyAccommodationCalendar.title']()}

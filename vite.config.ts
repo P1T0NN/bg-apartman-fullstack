@@ -24,7 +24,7 @@ export default defineConfig(({ mode }) => {
 				project: './project.inlang',
 				outdir: './src/lib/paraglide',
 				emitTsDeclarations: true,
-				strategy: ['url', 'baseLocale'],
+				strategy: ['url', 'cookie', 'baseLocale'],
 				routeStrategies: [
 					{ match: '/admin/:path(.*)?', strategy: ['cookie', 'baseLocale'] },
 					{ match: '/host/:path(.*)?', strategy: ['cookie', 'baseLocale'] },

@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// CONVEX
 	import { api } from '@convex/_generated/api.js';
@@ -24,16 +25,17 @@
 	} = $props();
 
 	const amount = $derived(
-		new Intl.NumberFormat(getLocale(), {
+		new Intl.NumberFormat(toIntlLocale(getLocale()), {
 			style: 'currency',
 			currency: payment.terms.currency
 		}).format(payment.terms.amountMinor / 100)
 	);
 
 	const date = $derived(
-		new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
-			payment.createdAt
-		)
+		new Intl.DateTimeFormat(toIntlLocale(getLocale()), {
+			dateStyle: 'medium',
+			timeStyle: 'short'
+		}).format(payment.createdAt)
 	);
 </script>
 
@@ -53,7 +55,7 @@
 		{#if payment.refundedAmountMinor > 0}
 			<p class="text-sm text-muted-foreground">
 				{m['PaymentsFeature.FeePayments.refundAmount']({
-					amount: new Intl.NumberFormat(getLocale(), {
+					amount: new Intl.NumberFormat(toIntlLocale(getLocale()), {
 						style: 'currency',
 						currency: payment.terms.currency
 					}).format(payment.refundedAmountMinor / 100)

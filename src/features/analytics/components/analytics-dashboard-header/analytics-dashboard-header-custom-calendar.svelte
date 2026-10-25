@@ -3,6 +3,7 @@
 	import { getLocalTimeZone, today } from '@internationalized/date';
 	import { untrack } from 'svelte';
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { m } from '@/lib/paraglide/messages';
 
 	// COMPONENTS
@@ -73,7 +74,7 @@
 		<RangeCalendar
 			bind:value={calendarRange}
 			numberOfMonths={isMobile.current ? 1 : 2}
-			locale={getLocale()}
+			locale={toIntlLocale(getLocale())}
 			maxValue={MAX_DATE}
 			fixedWeeks
 			onValueChange={handleRangeChange}

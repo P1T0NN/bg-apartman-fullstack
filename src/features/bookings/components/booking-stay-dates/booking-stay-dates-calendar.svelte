@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// COMPONENTS
 	import RangeCalendar from '@/components/ui/range-calendar/range-calendar.svelte';
@@ -110,7 +111,7 @@
 			const equalDates = range.start && range.end && range.start.compare(range.end) === 0;
 			onValueChange(equalDates ? { start: range.start, end: undefined } : range);
 		}}
-		locale={getLocale()}
+		locale={toIntlLocale(getLocale())}
 		{minValue}
 		numberOfMonths={monthCount}
 		fixedWeeks

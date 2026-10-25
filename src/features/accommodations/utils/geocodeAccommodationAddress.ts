@@ -10,7 +10,8 @@ const positionSchema = z.object({
 });
 const geocodeResponseSchema = z.object({
 	position: positionSchema.nullable(),
-	city: z.string().nullable()
+	city: z.string().nullable(),
+	countryCode: z.string().length(2).nullable()
 });
 
 export type AccommodationAddress = {
@@ -21,7 +22,7 @@ export type AccommodationAddress = {
 	country: string;
 };
 
-/** Pin position plus the city name guest search uses ("Belgrade", not "Beograd"). */
+/** Pin position plus the city and country code guest search uses ("Belgrade", not "Beograd"). */
 export async function geocodeAccommodationAddress(
 	address: AccommodationAddress,
 	signal: AbortSignal

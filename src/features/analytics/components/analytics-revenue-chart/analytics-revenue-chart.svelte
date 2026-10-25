@@ -1,6 +1,7 @@
 <script lang="ts">
 	// LIBRARIES
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { m } from '@/lib/paraglide/messages';
 
 	// COMPONENTS
@@ -26,7 +27,7 @@
 
 	const analytics = useAnalyticsDashboard();
 
-	const locale = $derived(getLocale());
+	const locale = $derived(toIntlLocale(getLocale()));
 	const valueLabel = $derived(
 		analytics.scope === 'host'
 			? m['AnalyticsFeature.AnalyticsData.bookedValue']()

@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { useQuery } from 'convex-svelte';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { m } from '@/lib/paraglide/messages.js';
 
 	// CONVEX
@@ -72,7 +73,7 @@
 			</p>
 			{#if payment}
 				<p class="font-medium">
-					{new Intl.NumberFormat(getLocale(), {
+					{new Intl.NumberFormat(toIntlLocale(getLocale()), {
 						style: 'currency',
 						currency: payment.terms.currency
 					}).format(reviewedAmount / 100)}

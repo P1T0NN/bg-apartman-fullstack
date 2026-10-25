@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { api } from '@convex/_generated/api.js';
 
 	// COMPONENTS
@@ -116,7 +117,7 @@
 			<p class="font-medium">{m['AdminAccommodationsPage.AdminAccommodationsItem.flatFee']()}</p>
 			<p class="text-xs text-muted-foreground">
 				{m['AdminAccommodationsPage.AdminAccommodationsItem.flatPrice']({
-					amount: new Intl.NumberFormat(getLocale(), {
+					amount: new Intl.NumberFormat(toIntlLocale(getLocale()), {
 						style: 'currency',
 						currency: accommodation.billingTerms.currency
 					}).format(accommodation.billingTerms.amountMinor / 100),
@@ -142,9 +143,10 @@
 <TableCell class="whitespace-normal">
 	{#if accommodation.billingPeriodEndsAt !== null}
 		<time datetime={new Date(accommodation.billingPeriodEndsAt).toISOString()}>
-			{new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
-				accommodation.billingPeriodEndsAt
-			)}
+			{new Intl.DateTimeFormat(toIntlLocale(getLocale()), {
+				dateStyle: 'medium',
+				timeStyle: 'short'
+			}).format(accommodation.billingPeriodEndsAt)}
 		</time>
 	{:else if accommodation.billingPlanId === 'free'}
 		{m['AdminAccommodationsPage.AdminAccommodationsItem.forever']()}

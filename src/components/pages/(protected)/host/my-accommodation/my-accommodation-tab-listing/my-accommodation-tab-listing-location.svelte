@@ -3,6 +3,7 @@
 	import AccommodationTimeZone from '@/features/accommodations/components/accommodation-time-zone/accommodation-time-zone.svelte';
 	import { useAccommodationTimeZone } from '@/features/accommodations/hooks/useAccommodationTimeZone.svelte.js';
 	import { geocodeAccommodationAddress } from '@/features/accommodations/utils/geocodeAccommodationAddress.js';
+	import { getCountryName } from '@/shared/utils/countries.js';
 	import * as Field from '@/components/ui/field/index.js';
 	import { m } from '@/lib/paraglide/messages';
 	import type {
@@ -66,9 +67,11 @@
 						mapStatus = 'noResult';
 						return;
 					}
-					// Store Google's city name ("Belgrade", not "Beograd") so guest search finds it.
+					// Store Google's English city and country ("Belgrade", "Serbia") so guest search finds it.
 					// Set it before the pin so the pin is keyed to the corrected address.
 					if (result.city) context.setValue('address.city', result.city);
+					if (result.countryCode)
+						context.setValue('address.country', getCountryName(result.countryCode));
 					setPosition(result.position);
 				} catch {
 					if (!cancelled) mapStatus = 'noResult';

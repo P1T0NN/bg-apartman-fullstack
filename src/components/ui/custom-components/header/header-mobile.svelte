@@ -14,6 +14,7 @@
 	import HeaderMenu from './header-menu.svelte';
 	import LogoutButton from '@/features/auth/components/logout-button/logout-button.svelte';
 	import NativeAvatar from '@/components/ui/native-components/native-avatar/native-avatar.svelte';
+	import LanguageOptions from '@/features/i18n/components/language-switcher/language-options.svelte';
 	import { Separator } from '@/components/ui/separator/index.js';
 
 	// HOOKS
@@ -147,6 +148,8 @@
 				m['Components.Header.switchToHosting'](),
 				close
 			)}
+			<Separator class="my-1" />
+			<LanguageOptions class={menuItemClass} />
 			<Separator class="my-1" />
 		</div>
 		<LogoutButton class={menuItemClass}>

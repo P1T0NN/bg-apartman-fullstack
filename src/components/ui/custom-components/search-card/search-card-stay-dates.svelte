@@ -13,6 +13,7 @@
 	// UTILS
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { cn } from '@/utils/utils.js';
 
 	// TYPES
@@ -35,7 +36,10 @@
 		const end = value?.end;
 		if (!start) return m['Components.SearchCardStayDates.selectDates']();
 
-		const formatter = new Intl.DateTimeFormat(getLocale(), { month: 'short', day: 'numeric' });
+		const formatter = new Intl.DateTimeFormat(toIntlLocale(getLocale()), {
+			month: 'short',
+			day: 'numeric'
+		});
 		const startLabel = formatter.format(start.toDate(getLocalTimeZone()));
 		if (!end) return startLabel;
 
@@ -84,7 +88,7 @@
 	>
 		<RangeCalendar
 			bind:value
-			locale={getLocale()}
+			locale={toIntlLocale(getLocale())}
 			minValue={MIN_DATE}
 			numberOfMonths={isMobile.current ? 1 : 2}
 			fixedWeeks

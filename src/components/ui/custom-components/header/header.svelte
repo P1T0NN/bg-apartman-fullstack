@@ -15,6 +15,7 @@
 	import HeaderItems from './header-items.svelte';
 	import HeaderMobile from './header-mobile.svelte';
 	import HeaderCtaButtons from './header-cta-buttons.svelte';
+	import LanguageSwitcher from '@/features/i18n/components/language-switcher/language-switcher.svelte';
 	import { Button } from '@/components/ui/button/index.js';
 	import { Spinner } from '@/components/ui/spinner/index.js';
 
@@ -39,6 +40,7 @@
 		<HeaderItems />
 
 		<div class="flex min-w-0 items-center gap-2 justify-self-end">
+			<LanguageSwitcher />
 			{#if $session.isPending}
 				<Spinner />
 			{:else if user}

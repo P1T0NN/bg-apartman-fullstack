@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	// COMPONENTS
 	import Price from '@/components/ui/custom-components/price/price.svelte';
 	import { Badge } from '@/components/ui/badge/index.js';
@@ -35,11 +36,13 @@
 		>
 			{#if hasLoyaltyDiscount}
 				{m['AccommodationsFeature.Pricing.loyaltyDiscountLabel']({
-					percent: new Intl.NumberFormat(getLocale()).format(loyaltyDiscountBps / 100)
+					percent: new Intl.NumberFormat(toIntlLocale(getLocale())).format(loyaltyDiscountBps / 100)
 				})}
 			{:else}
 				{m['AccommodationsFeature.Pricing.discountLabel']({
-					percent: new Intl.NumberFormat(getLocale()).format(pricing.discountBps / 100)
+					percent: new Intl.NumberFormat(toIntlLocale(getLocale())).format(
+						pricing.discountBps / 100
+					)
 				})}
 			{/if}
 		</Badge>

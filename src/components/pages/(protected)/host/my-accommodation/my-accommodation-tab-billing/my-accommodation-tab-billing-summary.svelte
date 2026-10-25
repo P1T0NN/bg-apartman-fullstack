@@ -4,6 +4,7 @@
 
 	// LIBRARIES
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// MESSAGES
 	import { m } from '@/lib/paraglide/messages.js';
@@ -44,9 +45,10 @@
 	const paidUntil = $derived(
 		data.billingPeriodEndsAt == null
 			? null
-			: new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
-					data.billingPeriodEndsAt
-				)
+			: new Intl.DateTimeFormat(toIntlLocale(getLocale()), {
+					dateStyle: 'medium',
+					timeStyle: 'short'
+				}).format(data.billingPeriodEndsAt)
 	);
 
 	const planName = $derived(
@@ -110,7 +112,7 @@
 			<p class="mt-8 text-3xl leading-tight font-semibold tracking-tight text-balance sm:text-4xl">
 				{#if data.billingTerms.model === 'flat_fee'}
 					{m['MyAccommodationPage.MyAccommodationTabBillingSummary.flatPrice']({
-						amount: new Intl.NumberFormat(getLocale(), {
+						amount: new Intl.NumberFormat(toIntlLocale(getLocale()), {
 							style: 'currency',
 							currency: data.billingTerms.currency
 						}).format(data.billingTerms.amountMinor / 100),

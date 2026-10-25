@@ -5,6 +5,9 @@ import { error, json } from '@sveltejs/kit';
 // LIBRARIES
 import { z } from 'zod';
 
+// UTILS
+import { toIntlLocale } from '@/shared/utils/intlLocale.js';
+
 // TYPES
 import type { RequestHandler } from '@sveltejs/kit';
 
@@ -46,7 +49,9 @@ export const GET: RequestHandler = async ({ params, url }) => {
 	if (!sessionToken.success) throw error(400, 'Invalid session token');
 
 	const detailsUrl = new URL(`${GOOGLE_PLACE_DETAILS_URL}/${parsedPlaceId.data}`);
-	if (parsedLanguageCode.data) detailsUrl.searchParams.set('languageCode', parsedLanguageCode.data);
+	// Bare "sr" returns Cyrillic place names; the UI is written in Latin.
+	if (parsedLanguageCode.data)
+		detailsUrl.searchParams.set('languageCode', toIntlLocale(parsedLanguageCode.data));
 	if (sessionToken.data) detailsUrl.searchParams.set('sessionToken', sessionToken.data);
 
 	const response = await fetch(detailsUrl, {

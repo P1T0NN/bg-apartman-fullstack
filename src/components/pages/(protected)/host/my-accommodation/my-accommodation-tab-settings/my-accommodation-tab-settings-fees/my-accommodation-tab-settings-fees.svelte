@@ -5,6 +5,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// COMPONENTS
 	import * as Card from '@/components/ui/card/index.js';
@@ -51,9 +52,10 @@
 	const paidUntil = $derived(
 		data.billingPeriodEndsAt == null
 			? null
-			: new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(
-					data.billingPeriodEndsAt
-				)
+			: new Intl.DateTimeFormat(toIntlLocale(getLocale()), {
+					dateStyle: 'medium',
+					timeStyle: 'short'
+				}).format(data.billingPeriodEndsAt)
 	);
 
 	let pending = $state(false);
@@ -81,7 +83,7 @@
 					{#if data.billingTerms.model === 'flat_fee'}
 						<p class="text-sm">
 							{m['MyAccommodationPage.MyAccommodationTabSettingsFees.flatPrice']({
-								amount: new Intl.NumberFormat(getLocale(), {
+								amount: new Intl.NumberFormat(toIntlLocale(getLocale()), {
 									style: 'currency',
 									currency: data.billingTerms.currency
 								}).format(data.billingTerms.amountMinor / 100),

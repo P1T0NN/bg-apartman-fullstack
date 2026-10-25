@@ -91,6 +91,12 @@ callers pass `getLocale()` as a locale argument when the backend needs it.
 Backend email copy lives in handwritten locale dictionaries under
 `src/convex/emails/translations`, with English fallback until more locales exist.
 
+Serbian (`sr`) is the base locale. The locale comes from the `/sr` or `/en` URL
+prefix, then the `PARAGLIDE_LOCALE` cookie, then `sr`; dashboard routes use only
+the cookie. Switch it with `setLocale` through
+`src/features/i18n/components/language-switcher` (a globe button in the desktop
+header, a Language section in the compact header menu).
+
 ## Page component decomposition
 
 When creating or substantially changing a page, keep the route focused on data

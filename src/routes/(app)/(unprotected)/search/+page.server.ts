@@ -30,19 +30,30 @@ export const load: PageServerLoad = async ({ fetch, url }) => {
 	const endpoint = resolve('/api/places/[placeId]', {
 		placeId: parsedLocation.data.placeId
 	});
-	const detailsUrl = new URL(endpoint, url);
-	detailsUrl.searchParams.set('languageCode', getLocale());
 
-	try {
+	async function getPlaceDetails(languageCode: string) {
+		const detailsUrl = new URL(endpoint, url);
+		detailsUrl.searchParams.set('languageCode', languageCode);
 		const response = await fetch(detailsUrl);
 		if (!response.ok) throw new Error(`Place details failed with ${response.status}`);
 
 		const parsedDetails = placeDetailsResponseSchema.safeParse(await response.json());
 		if (!parsedDetails.success) throw new Error('Unexpected place details response');
+		return parsedDetails.data;
+	}
 
-		return { placeDetails: parsedDetails.data };
+	try {
+		const locale = getLocale();
+		// Listings store Google's English names ("Belgrade", "Serbia"), so matching always uses
+		// English while the destination label stays in the visitor's language.
+		const [placeDetails, englishDetails] = await Promise.all([
+			getPlaceDetails(locale),
+			locale === 'en' ? null : getPlaceDetails('en')
+		]);
+		const { city, country } = englishDetails ?? placeDetails;
+		return { placeDetails, searchLocation: { city, country } };
 	} catch (error) {
 		console.error('[SearchPage] place details failed', error);
-		return { placeDetails: null };
+		return { placeDetails: null, searchLocation: null };
 	}
 };

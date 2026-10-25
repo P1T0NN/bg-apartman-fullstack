@@ -5,6 +5,7 @@
 	// MESSAGES
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// COMPONENTS
 	import { Badge } from '@/components/ui/badge/index.js';
@@ -137,7 +138,7 @@
 		{#if accommodation.billingTerms.model === 'flat_fee'}
 			<p class="text-xs text-muted-foreground">
 				{m['MyAccommodationsPage.MyAccommodationItem.flatPrice']({
-					amount: new Intl.NumberFormat(getLocale(), {
+					amount: new Intl.NumberFormat(toIntlLocale(getLocale()), {
 						style: 'currency',
 						currency: accommodation.billingTerms.currency
 					}).format(accommodation.billingTerms.amountMinor / 100),
@@ -171,7 +172,7 @@
 {#snippet paidUntil()}
 	{#if accommodation.billingPeriodEndsAt !== null}
 		<time datetime={new Date(accommodation.billingPeriodEndsAt).toISOString()}>
-			{new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(
+			{new Intl.DateTimeFormat(toIntlLocale(getLocale()), { dateStyle: 'medium' }).format(
 				accommodation.billingPeriodEndsAt
 			)}
 		</time>

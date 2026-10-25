@@ -1210,6 +1210,11 @@
 			"moveRight": "Move right"
 		}
 	},
+	"I18nFeature": {
+		"LanguageSwitcher": {
+			"label": "Language"
+		}
+	},
 	"TimezoneFeature": {
 		"unavailable": "We could not detect the timezone. Please retry.",
 		"ambiguous": "This location has more than one timezone. Move the pin to the exact property location."

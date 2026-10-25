@@ -7,6 +7,7 @@
 	import { useAction, useQuery } from 'convex-svelte';
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// CONVEX
 	import { api } from '@convex/_generated/api.js';
@@ -65,7 +66,7 @@
 	);
 	const amount = $derived(
 		payment
-			? new Intl.NumberFormat(getLocale(), {
+			? new Intl.NumberFormat(toIntlLocale(getLocale()), {
 					style: 'currency',
 					currency: payment.terms.currency
 				}).format(payment.terms.amountMinor / 100)
@@ -73,9 +74,10 @@
 	);
 
 	function formatDate(timestamp: number) {
-		return new Intl.DateTimeFormat(getLocale(), { dateStyle: 'long', timeZone: 'UTC' }).format(
-			timestamp
-		);
+		return new Intl.DateTimeFormat(toIntlLocale(getLocale()), {
+			dateStyle: 'long',
+			timeZone: 'UTC'
+		}).format(timestamp);
 	}
 
 	async function checkPaymentStatus() {

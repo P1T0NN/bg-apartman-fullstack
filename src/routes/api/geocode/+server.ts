@@ -101,7 +101,8 @@ export const POST: RequestHandler = async ({ request }) => {
 
 	const result = responseSchema.safeParse(await response.json());
 	if (!result.success) throw error(502, 'Unexpected geocoding response');
-	if (result.data.status === 'ZERO_RESULTS') return json({ position: null, city: null });
+	if (result.data.status === 'ZERO_RESULTS')
+		return json({ position: null, city: null, countryCode: null });
 	if (result.data.status !== 'OK') throw error(502, 'Geocoding failed');
 
 	const [first] = result.data.results;
@@ -115,5 +116,9 @@ export const POST: RequestHandler = async ({ request }) => {
 			? await resolveGuestCity(streetCity.long_name, regionCode).catch(() => null)
 			: null;
 
-	return json({ position: first?.geometry.location ?? null, city: guestCity });
+	return json({
+		position: first?.geometry.location ?? null,
+		city: guestCity,
+		countryCode: regionCode ?? null
+	});
 };

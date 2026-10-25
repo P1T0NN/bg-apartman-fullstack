@@ -5,6 +5,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// CONFIG
 	import { UNPROTECTED_PAGE_ENDPOINTS } from '@/shared/constants/pageEndpoints.js';
@@ -69,7 +70,9 @@
 						</s>
 						<Badge variant="secondary" class="bg-success/10 text-success">
 							{m['AccommodationsFeature.Pricing.discountLabel']({
-								percent: new Intl.NumberFormat(getLocale()).format(accommodation.discountBps / 100)
+								percent: new Intl.NumberFormat(toIntlLocale(getLocale())).format(
+									accommodation.discountBps / 100
+								)
 							})}
 						</Badge>
 					</div>

@@ -69,7 +69,10 @@
 
 	const accommodations = useSearchAccommodations(
 		() => ({
-			location: { city: place?.city ?? undefined, country: place?.country ?? undefined },
+			location: {
+				city: data.searchLocation?.city ?? undefined,
+				country: data.searchLocation?.country ?? undefined
+			},
 			bounds,
 			adults: readNumber('adults'),
 			children: readNumber('children'),

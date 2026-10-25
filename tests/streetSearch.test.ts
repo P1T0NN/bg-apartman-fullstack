@@ -6,7 +6,7 @@ import { POST } from '../src/routes/api/places/autocomplete/+server.js';
 import { GET } from '../src/routes/api/places/[placeId]/+server.js';
 
 // UTILS
-import { getCountryOptions } from '../src/shared/utils/countries.js';
+import { getCountryName, getCountryOptions } from '../src/shared/utils/countries.js';
 
 // SvelteKit's virtual environment module does not exist in Vitest; supply only its test key.
 // oxlint-disable-next-line anti-slop/no-module-mocking
@@ -96,7 +96,9 @@ test('place details returns address parts, uses postal town when locality is abs
 	expect(fetchMock.mock.calls[0][1].headers['X-Goog-FieldMask']).toBe('addressComponents,location');
 });
 
-test('country options store and display the country name', () => {
+test('country options store the English name and display the UI language', () => {
 	expect(getCountryOptions('en')).toContainEqual({ value: 'Serbia', label: 'Serbia' });
-	expect(getCountryOptions('de')).toContainEqual({ value: 'Deutschland', label: 'Deutschland' });
+	expect(getCountryOptions('sr')).toContainEqual({ value: 'Serbia', label: 'Srbija' });
+	expect(getCountryOptions('de')).toContainEqual({ value: 'Germany', label: 'Deutschland' });
+	expect(getCountryName('BA')).toBe('Bosnia and Herzegovina');
 });

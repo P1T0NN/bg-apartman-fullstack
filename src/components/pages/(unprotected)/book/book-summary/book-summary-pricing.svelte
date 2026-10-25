@@ -8,6 +8,7 @@
 	// UTILS
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { formatDate } from '@/shared/utils/date.js';
 	import type { calculateLoyaltyQuote } from '@/shared/features/loyalty/utils/calculateLoyaltyQuote.js';
 	// TYPES
@@ -80,7 +81,9 @@
 				{#if hasDiscount && !quote.benefits}
 					<Badge variant="secondary" class="bg-success/10 text-success">
 						{m['AccommodationsFeature.Pricing.discountLabel']({
-							percent: new Intl.NumberFormat(getLocale()).format(accommodation.discountBps / 100)
+							percent: new Intl.NumberFormat(toIntlLocale(getLocale())).format(
+								accommodation.discountBps / 100
+							)
 						})}
 					</Badge>
 				{/if}

@@ -1,6 +1,7 @@
 <script lang="ts">
 	// LIBRARIES
 	import { getLocale } from '@/lib/paraglide/runtime';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	import { m } from '@/lib/paraglide/messages';
 
 	// COMPONENTS
@@ -35,7 +36,7 @@
 	const analytics = useAnalyticsDashboard();
 
 	function formatPercentage(value: number): string {
-		return new Intl.NumberFormat(getLocale(), {
+		return new Intl.NumberFormat(toIntlLocale(getLocale()), {
 			style: 'percent',
 			maximumFractionDigits: 1
 		}).format(value / 100);

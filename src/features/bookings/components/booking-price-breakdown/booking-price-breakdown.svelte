@@ -2,6 +2,7 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 	// COMPONENTS
 	import Price from '@/components/ui/custom-components/price/price.svelte';
 	import { Badge } from '@/components/ui/badge/index.js';
@@ -113,7 +114,9 @@
 		<p class="flex flex-wrap items-center gap-2 text-sm font-medium">
 			<Badge variant="secondary" class="bg-success/10 text-success">
 				{m['AccommodationsFeature.Pricing.discountLabel']({
-					percent: new Intl.NumberFormat(getLocale()).format(pricing.discountBps / 100)
+					percent: new Intl.NumberFormat(toIntlLocale(getLocale())).format(
+						pricing.discountBps / 100
+					)
 				})}
 			</Badge>
 			<span>

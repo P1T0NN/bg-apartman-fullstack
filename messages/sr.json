@@ -1147,14 +1147,14 @@
 	},
 	"NewslettersFeature": {
 		"NewslettersSection": {
-			"eyebrow": "Bilten",
-			"title": "Pretplatite se na naš bilten",
+			"eyebrow": "Newsletter",
+			"title": "Pretplatite se na naš newsletter",
 			"description": "Prvi saznajte o novim smeštajima, ekskluzivnim ponudama i novostima.",
 			"emailLabel": "Imejl adresa",
 			"emailPlaceholder": "you@example.com",
 			"subscribe": "Pretplati se",
 			"subscribing": "Pretplata u toku…",
-			"subscribed": "Ako ova imejl adresa postoji, pretplatili smo je na naš bilten.",
+			"subscribed": "Ako ova imejl adresa postoji, pretplatili smo je na naš newsletter.",
 			"subscribeError": "Trenutno nismo mogli da Vas pretplatimo. Pokušajte ponovo.",
 			"privacyHint": "Bez spama. Odjavite se u bilo kom trenutku."
 		}
@@ -1208,6 +1208,11 @@
 			"remove": "Ukloni",
 			"moveLeft": "Pomeri levo",
 			"moveRight": "Pomeri desno"
+		}
+	},
+	"I18nFeature": {
+		"LanguageSwitcher": {
+			"label": "Jezik"
 		}
 	},
 	"TimezoneFeature": {
@@ -1672,23 +1677,23 @@
 		}
 	},
 	"AdminNewslettersPage": {
-		"pageTitle": "Bilteni | Admin",
+		"pageTitle": "Newsletter | Admin",
 		"searchPlaceholder": "Pretraži po imejl adresi...",
 		"emailColumn": "Imejl",
 		"statusColumn": "Status",
 		"subscribedColumn": "Datum pretplate",
 		"unsubscribedColumn": "Datum odjave",
-		"loadError": "Nismo mogli da učitamo pretplatnike biltena. Pokušajte ponovo.",
+		"loadError": "Nismo mogli da učitamo pretplatnike newslettera. Pokušajte ponovo.",
 		"noMatchingSubscribers": "Nema pretplatnika koji odgovaraju",
 		"noSubscribersYet": "Još nema pretplatnika",
 		"searchEmptyDescription": "Ništa ne odgovara pojmu „{term}“.",
-		"emptyDescription": "Prijave preko obrasca za bilten na početnoj strani pojaviće se ovde.",
+		"emptyDescription": "Prijave preko obrasca za newsletter na početnoj strani pojaviće se ovde.",
 		"AdminNewslettersHeader": {
 			"adminLabel": "Marketing",
 			"subscribersFound": "Pretplatnici - pronađeno: {count}",
 			"subscribersLabel": "Pretplatnici",
 			"filteredLabel": "Pretplatnici - rezultati pretrage",
-			"description": "Svaka imejl adresa prikupljena prijavom za bilten na početnoj strani."
+			"description": "Svaka imejl adresa prikupljena prijavom za newsletter na početnoj strani."
 		},
 		"AdminNewslettersTableItem": {
 			"subscribed": "Pretplaćen",

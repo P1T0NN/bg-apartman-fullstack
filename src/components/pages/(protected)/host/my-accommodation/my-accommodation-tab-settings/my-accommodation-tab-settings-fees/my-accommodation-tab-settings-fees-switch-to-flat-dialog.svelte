@@ -8,6 +8,7 @@
 	// MESSAGES
 	import { m } from '@/lib/paraglide/messages.js';
 	import { getLocale } from '@/lib/paraglide/runtime.js';
+	import { toIntlLocale } from '@/shared/utils/intlLocale.js';
 
 	// CONVEX
 	import { api } from '@convex/_generated/api.js';
@@ -33,7 +34,7 @@
 			.changeAccommodationBillingPlan
 	);
 	const flatPrice = $derived(
-		new Intl.NumberFormat(getLocale(), {
+		new Intl.NumberFormat(toIntlLocale(getLocale()), {
 			style: 'currency',
 			currency: ACCOMMODATION_BILLING_PLANS.flat_fee.currency
 		}).format(ACCOMMODATION_BILLING_PLANS.flat_fee.amountMinor / 100)

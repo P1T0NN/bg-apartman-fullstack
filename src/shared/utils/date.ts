@@ -8,6 +8,7 @@ import {
 
 // UTILS
 import { linearFind } from '../lib/algorithms/index.js';
+import { toIntlLocale } from './intlLocale.js';
 
 // UI callers pass getLocale() explicitly to date-formatting functions. This
 // module is also shared with the Convex backend, so keep Paraglide imports out
@@ -26,14 +27,14 @@ const relativeTimeUnits = [
 ] as const;
 
 export function formatDate(timestamp: number, locale: string): string {
-	return new Intl.DateTimeFormat(locale, {
+	return new Intl.DateTimeFormat(toIntlLocale(locale), {
 		dateStyle: 'medium',
 		timeZone: 'UTC'
 	}).format(timestamp);
 }
 
 export function formatDateTime(timestamp: number, locale: string, timeZone = 'UTC'): string {
-	return new Intl.DateTimeFormat(locale, {
+	return new Intl.DateTimeFormat(toIntlLocale(locale), {
 		dateStyle: 'medium',
 		timeStyle: 'short',
 		timeZone
@@ -41,7 +42,7 @@ export function formatDateTime(timestamp: number, locale: string, timeZone = 'UT
 }
 
 export function formatMonth(timestamp: number, locale: string): string {
-	return new Intl.DateTimeFormat(locale, {
+	return new Intl.DateTimeFormat(toIntlLocale(locale), {
 		month: 'long',
 		year: 'numeric',
 		timeZone: 'UTC'
@@ -82,7 +83,7 @@ export function formatRelativeTime(timestamp: number, locale: string, now = Date
 		linearFind(relativeTimeUnits, ([, duration]) => absoluteDifference >= duration) ??
 		relativeTimeUnits.at(-1)!;
 
-	return new Intl.RelativeTimeFormat(locale, {
+	return new Intl.RelativeTimeFormat(toIntlLocale(locale), {
 		numeric: 'auto',
 		style: 'narrow'
 	}).format(Math.trunc(difference / milliseconds), unit);
