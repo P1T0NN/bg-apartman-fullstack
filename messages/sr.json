@@ -1,0 +1,3017 @@
+{
+	"$schema": "https://inlang.com/schema/inlang-message-format",
+	"example_message": "Zdravo svete {username}",
+	"CancellationPolicies": {
+		"flexible": "Fleksibilna",
+		"moderate": "Umerena",
+		"firm": "Čvrsta",
+		"flexibleDescription": "Pun povraćaj do 24 sata pre planirane prijave; nema povraćaja nakon tog roka.",
+		"moderateDescription": "Pun povraćaj do 5 dana (120 sati) pre planirane prijave; nema povraćaja nakon tog roka.",
+		"firmDescription": "Pun povraćaj do 7 dana (168 sati) pre planirane prijave; nema povraćaja nakon tog roka.",
+		"legacySelection": "Ovaj oglas koristi ranije sačuvane uslove otkazivanja. Oni ostaju nepromenjeni dok eksplicitno ne izaberete i sačuvate „Fleksibilna“, „Umerena“ ili „Čvrsta“. Postojeće rezervacije uvek zadržavaju svoje prvobitne uslove.",
+		"choosePreset": "Izaberite „Fleksibilna“, „Umerena“ ili „Čvrsta“ da biste pregledali i sačuvali pravilo.",
+		"inclusiveDeadline": "Otkazivanje tačno na roku donosi pun povraćaj. Nakon roka povraćaj je nula.",
+		"refundableNow": "Iznos povraćaja ako otkažete sada, po ovom pravilu:",
+		"legacy": "Ranije dogovoreni uslovi otkazivanja",
+		"flexibleDeadline": "24 sata pre prijave",
+		"moderateDeadline": "5 dana (120 sati) pre prijave",
+		"firmDeadline": "7 dana (168 sati) pre prijave"
+	},
+	"AnalyticsFeature": {
+		"AnalyticsData": {
+			"bookedValue": "Vrednost rezervacija",
+			"revenue": "Prihod",
+			"flatFee": "Prihod od pavšalne naknade",
+			"bookingFee": "Prihod od naknade po rezervaciji",
+			"bookings": "Rezervacije",
+			"cancellationRate": "Stopa otkazivanja"
+		},
+		"AnalyticsStats": {
+			"loadError": "Nije moguće učitati statistiku kontrolne table."
+		},
+		"AnalyticsStatsCard": {
+			"vsPreviousPeriod": "u odnosu na prethodni period",
+			"noPreviousData": "Nema podataka za prethodni period"
+		},
+		"AnalyticsDashboardHeader": {
+			"timeRangeLabel": "Vremenski opseg",
+			"today": "Danas",
+			"last7Days": "7 dana",
+			"last30Days": "30 dana",
+			"last90Days": "90 dana",
+			"refresh": "Osveži",
+			"custom": "Prilagođeno",
+			"rangeTooLong": "Ne možete izabrati više od 366 dana odjednom"
+		},
+		"AnalyticsRevenueChart": {
+			"bookedValueDescriptionPrefix": "Prikaz bruto vrednosti potvrđenih i završenih rezervacija kreiranih u",
+			"title": "Prihod",
+			"descriptionPrefix": "Prikaz prihoda od pavšalne naknade i naknade po rezervaciji nakon potvrđenih povraćaja za",
+			"loadError": "Nije moguće učitati grafikon prihoda."
+		}
+	},
+	"BenefitsPage": {
+		"pageTitle": "Moje pogodnosti",
+		"loading": "Učitavanje Vaših pogodnosti",
+		"BenefitsHeader": {
+			"eyebrow": "BGAPARTMAN · NAGRADE ZA DIREKTNU REZERVACIJU",
+			"title": "Moje pogodnosti",
+			"description": "Vaši boravci, Vaše nagrade i još mnogo toga čemu se možete radovati."
+		},
+		"BenefitsSummary": {
+			"title": "Vaše pogodnosti",
+			"startTitle": "Nešto čemu se možete radovati.",
+			"returningTitle": "Vaše ponovne posete su važne.",
+			"startDescription": "Završite 2 boravka koja se računaju da biste otključali nivo 1. Pogodnosti se primenjuju na rezervacije napravljene nakon dostizanja nivoa.",
+			"recordedStays": "Zabeleženi boravci koji se računaju",
+			"staysDescription": "Ovo je ukupan broj Vaših zabeleženih boravaka koji se računaju u objektima koji učestvuju.",
+			"joined": "Član od {date}",
+			"availability": "Dostupno u objektima koji učestvuju. Uključene usluge zavise od objekta i potvrđuju se u pregledu Vaše rezervacije.",
+			"findStay": "Pronađi smeštaj",
+			"levelRewards": "Nagrade za Vaš nivo",
+			"notMember": "Na putu ka nivou 1",
+			"nextLevel": "Još {stays} do nivoa {level} i {percent}% popusta.",
+			"progress": "Napredak ka nivou {level}",
+			"highestLevel": "Dostignut najviši nivo"
+		},
+		"BenefitsLevels": {
+			"title": "Istražite nagrade",
+			"description": "Otključajte nivo 1 posle 2 boravka koja se računaju, nivo 2 posle 5 i nivo 3 posle 8. Viši nivoi zamenjuju prethodni popust.",
+			"level": "Nivo",
+			"discount": "Popust",
+			"parking": "Parking",
+			"breakfast": "Doručak",
+			"spa": "Pristup spa centru",
+			"availabilityNote": "Popusti važe u objektima koji učestvuju. Parking, doručak i pristup spa centru uključeni su samo tamo gde ih objekat nudi."
+		},
+		"BenefitsLevelItem": {
+			"level": "Nivo {level}",
+			"included": "Besplatno",
+			"notIncluded": "Nije uključeno",
+			"allGuests": "sve goste",
+			"twoGuests": "najviše 2 gosta",
+			"discount": "popust za lojalnost",
+			"parking": "Besplatan parking",
+			"breakfast": "Besplatan doručak za {guests}",
+			"breakfastIncluded": "Besplatno za {guests}",
+			"spa": "Besplatan pristup spa centru",
+			"current": "Vaš nivo",
+			"threshold": "Otključava se posle {stays} završenih boravaka"
+		},
+		"BenefitsGuide": {
+			"title": "Kako funkcioniše",
+			"qualifyTitle": "Koje se rezervacije računaju?",
+			"qualifyDescription": "Svaka završena rezervacija u objektu koji učestvuje automatski donosi jedan kredit za boravak. Računaju se i gotovina i kartica, uključujući ponovne posete. Otkazane rezervacije se ne računaju. Povežite rezervacije napravljene kao gost sa svojim nalogom da biste dobili kredit. Članstvo traje zauvek.",
+			"availabilityTitle": "Gde mogu da iskoristim pogodnosti?",
+			"availabilityDescription": "Uključene nagrade zavise od usluga i učešća svakog objekta. Parking, doručak i pristup spa centru nude se samo tamo gde su dostupni.",
+			"discountsTitle": "Kako funkcionišu nivoi?",
+			"discountsDescription": "Otključajte 10% posle 2 boravka koja se računaju, 15% posle 5 i 20% posle 8. Pogodnosti važe za nove rezervacije nakon dostizanja nivoa. Primenjujemo bolji popust — popust objekta ili popust za lojalnost; procenti se nikada ne sabiraju.",
+			"progressTitle": "Gde mogu da vidim svoj napredak?",
+			"progressDescription": "Vaš ukupan broj zabeleženih boravaka koji se računaju prikazan je iznad. Svoje boravke možete pogledati u odeljku Moje rezervacije."
+		}
+	},
+	"LoyaltyFeature": {
+		"BookingBenefits": {
+			"title": "Uključene pogodnosti lojalnosti",
+			"level": "Pogodnosti lojalnosti · Nivo {level}",
+			"propertyDiscount": "Popust objekta ({percent}%)",
+			"loyaltyDiscount": "Popust lojalnosti ({percent}%)",
+			"propertyOffer": "Popust objekta Vam daje bolju cenu. Uključene usluge lojalnosti ostaju nepromenjene.",
+			"parking": "Besplatan parking",
+			"breakfastTwo": "Besplatan doručak za do 2 osobe",
+			"breakfastAll": "Besplatan doručak za sve goste",
+			"spa": "Besplatan pristup spa centru",
+			"breakfastCoverage": "Doručak uključen za",
+			"guest": "rezervisanog gosta",
+			"guests": "rezervisanih gostiju"
+		},
+		"PropertyBenefits": {
+			"title": "Vaše pogodnosti u ovom objektu",
+			"discount": "{percent}% popusta lojalnosti",
+			"payment": "Dostupno uz plaćanje gotovinom ili karticom. Pregled pre plaćanja potvrđuje konačnu cenu i uključene usluge."
+		}
+	},
+	"HomePage": {
+		"title": "Apartmani i smeštaj u Srbiji",
+		"description": "Pronađite apartmane, kuće za odmor i sobe širom Srbije i Balkana, stvarne recenzije gostiju i jasne uslove otkazivanja.",
+		"LoyaltySection": {
+			"title": "Vaši boravci otključavaju više.",
+			"description": "Nagrade počinju nakon {stays} završena boravka koja se računaju.",
+			"faqTitle": "Dobro je znati",
+			"accountQuestion": "Ko može da stekne pogodnosti lojalnosti?",
+			"account": "Pogodnosti lojalnosti važe samo za goste prijavljene na BGApartman nalog. Prijavite se ili napravite nalog pre rezervacije i preuzmite rezervacije napravljene kao gost da biste ostvarili kredite za boravke i otključali nove nivoe.",
+			"availabilityQuestion": "Gde važe pogodnosti?",
+			"availability": "Pogodnosti su dostupne u objektima koji učestvuju u programu. Parking, doručak i pristup spa centru uključeni su samo kada ih objekat nudi.",
+			"qualifyingQuestion": "Kako stičem kredite za boravke?",
+			"qualifying": "Svaka završena rezervacija koja se računa donosi jedan kredit za boravak. Povežite rezervacije napravljene kao gost sa svojim nalogom da biste dobili kredit; otkazane rezervacije se ne računaju.",
+			"futureBookingsQuestion": "Da li moje pogodnosti ističu?",
+			"futureBookings": "Otključane pogodnosti važe za buduće rezervacije. Vaš nivo nikada ne ističe.",
+			"discountsQuestion": "Mogu li da kombinujem popuste?",
+			"discounts": "Primenjujemo bolji popust – popust objekta ili popust lojalnosti. Popusti se nikada ne sabiraju."
+		},
+		"LoyaltyTierItem": {
+			"level": "Nivo {level}",
+			"threshold": "Nakon {stays} završenih boravaka koji se računaju",
+			"discount": "popust lojalnosti"
+		},
+		"FeaturedAccommodationsSection": {
+			"title": "Izdvojeni smeštaji iz programa lojalnosti",
+			"description": "Pažljivo odabrani objekti koji svaki završeni boravak nagrađuju pogodnostima lojalnosti.",
+			"loading": "Učitavanje izdvojenih smeštaja",
+			"emptyTitle": "Još nema izdvojenih smeštaja",
+			"emptyDescription": "Smeštaji iz programa lojalnosti pojaviće se ovde čim se domaćini pridruže programu."
+		},
+		"TestimonialsSection": {
+			"aroundTheWorld": "širom sveta",
+			"bestPrice": "Najbolja cena",
+			"eyebrow": "Utisci gostiju",
+			"lovedByGuests": "Omiljen kod gostiju",
+			"secureBooking": "Bezbedna rezervacija",
+			"verifiedReviews": "Verifikovane recenzije",
+			"watchReview": "Pogledaj recenziju",
+			"watchReviewAlt": "Pogledaj recenziju – {name}"
+		},
+		"HeroSection": {
+			"imageAlt": "Beograd u sumrak, Srbija",
+			"eyebrow": "Srbija i Balkan",
+			"titleLead": "Najbolji smeštaj",
+			"titleMiddle": "u",
+			"titleCountry": "Srbiji.",
+			"titleTail": "Po",
+			"titlePrices": "najboljim cenama.",
+			"subtitle": "Kvalitetan smeštaj širom Srbije.",
+			"verifiedReviews": "Recenzije sa stvarnih boravaka",
+			"noAccount": "Nalog nije potreban za rezervaciju",
+			"cancellation": "Jasni uslovi otkazivanja"
+		}
+	},
+	"ContactPage": {
+		"pageTitle": "Kontaktirajte nas",
+		"description": "Stupite u kontakt sa nama putem imejla, telefona ili WhatsApp-a. Obično odgovaramo u roku od jednog radnog dana.",
+		"ContactHeader": {
+			"badge": "Kontakt",
+			"title": "Kontaktirajte nas",
+			"description": "Uvek tražimo načine da poboljšamo naše proizvode i usluge. Kontaktirajte nas i recite nam kako možemo da Vam pomognemo."
+		},
+		"ContactInfo": {
+			"title": "Stupite u kontakt",
+			"description": "Javite se putem bilo kog kanala ispod. Obično odgovaramo u roku od jednog radnog dana.",
+			"whatsapp": "Pišite nam na WhatsApp"
+		},
+		"ContactForm": {
+			"title": "Pošaljite poruku",
+			"description": "Popunite formular i brzo ćemo Vam odgovoriti.",
+			"name": "Ime i prezime",
+			"namePlaceholder": "Vaše ime",
+			"company": "Kompanija",
+			"companyPlaceholder": "Naziv kompanije",
+			"email": "Imejl adresa",
+			"emailPlaceholder": "you@example.com",
+			"message": "Poruka",
+			"messagePlaceholder": "Upišite svoju poruku ovde",
+			"submit": "Pošalji",
+			"error": "Nismo mogli da pošaljemo Vašu poruku. Pokušajte ponovo.",
+			"successTitle": "Poruka je poslata",
+			"successDescription": "Hvala što ste nam se javili. Odgovorićemo na imejl adresu koju ste naveli.",
+			"sendAnother": "Pošalji drugu poruku"
+		}
+	},
+	"HelpPage": {
+		"HelpContent": {
+			"helpCenter": "Centar za pomoć",
+			"onThisPage": "Na ovoj stranici"
+		},
+		"topics": {
+			"forHosts": "Za domaćine",
+			"findAndBook": "Pronalaženje i rezervacija smeštaja",
+			"booking": "Rezervacija",
+			"claimBooking": "Preuzimanje rezervacije",
+			"reviews": "Recenzije",
+			"account": "Vaš nalog",
+			"cancellationPolicy": "Politika otkazivanja",
+			"timezone": "Vremenske zone"
+		},
+		"topicDescriptions": {
+			"forHosts": "Objavite i upravljajte oglasima i obrađujte zahteve za rezervaciju.",
+			"findAndBook": "Pretražite, filtrirajte i pošaljite zahtev za rezervaciju korak po korak.",
+			"booking": "Šta znači svaki status rezervacije i kako rezervacije napreduju.",
+			"claimBooking": "Povežite rezervaciju koju ste napravili kao gost sa svojim nalogom.",
+			"reviews": "Ko može da ostavi recenziju, kako funkcionišu ocene i kada se recenzije prikazuju.",
+			"account": "Šta Vam nalog omogućava i šta možete da promenite u podešavanjima.",
+			"cancellationPolicy": "Rokovi za povraćaj, rokovi i pravila otkazivanja od strane domaćina.",
+			"timezone": "Kako funkcionišu vremenske zone objekata i prelaz na letnje/zimsko računanje vremena."
+		}
+	},
+	"HelpIndexPage": {
+		"pageTitle": "Centar za pomoć",
+		"metaDescription": "Uputstva za goste i domaćine na BGApartman-u: pronalaženje i rezervacija smeštaja, statusi rezervacija, preuzimanje rezervacije, recenzije, Vaš nalog, otkazivanje i vremenske zone.",
+		"lead": "Sve što Vam je potrebno da BGApartman koristite sa sigurnošću. Pregledajte uputstva ispod ili izaberite temu iz bočne trake."
+	},
+	"HelpFindAndBookPage": {
+		"pageTitle": "Pronalaženje i rezervacija smeštaja",
+		"metaDescription": "Kako da pretražite BGApartman, filtrirate i sortirate rezultate, pročitate oglas i pošaljete zahtev za rezervaciju, bez plaćanja na internetu.",
+		"lead": "Pretražite po odredištu, datumima i gostima, uporedite smeštaje na listi i na mapi, a zatim proverite način rezervacije. Rezervacija na zahtev zahteva odobrenje domaćina; trenutna rezervacija se potvrđuje odmah. Nalog nije potreban i ovde se ne naplaćuje nikakav iznos.",
+		"summaryTitle": "Ukratko",
+		"summaryOne": "Pretražite po odredištu, datumima i gostima sa početne stranice ili sa stranice pretrage.",
+		"summaryTwo": "Filtrirajte po ceni, tipu objekta, sobama i sadržajima, a zatim sortirajte rezultate kako Vama odgovara.",
+		"summaryThree": "Pažljivo pročitajte oglas: kućna pravila, politiku otkazivanja i recenzije.",
+		"summaryFour": "Slanje zahteva je besplatno; plaćanje dogovarate sa objektom kasnije.",
+		"searchTitle": "Pretraga smeštaja",
+		"searchIntro": "Počnite na početnoj stranici sa karticom za pretragu ili otvorite pretragu sa bilo kog mesta.",
+		"searchStepWhere": "Kuda idete?",
+		"searchStepWhereBody": "Unesite grad, region ili adresu i izaberite predlog sa liste.",
+		"searchStepWhen": "Izaberite datume",
+		"searchStepWhenBody": "Vaši datumi boravka se proveravaju u odnosu na minimalni boravak objekta kada pošaljete zahtev.",
+		"searchStepWho": "Dodajte goste i sobe",
+		"searchStepWhoBody": "Odrasli, deca i sobe utiču na to koji se smeštaji pojavljuju u rezultatima.",
+		"searchResults": "Stranica pretrage prikazuje iste rezultate kao listu i na mapi. Pinovi odgovaraju listi: pomeranje ili zumiranje mape ažurira rezultate na to područje. Na manjim ekranima možete da se prebacujete između liste i mape.",
+		"filtersTitle": "Suzite rezultate",
+		"filtersBody": "Dugme Filteri otvara cenu, tip objekta, broj soba (spavaće sobe, ležajevi i kupatila) i sadržaje. Primenite ih da ažurirate pretragu ili ih obrišite da počnete ispočetka. Svaki primenjeni filter ostaje vidljiv iznad rezultata, tako da uvek znate šta je aktivno.",
+		"sortBody": "Sortirajte rezultate po opcijama Preporučeno, cena od najniže ka najvišoj ili od najviše ka najnižoj, i ocena gostiju. Opcija Preporučeno vrednuje ocene gostiju i cenu kako bi prvo prikazala najbolje sveobuhvatne opcije.",
+		"listingTitle": "Pročitajte oglas pre rezervacije",
+		"listingBody": "Otvorite bilo koji rezultat da vidite ceo oglas: fotografije, za koliko gostiju je predviđen, sadržaje, lokaciju na mapi, kućna pravila i politiku otkazivanja. Recenzije gostiju i ocena su niže na stranici. Proverite minimalni i maksimalni boravak kao i vremena prijave i odjave pre nego što nastavite.",
+		"requestTitle": "Rezervišite odmah ili pošaljite zahtev",
+		"requestIntro": "Kada Vam se smeštaj učini pravim, pređite na obrazac za rezervaciju.",
+		"requestStepDates": "Potvrdite datume i goste",
+		"requestStepDatesBody": "Obrazac ponovo proverava minimalni boravak, maksimalni boravak i kapacitet u odnosu na oglas.",
+		"requestStepDetails": "Dodajte svoje podatke",
+		"requestStepDetailsBody": "Ime, prezime, imejl i telefon, plus eventualni posebni zahtevi. Nalog nije potreban da biste poslali zahtev.",
+		"requestStepSend": "Proverite način rezervacije i pošaljite",
+		"requestStepSendBody": "Trenutna rezervacija odmah potvrđuje Vaš boravak bez odobrenja domaćina. Slanje zahteva za rezervaciju stvara zahtev na čekanju koji domaćin mora da prihvati. Neodgovoreni zahtevi ističu u roku od 24 sata ili u planirano vreme prijave ako je to ranije.",
+		"requestNoPayment": "Prilikom rezervacije ili slanja zahteva ne naplaćuje se nikakav iznos. Dolazak i plaćanje dogovorite direktno sa objektom.",
+		"afterTitle": "Nakon što pošaljete",
+		"afterBody1": "Stranica potvrde prikazuje Vaš trenutni status. Trenutne rezervacije su odmah potvrđene; zahtevi ostaju na čekanju dok ih domaćin ne prihvati. Sačuvajte link u obeleživače da biste proverili ponovo.",
+		"afterBody2": "Možete je pregledati u svakom trenutku preko opcije Pronađi rezervaciju sa svojom imejl adresom ili je preuzeti na svoj nalog da biste je videli u okviru Mojih rezervacija.",
+		"paymentsTitle": "Napomena o plaćanju",
+		"paymentsBody": "BGApartman još uvek ne naplaćuje niti obrađuje plaćanja. Plaćanje dogovorite direktno sa objektom. Proverite način rezervacije i uslove otkazivanja pre slanja.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedClaim": "Preuzimanje rezervacije",
+		"relatedAccount": "Vaš nalog",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpReviewsPage": {
+		"pageTitle": "Recenzije",
+		"metaDescription": "Kako funkcionišu recenzije na platformi BGApartman: ko može da napiše recenziju, rok od 90 dana, kako se izračunavaju ocene i kako funkcioniše moderacija.",
+		"lead": "Recenzije na platformi BGApartman dolaze samo od gostiju sa završenim boravkom, pa svaka ocena odražava stvarnu posetu. Ova stranica objašnjava ko može da ostavi recenziju, kako je objaviti, koliko vremena imate i kako funkcionišu ocene i moderacija.",
+		"summaryTitle": "Ukratko",
+		"summaryOne": "Samo gost sa završenim boravkom može da napiše recenziju objekta.",
+		"summaryTwo": "Jedna recenzija po rezervaciji, objavljuje se jednom i nikada se ne menja.",
+		"summaryThree": "Imate 90 dana od datuma odjave da je objavite.",
+		"summaryFour": "Recenzije su javne; naš tim može da sakrije one koje krše pravila.",
+		"eligibleTitle": "Ko može da ostavi recenziju",
+		"eligibleIntro": "Rezervacija ispunjava uslove za recenziju kada važi sve sledeće:",
+		"eligibleCompleted": "Boravak je označen kao završen. Domaćin ga označava kao završen na dan odjave ili kasnije.",
+		"eligibleYours": "Rezervacija pripada Vašem nalogu. Ako ste rezervisali kao gost, prvo je preuzmite.",
+		"eligibleWindow": "Nalazite se u roku od 90 dana nakon datuma odjave.",
+		"eligibleNotReviewed": "Za boravak još nije napisana recenzija.",
+		"eligibleSelf": "Ne možete da napišete recenziju za objekat čiji ste sami domaćin.",
+		"howTitle": "Kako ostaviti recenziju",
+		"howIntro": "Možete početi od završene rezervacije ili sa stranice objekta.",
+		"howStepFind": "Pronađite završeni boravak",
+		"howStepFindBody": "Otvorite Moje rezervacije i izaberite Ostavi recenziju na završenom boravku ili upotrebite opciju za boravak koji ispunjava uslove na stranici objekta.",
+		"howStepRate": "Izaberite ocenu",
+		"howStepRateBody": "Dodelite boravku ocenu od 1 do 5 zvezdica.",
+		"howStepWrite": "Napišite svoje iskustvo",
+		"howStepWriteBody": "Najviše 2.000 znakova. Opišite šta je bilo dobro i šta bi moglo bolje, a izostavite lične kontakt podatke.",
+		"howStepPreview": "Pregledajte i objavite",
+		"howStepPreviewBody": "Proverite pregled, pa objavite. Dijalog prikazuje objekat, Vaše datume i tačan rok pre nego što je pošaljete.",
+		"windowTitle": "Rok od 90 dana",
+		"windowBody1": "Rok za recenziju počinje kada boravak bude završen i ističe 90 dana nakon datuma odjave, računajući po lokalnoj vremenskoj zoni objekta. Tačan rok se prikazuje pre objavljivanja, na primer: ostavite recenziju do 12. oktobra po lokalnom vremenu objekta.",
+		"windowBody2": "Propušteni rok se ne može produžiti. Svaki završeni boravak može da dobije jednu recenziju, ali novi boravak uvek može ponovo da se oceni.",
+		"publicTitle": "Šta se dešava nakon objavljivanja",
+		"publicBody1": "Vaša recenzija postaje javna na stranici objekta sa Vašim imenom i mesecom boravka i odmah se uračunava u ocenu objekta.",
+		"publicBody2": "Gosti ne mogu da menjaju ni brišu recenzije nakon objavljivanja, zato je napišite kao konačnu verziju.",
+		"ratingsTitle": "Kako funkcionišu ocene",
+		"ratingsBody1": "Svaka recenzija nosi jednu ocenu od 1 do 5 zvezdica. Stranica objekta prikazuje broj recenzija i njihov prosek.",
+		"ratingsBody2": "Prosek se prikazuje kada objekat ima najmanje tri objavljene recenzije, tako da jedan boravak nikada ne određuje ocenu. Kada postoji više od pet recenzija, prikazuje se raspodela ocena i možete da filtrirate listu po broju zvezdica.",
+		"moderationTitle": "Moderacija",
+		"moderationBody": "Recenzije su javne i platforma ih ne uređuje. Naš tim za podršku može da sakrije recenziju koja krši pravila, kao što su spam, zloupotreba ili otkriveni lični podaci. Sakrivene recenzije prestaju da se uračunavaju u ocenu, ali ostaju vidljive njihovom autoru u odeljku Moje recenzije, a boravak ostaje ocenjen.",
+		"mineTitle": "Istorija Vaših recenzija",
+		"mineBody": "Moje recenzije prikazuje sve što ste objavili, najnovije prvo, uključujući sakrivene recenzije. Otvorite bilo koju da vidite celu recenziju i njenu trenutnu vidljivost.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedClaim": "Preuzimanje rezervacije",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpForHostsPage": {
+		"pageTitle": "Za domaćine",
+		"metaDescription": "Šta domaćini danas mogu da rade na BGApartman-u: objavljuju i upravljaju oglasima, obrađuju zahteve za rezervaciju, završavaju boravke i šta se još gradi.",
+		"lead": "Domaćinovanje na BGApartman-u znači oglašavanje prostora, odgovaranje na zahteve za rezervaciju i praćenje boravaka. Sve što Vam je potrebno nalazi se u radnom prostoru za domaćine, a ova stranica korak po korak objašnjava šta danas možete da uradite i kako.",
+		"summaryTitle": "Ukratko",
+		"summaryOne": "Objavite oglas pomoću vođenog obrasca za smeštaj, a zatim ga uredite u svakom trenutku.",
+		"summaryTwo": "Pregledajte zahteve za rezervaciju, potvrdite ih ili odbijte i završite boravke nakon odjave.",
+		"summaryThree": "Upravljajte svime iz radnog prostora za domaćine: kontrolna tabla, smeštaji i rezervacije.",
+		"summaryFour": "BGApartman još ne naplaćuje; plaćanje dogovorite direktno sa gostom.",
+		"workspaceTitle": "Vaš radni prostor za domaćine",
+		"workspaceIntro": "Prijavite se i pređite na domaćinski režim iz oblasti naloga. Radni prostor ima četiri mesta:",
+		"workspaceSwitch": "Koristite opciju Pređi na domaćinski režim u meniju naloga da uđete u radni prostor, a Pređi na gostujući režim da se vratite na stranu gosta. Na manjim ekranima radni prostor se otvara preko dugmeta za navigaciju u zaglavlju.",
+		"workspaceDashboard": "Kontrolna tabla",
+		"workspaceDashboardBody": "Vaša početna tačka, sa obaveštenjem kada rezervacije čekaju odgovor.",
+		"workspaceAdd": "Dodaj smeštaj",
+		"workspaceAddBody": "Obrazac korak po korak koji objavljuje novi oglas.",
+		"workspaceAccommodations": "Moji smeštaji",
+		"workspaceAccommodationsBody": "Pretražite i upravljajte svakim smeštajem koji nudite.",
+		"workspaceBookings": "Rezervacije",
+		"workspaceBookingsBody": "Zahtevi i boravci za sve Vaše oglase.",
+		"createTitle": "Objavite smeštaj",
+		"createIntro": "Svaki oglas se pravi pomoću istog vođenog obrasca. Opcija Nastavi proverava trenutni korak, a ništa se ne čuva dok ne objavite.",
+		"createStepBasics": "Osnovni podaci o objektu",
+		"createStepBasicsBody": "Izaberite tip objekta i šta gosti dobijaju, a zatim podesite kapacitet, spavače sobe, ležajeve i kupatila.",
+		"createStepLocation": "Lokacija",
+		"createStepLocationBody": "Unesite adresu i postavite pin na tačnu lokaciju objekta. Vremenska zona se otkriva na osnovu pina.",
+		"createStepAmenities": "Sadržaji",
+		"createStepAmenitiesBody": "Izaberite sve što gosti mogu da koriste, kao što su Wi-Fi, parking, kuhinja ili bazen.",
+		"createStepPhotos": "Fotografije i opis",
+		"createStepPhotosBody": "Napišite jasan naslov i opis i dodajte pet do deset fotografija. Prva fotografija je naslovna, a redosled možete da promenite.",
+		"createStepPricing": "Cene i dostupnost",
+		"createStepPricingBody": "Podesite cenu po noći i minimalni boravak, uz opcioni maksimalni boravak.",
+		"createStepRules": "Pravila za goste",
+		"createStepRulesBody": "Izaberite rezervaciju na zahtev ili trenutnu rezervaciju, a zatim podesite prijavu, odjavu i kućna pravila. Toplo preporučujemo rezervaciju na zahtev kako biste mogli da proverite dostupnost i pripremite se pre prihvatanja. Trenutna rezervacija se potvrđuje čak i pre nego što vidite obaveštenje.",
+		"createStepCancellation": "Politika otkazivanja",
+		"createStepCancellationBody": "Izaberite Fleksibilnu (24 sata), Umerenu (5 dana) ili Čvrstu (7 dana). Gosti dobijaju pun povraćaj do roka, a nakon njega nema povraćaja.",
+		"createStepReview": "Pregled i objavljivanje",
+		"createStepReviewBody": "Proverite pregled, a zatim objavite. Oglasi postaju vidljivi odmah; ako napustite obrazac pre objavljivanja, Vaši unosi se odbacuju.",
+		"manageTitle": "Upravljajte svojim smeštajem",
+		"manageIntro": "Otvorite Moji smeštaji da vidite svaki oglas koji objavljujete. Pretražite po nazivu ili filtrirajte po tipu objekta, a zatim otvorite oglas da njime upravljate. Svaki oglas ima tri kartice:",
+		"manageTabListing": "Oglas",
+		"manageTabListingBody": "Uredite osnovne podatke, lokaciju, sadržaje, fotografije, cene, rezervaciju i kućna pravila ili politiku otkazivanja. Metod rezervacije birate u okviru opcije Rezervacija i kućna pravila. Svaka sekcija se čuva nezavisno.",
+		"manageTabCalendar": "Kalendar",
+		"manageTabCalendarBody": "Pregled upravljanja dostupnošću. Sinhronizacija kalendara još nije aktivna.",
+		"manageTabSettings": "Podešavanja",
+		"manageTabSettingsBody": "Pregled podešavanja oglasa, kao što su ukidanje objave i naplata. Ove radnje još nisu aktivne.",
+		"availableNow": "Dostupno sada",
+		"previewOnly": "Samo pregled",
+		"manageLocked": "Izmene se primenjuju na buduće rezervacije. Postojeće rezervacije zadržavaju prvobitne uslove i metod; prelazak na trenutnu rezervaciju ne potvrđuje ranije zahteve na čekanju.",
+		"bookingsTitle": "Upravljajte zahtevima za rezervaciju",
+		"bookingsIntro": "Zahtevi i trenutne rezervacije pojavljuju se u odeljku Rezervacije. Trenutne rezervacije dolaze već potvrđene i obaveštavaju i Vas i gosta. Koristite kartice sa statusima ili pretragu gostiju, a otvorite Detalje za kontakt podatke, posebne zahteve i detalje boravka.",
+		"bookingsOrder": "Zahtevi na čekanju prikazuju se od najstarijeg, kako biste odgovorili onima koji najduže čekaju, a svi ostali statusi prikazuju se od najnovijeg.",
+		"bookingsActionsTitle": "Šta možete da uradite zavisi od statusa",
+		"bookingsPendingActions": "Potvrdite boravak ili odbijte zahtev.",
+		"bookingsConfirmedActions": "Označite boravak kao završen nakon odjave ili otkažite rezervaciju.",
+		"bookingsFinal": "Odbijene, otkazane i završene rezervacije su konačne i ne mogu se ponovo otvoriti.",
+		"bookingsNotice": "Platforma ne šalje automatske e-poruke za odbijanja ili otkazivanja. Ako se planovi promene, sami kontaktirajte gosta koristeći kontakt podatke iz rezervacije.",
+		"afterStayTitle": "Završite boravak",
+		"afterStayBody1": "Potvrđena rezervacija postaje završena samo kada je Vi označite, i to tek na dan ili posle vremena odjave. Uradite to nakon što se gost prijavio i otišao; nikada ne završavajte otkazanu rezervaciju ili nedolazak.",
+		"afterStayBody2": "Završetak boravka omogućava gostu da ostavi verifikovanu recenziju u roku od 90 dana. Recenzije su javne i ne mogu ih menjati ni Vi ni gost.",
+		"paymentsTitle": "Napomena o plaćanjima",
+		"paymentsBody": "BGApartman još ne naplaćuje niti obrađuje plaćanja. Potvrdom rezervacije prihvatate boravak; dolazak i plaćanje dogovorite direktno sa gostom. Ako otkažete potvrđenu rezervaciju, vratite sve što ste već naplatili; gost ima pravo na pun povraćaj.",
+		"soonTitle": "Još u izradi",
+		"soonIntro": "Nekoliko delova domaćinovanja još nije dostupno:",
+		"soonCalendar": "Sinhronizacija kalendara sa drugim platformama.",
+		"soonSettings": "Podešavanja smeštaja, ukidanje objave i brisanje.",
+		"soonNotifications": "Automatske e-poruke gostima za odbijanja, otkazivanja i završetke.",
+		"soonPayments": "Plaćanja i povraćaji preko platforme.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedCancellation": "Politika otkazivanja",
+		"relatedTimezone": "Vremenske zone objekata",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpAccountPage": {
+		"pageTitle": "Vaš nalog",
+		"metaDescription": "Šta Vam nalog na platformi BGApartman omogućava, kako da ga kreirate i šta možete da promenite u podešavanjima naloga, uključujući profil, bezbednost, sesije i brisanje naloga.",
+		"lead": "Nalog na jednom mestu čuva sve o Vašim putovanjima: rezervacije, sačuvane smeštaje, recenzije i Vaš radni prostor za domaćine. Kreiranje je besplatno i traje minut, a i dalje možete da rezervišete kao gost bez naloga. Ova stranica objašnjava šta Vam nalog omogućava i šta možete da promenite u podešavanjima.",
+		"summaryTitle": "Ukratko",
+		"summaryOne": "Nalog objedinjuje Vaše rezervacije, sačuvane smeštaje i recenzije.",
+		"summaryTwo": "Kreirajte ga besplatno pomoću imejla i lozinke ili nastavite uz Google.",
+		"summaryThree": "Promenite ime, lozinku i aktivne sesije u podešavanjima naloga.",
+		"summaryFour": "Nalog možete da obrišete u svakom trenutku; postojeće rezervacije ostaju zabeležene kod domaćina.",
+		"benefitsTitle": "Šta Vam nalog omogućava",
+		"benefitsIntro": "Rezervacija kao gost sasvim je u redu za jedan boravak. Nalog je taj koji sve povezuje:",
+		"benefitBookings": "Rezervacije",
+		"benefitBookingsBody": "Zahtevi koje pošaljete dok ste prijavljeni vezani su za Vaš nalog i pojavljuju se u odeljku Moje rezervacije na svakom uređaju.",
+		"benefitSaved": "Sačuvani smeštaji",
+		"benefitSavedBody": "Dodirnite srce na smeštaju koji Vam se sviđa i kasnije ga pronađite u odeljku Sačuvano.",
+		"benefitReviews": "Recenzije",
+		"benefitReviewsBody": "Vodite istoriju svojih recenzija i objavite verifikovanu recenziju nakon završenog boravka.",
+		"benefitClaim": "Preuzimanje gostujućih rezervacija",
+		"benefitClaimBody": "Rezervisali ste bez prijave? Preuzmite rezervaciju da biste je u svakom trenutku povezali sa svojim nalogom.",
+		"benefitHosting": "Domaćinski režim",
+		"benefitHostingBody": "Pređite na domaćinski režim da biste objavljivali i upravljali objektima sa istog naloga.",
+		"benefitSecurity": "Bezbednost naloga",
+		"benefitSecurityBody": "Promenite lozinku i pregledajte svaki uređaj prijavljen na Vaš nalog.",
+		"createTitle": "Kreirajte nalog",
+		"createIntro": "Registracija se sastoji od tri kratka koraka.",
+		"createStepSignUp": "Kreirajte nalog",
+		"createStepSignUpBody": "Registrujte se pomoću punog imena, imejl adrese i lozinke ili nastavite uz Google.",
+		"createStepVerify": "Verifikujte imejl",
+		"createStepVerifyBody": "Šaljemo šestocifreni kod na Vašu imejl adresu. Unesite ga da biste završili registraciju.",
+		"createStepReturn": "Prijavite se kad god se vratite",
+		"createStepReturnBody": "Koristite imejl i lozinku ili Google. Ako zaboravite lozinku, poslaćemo Vam kod za resetovanje imejlom.",
+		"settingsTitle": "Podešavanja Vašeg naloga",
+		"settingsIntro": "Podešavanja naloga imaju tri odeljka, a svaki se čuva zasebno:",
+		"settingsProfileTitle": "Profil",
+		"settingsProfileBody": "Promenite ime za prikaz koje se vidi na Vašim rezervacijama i pregledajte imejl adresu naloga sa statusom verifikacije.",
+		"settingsSecurityTitle": "Bezbednost",
+		"settingsSecurityBody": "Promenite lozinku, odlučite da li će se drugi uređaji odjaviti i pregledajte aktivne sesije sa podacima o uređaju, IP adresi i poslednjoj aktivnosti. Odjavite sve što ne prepoznajete.",
+		"settingsDangerTitle": "Zona opasnosti",
+		"settingsDangerBody": "Trajno obrišite svoj nalog i njegove sačuvane podatke. Potvrđujete unosom imejl adrese, a mi Vam šaljemo završni link za verifikaciju. Rezervacije koje ste već napravili ostaju zabeležene za domaćina.",
+		"togetherTitle": "Rezervacije, sačuvani smeštaji i recenzije",
+		"togetherBody": "Kada ste prijavljeni, lista Putovanja prikazuje sve rezervacije povezane sa Vašim nalogom, Sačuvano čuva smeštaje koji su Vam se svideli, a Recenzije čuvaju ono što ste objavili. Rezervacija napravljena kao gost može se preuzeti u svakom trenutku, a završeni boravak može da dobije recenziju kada se poveže sa Vašim nalogom.",
+		"hostingTitle": "Domaćinski režim sa istog naloga",
+		"hostingBody": "Isti nalog je i Vaš domaćinski nalog. Pređite na domaćinski režim iz menija naloga da biste dodali objekat, upravljali oglasima i rešavali zahteve za rezervaciju.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedClaim": "Preuzimanje rezervacije",
+		"relatedHosts": "Za domaćine",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpClaimBookingPage": {
+		"pageTitle": "Preuzimanje rezervacije",
+		"metaDescription": "Kako da povežete rezervaciju koju ste napravili bez naloga sa svojim BGApartman nalogom, šta preuzimanje menja i šta da uradite kada nešto ne funkcioniše.",
+		"lead": "Rezervisali ste boravak bez otvaranja naloga? Vaša rezervacija i dalje pripada imejl adresi koju ste koristili. Preuzimanje je povezuje sa Vašim BGApartman nalogom, pa se pojavljuje u odeljku Moje rezervacije i može se oceniti nakon završenog boravka. Ova stranica objašnjava kako preuzimanje funkcioniše i šta ne menja.",
+		"summaryTitle": "Ukratko",
+		"summaryOne": "Preuzimanje povezuje rezervaciju napravljenu kao gost sa Vašim nalogom.",
+		"summaryTwo": "Pronalaženje rezervacije nikada ne zahteva nalog, a preuzimanje zahteva.",
+		"summaryThree": "Ništa u vezi sa boravkom se ne menja: status, datumi i uslovi ostaju potpuno isti.",
+		"summaryFour": "Završen boravak mora se preuzeti pre nego što možete da ga ocenite.",
+		"whatTitle": "Šta preuzimanje radi",
+		"whatBody1": "Rezervacija napravljena bez prijave ostaje vezana za imejl adresu koju ste uneli. Svako ko može da otvori to sanduče može da je pronađe, a mi na nju možemo da pošaljemo bezbedan link za oporavak.",
+		"whatBody2": "Preuzimanje tu rezervaciju pridružuje Vašem BGApartman nalogu. Nakon toga se pojavljuje u odeljku Moje rezervacije na svakom uređaju na koji se prijavite i postaje dostupna za ocenjivanje kada se boravak završi.",
+		"whatBody3": "Preuzimanje je besplatno i ne menja ništa drugo: status, datumi, gosti i uslovi otkazivanja ostaju tačno onakvi kakvi su dogovoreni.",
+		"compareTitle": "Pronalaženje i preuzimanje",
+		"compareFindTitle": "Pronađi rezervaciju",
+		"compareFindBody": "Pregledajte svoje rezervacije samo pomoću imejl adrese koju ste koristili pri rezervaciji.",
+		"compareFindItem1": "Nije potreban nalog niti prijava",
+		"compareFindItem2": "Otvara se preko bezbednog linka iz Vaše imejl poruke",
+		"compareClaimTitle": "Preuzmi rezervaciju",
+		"compareClaimBody": "Povežite rezervaciju sa nalogom da bi se nalazila u odeljku Moje rezervacije.",
+		"compareClaimItem1": "Zahteva prijavu ili otvaranje naloga",
+		"compareClaimItem2": "Omogućava ocenjivanje završenog boravka",
+		"howTitle": "Kako da preuzmete svoju rezervaciju",
+		"howIntro": "Preuzimanje traje nekoliko minuta. Potrebno je samo jedno: nalog čija je verifikovana imejl adresa ista kao ona koju ste koristili pri rezervaciji.",
+		"howStepFind": "Otvorite Pronađi rezervaciju",
+		"howStepFindBody": "Pronađi rezervaciju je povezano u Vašoj imejl poruci o rezervaciji i dostupno u meniju sajta.",
+		"howStepEmail": "Unesite imejl adresu rezervacije",
+		"howStepEmailBody": "Koristite adresu koju ste uneli prilikom rezervacije. Ako za nju postoje rezervacije, poslaćemo bezbedan link.",
+		"howStepLink": "Otvorite bezbedan link",
+		"howStepLinkBody": "Link prikazuje Vaše rezervacije. Prijava nije potrebna za njihov pregled.",
+		"howStepAdd": "Izaberite Dodaj na moj nalog",
+		"howStepAddBody": "Time se pokreće postupak prijave ili registracije i pamti se koja rezervacija ste izabrali.",
+		"howStepConfirm": "Potvrdite preuzimanje",
+		"howStepConfirmBody": "Prijavite se sa odgovarajućom imejl adresom, pregledajte rezervaciju i izaberite Potvrdi i dodaj rezervaciju. Zatim se prikazuje odeljak Moje rezervacije.",
+		"rulesTitle": "Uslovi i ogranićenja",
+		"rulesEmailTitle": "Imejl adrese moraju da se poklapaju",
+		"rulesEmailBody": "Verifikovana imejl adresa Vašeg naloga mora biti ista adresa navedena pri rezervaciji. Velika i mala slova se ne razlikuju.",
+		"rulesOneAccountTitle": "Jedan nalog po rezervaciji",
+		"rulesOneAccountBody": "Ako je rezervacija već povezana sa drugim nalogom, ne može se ponovo preuzeti.",
+		"rulesRepeatTitle": "Ponovno preuzimanje je bezbedno",
+		"rulesRepeatBody": "Ako rezervacija već pripada Vama, ponovno preuzimanje je samo potvrđuje i ne menja ništa.",
+		"rulesLinkTitle": "Linkovi važe ogranićeno vreme",
+		"rulesLinkBody": "Link za oporavak važi do isteka. Ako je istekao, zatražite novi preko opcije Pronađi rezervaciju.",
+		"securityTitle": "Čuvajte svoj link u tajnosti",
+		"securityBody": "Link za oporavak dokazuje pristup imejl adresi rezervacije, pa ga tretirajte kao ključ: svako ko ga otvori može da vidi rezervacije za tu adresu. Link Vas ne prijavljuje, a preuzimanje i dalje zahteva lozinku Vašeg naloga i verifikovanu imejl adresu.",
+		"troubleTitle": "Ako nešto ne funkcioniše",
+		"troubleNoEmailTitle": "Imejl nije stigao",
+		"troubleNoEmailBody": "Proverite fasciklu sa neželjenom poštom i potvrdite da ste uneli adresu koju ste koristili pri rezervaciji. Zbog privatnosti, zahtev uvek daje istu potvrdu bez obzira na to da li rezervacije postoje.",
+		"troubleMismatchTitle": "Vaš nalog koristi drugu imejl adresu",
+		"troubleMismatchBody": "Prijavite se nalogom koji koristi imejl adresu rezervacije ili prvo verifikujte tu adresu na svom nalogu. Preuzimanje se odbija kada se imejl adrese razlikuju.",
+		"troubleLinkedTitle": "Rezervacija je već povezana",
+		"troubleLinkedBody": "Ako pripada drugom nalogu, ne može se preneti. Ako je već Vaša, stranica za preuzimanje to samo potvrđuje umesto da je doda dvaput.",
+		"troubleExpiredTitle": "Link je istekao",
+		"troubleExpiredBody": "Zatražite novi link preko opcije Pronađi rezervaciju sa istom imejl adresom.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedCancellation": "Politika otkazivanja",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpBookingPage": {
+		"pageTitle": "Rezervacija",
+		"metaDescription": "Kako rezervacije funkcionišu na BGApartman-u: šta znače statusi na čekanju, potvrđeno, odbijeno, otkazano i završeno, kako se dostiže svaki status i šta sledi.",
+		"lead": "Svaki smeštaj nudi rezervaciju na zahtev ili trenutnu rezervaciju. Zahtev traži odobrenje domaćina; trenutna rezervacija se potvrđuje odmah. Ovde se ne naplaćuje nijedan iznos. Status Vaše rezervacije beleži šta se dešava od podnošenja zahteva do kraja boravka.",
+		"summaryTitle": "Ukratko",
+		"summaryRequest": "Proverite način rezervacije: rezervacija na zahtev traži odobrenje domaćina; trenutna rezervacija se potvrđuje odmah.",
+		"summaryStatuses": "Rezervacija može biti na čekanju, potvrđena, odbijena, otkazana, zahtev može isteči ili biti završena.",
+		"summaryHost": "Domaćini prihvataju ili odbijaju zahteve. Trenutne rezervacije preskaču korak odobrenja. Domaćini označavaju stvarne boravke kao završene nakon odjave.",
+		"summaryNoPayment": "BGApartman ne prima plaćanja. Plaćanje dogovarate direktno sa objektom.",
+		"journeyTitle": "Kako rezervacija napreduje",
+		"journeyIntro": "Rezervacije na zahtev prolaze kroz korake odobrenja u nastavku. Trenutna rezervacija preskače status na čekanju i počinje kao potvrđena.",
+		"journeyStepRequest": "Pošaljete zahtev",
+		"journeyStepRequestBody": "Izaberite datume i goste, zatim pošaljite svoje kontakt podatke. Nalog nije potreban.",
+		"journeyStepPendingBody": "Objekat proverava dostupnost za Vaše datume.",
+		"journeyStepConfirmedBody": "Datumi su prihvaćeni. Dogovorite dolazak i plaćanje sa objektom.",
+		"journeyStepCompletedBody": "Nakon odjave, objekat označava boravak kao završen.",
+		"journeyBranch": "Rezervacija može i prerano da se završi: objekat može odbiti zahtev na čekanju ili otkazati potvrđenu rezervaciju. Otkazivanje od strane domaćina pre prijave daje Vam pravo na pun povraćaj svega naplaćenog.",
+		"cancellationPolicyLink": "Pročitajte politiku otkazivanja",
+		"statusesTitle": "Šta znači svaki status",
+		"statusesIntro": "Rezervacija u svakom trenutku ima tačno jedan status. Ista obojena oznaka prikazuje se u opciji Moje rezervacije i na listi rezervacija objekta.",
+		"howYouGetIt": "Kako se dostiže",
+		"whatHappensNext": "Šta sledi",
+		"pendingSubtitle": "Čeka potvrdu",
+		"pendingMeaning": "Vaš zahtev je sačuvan i objekat još nije odgovorio. Ništa nije rezervisano i ne dugujete nikakvo plaćanje.",
+		"pendingHow": "Rezervacije na zahtev počinju ovde. Trenutne rezervacije umesto toga počinju kao potvrđene.",
+		"pendingNext": "Domaćin mora prihvatiti ili odbiti zahtev u roku od 24 sata, ili pre planirane prijave ako je to ranije. Zahtevi bez odgovora ističu i gost dobija imejl. Pratite svoj status preko sačuvane veze iz potvrde, opcije Pronalaženje rezervacije ili Moje rezervacije.",
+		"confirmedSubtitle": "Objekat je prihvatio Vaše datume",
+		"confirmedMeaning": "Vaša rezervacija je stvarna. Objekat je potvrdio dostupnost za Vaš boravak.",
+		"confirmedHow": "Domaćin prihvata zahtev na čekanju ili Vi pošaljete trenutnu rezervaciju. Imejl sa potvrdom šalje se kontaktu navedenom u rezervaciji.",
+		"confirmedNext": "Boravite, a objekat završava rezervaciju nakon odjave. Objekat i dalje može otkazati pre prijave.",
+		"declinedSubtitle": "Zahtev nije prihvaćen",
+		"declinedMeaning": "Objekat nije mogao da ugosti ovaj boravak, pa on nije rezervisan.",
+		"declinedHow": "Objekat odbija zahtev na čekanju.",
+		"declinedNext": "Sa ovom rezervacijom se ništa drugo ne dešava. Potražite drugi smeštaj; odbijen zahtev ne može ponovo da se otvori.",
+		"cancelledSubtitle": "Rezervacija je okončana pre boravka",
+		"cancelledMeaning": "Rezervacija je otkazana. Otkazivanje od strane objekta pre prijave uvek Vam daje pravo na pun povraćaj svega naplaćenog.",
+		"cancelledHow": "Objekat otkazuje potvrđenu rezervaciju. Ako se otkaže u poslednja 24 sata pre prijave, to se računa kao hitno otkazivanje i naš tim za podršku dobija obaveštenje.",
+		"cancelledNext": "Rezervacija je zatvorena i ne može ponovo da se otvori.",
+		"completedSubtitle": "Boravak je završen",
+		"completedMeaning": "Prijavili ste se, boravili i odjavili. Objekat je označio rezervaciju kao završenu na dan odjave ili kasnije.",
+		"completedHow": "Objekat završava potvrđenu rezervaciju nakon vremena odjave.",
+		"completedNext": "Možete napisati recenziju boravka u roku od 90 dana nakon odjave.",
+		"changesTitle": "Kako se statusi menjaju",
+		"changesIntro": "Objekat upravlja životnim ciklusom rezervacije. Promene statusa slede utvrđene tokove:",
+		"changesFinal": "Odbijeno, otkazano i završeno su konačni statusi. Zatvorena rezervacija nikada ne može ponovo da se otvori niti da promeni status.",
+		"findingTitle": "Rezervišite bez naloga",
+		"findingBody1": "Možete zatražiti boravak bez pravljenja naloga. Zahtev je povezan sa imejl adresom koju unesete.",
+		"findingBody2": "Koristite opciju Pronalaženje rezervacije sa tom adresom da vidite svoje rezervacije. Dodavanje rezervacije na Vaš nalog putem opcije Preuzimanje rezervacije povezuje je sa Vašim profilom i ne menja njen status.",
+		"reviewsTitle": "Recenzije dolaze nakon završenih boravaka",
+		"reviewsBody": "Recenziju je moguče napisati samo za završen boravak. Imate 90 dana od datuma odjave da objavite recenziju, a objavljena recenzija ne može da se menja.",
+		"paymentsTitle": "Napomena o plaćanjima",
+		"paymentsBody": "BGApartman još ne prima niti obrađuje plaćanja. Status potvrđeno znači da je objekat prihvatio Vaše datume, a ne da je plaćanje izvršeno. Plaćanje dogovorite direktno sa objektom; kada plaćanja budu dostupna, ova stranica če objasniti kako funkcionišu.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedFindAndBook": "Pronađite i rezervišite smeštaj",
+		"relatedClaim": "Preuzimanje rezervacije",
+		"relatedTimezone": "Vremenske zone objekta",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpTimezonePage": {
+		"pageTitle": "Vremenske zone objekata",
+		"metaDescription": "Kako BGApartman upravlja vremenskim zonama objekata: kako se vremenska zona oglasa otkriva iz njegove lokacije na mapi, šta je koristi i kako se obrađuju prelasci na letnje/zimsko računanje vremena.",
+		"lead": "Svaki objekat na BGApartman ima jednu vremensku zonu, otkrivenu na osnovu njegovog položaja na mapi. Vremena prijave i odjave, datumi boravka i rokovi otkazivanja prate to lokalno vreme. Ova stranica objašnjava odakle vremenska zona dolazi, na šta utiče i šta se dešava kada se satovi menjaju.",
+		"summaryTitle": "Ukratko",
+		"summaryOne": "Svaki objekat ima jednu vremensku zonu, preuzetu sa svoje lokacije na mapi.",
+		"summaryTwo": "Prijava, odjava, datumi boravka i rokovi koriste lokalno vreme objekta, a ne vreme Vašeg uređaja.",
+		"summaryThree": "Vremenska zona se beleži uz Vašu rezervaciju i ne menja se kada se oglas izmeni.",
+		"summaryFour": "Prelasci na letnje/zimsko računanje vremena dolaze iz imenovane vremenske zone; jedan dan se uvek računa kao 24 sata.",
+		"whyTitle": "Zašto jedna zajednička vremenska zona",
+		"whyBody1": "Boravak se odvija u objektu, pa se njegov raspored piše po satu objekta. Kada oglas kaže da je prijava od 14:00, to znači 14:00 tamo gde se objekat nalazi, vreme koje je važno za ključeve, osoblje i sam objekat.",
+		"whyBody2": "Jedna vremenska zona takođe čini rokove nedvosmislenim. Rok za otkazivanje je jedan tačan trenutak u vremenu, gde god u svetu gost bio dok ga čita.",
+		"sourceTitle": "Odakle dolazi vremenska zona",
+		"sourceIntro": "Domaćini ne biraju vremensku zonu. BGApartman je otkriva na osnovu lokacije objekta.",
+		"sourceStepPin": "Postavite pin na mapi",
+		"sourceStepPinBody": "Domaćin postavlja adresu i spušta pin na tačan položaj objekta.",
+		"sourceStepDetect": "Otkrivanje zone",
+		"sourceStepDetectBody": "Koordinate se prevode u imenovanu zonu, kao što je Europe/Belgrade.",
+		"sourceStepUse": "Vremena je prate",
+		"sourceStepUseBody": "Oglas, rezervacije i rokovi koriste to lokalno vreme.",
+		"sourceBody1": "Rezultat je imenovana IANA vremenska zona, a ne fiksni broj poput UTC+2. Imenovana zona nosi pravila letnjeg/zimskog računanja vremena za taj region, pa se tačan pomak primenjuje na svaki datum u godini.",
+		"sourceBody2": "Ako pin padne na mesto gde je moguće više vremenskih zona, domaćin se zamoli da ga pomeri na tačan položaj objekta, umesto da sistem nagađa. Ako otkrivanje ne uspe, polje nudi ponovni pokušaj pre nego što oglas može da se objavi.",
+		"sourceBody3": "Domaćini vide otkrivenu vremensku zonu kao vrednost samo za čitanje u odeljcima Lokacija i Kućna pravila svog oglasa.",
+		"usedForTitle": "Šta koristi vremensku zonu objekta",
+		"usedForCheckIn": "Vremena prijave i odjave",
+		"usedForCheckInBody": "Časovi dolaska i odlaska su lokalni za objekat.",
+		"usedForDates": "Datumi boravka",
+		"usedForDatesBody": "Od petka do nedelje znači petak i nedelja po vremenu objekta, a ne po Vašem.",
+		"usedForCancellation": "Rokovi za otkazivanje",
+		"usedForCancellationBody": "Svaki rok prikazuje zonu objekta i pomak koji važi na taj datum.",
+		"usedForReview": "Period za recenziju",
+		"usedForReviewBody": "Period od 90 dana za recenziju nakon odjave završava se po lokalnom vremenu objekta.",
+		"lockedTitle": "Zaključava se pri rezervaciji",
+		"lockedBody1": "Kada pošaljete zahtev za rezervaciju, vremenska zona objekta i tačni trenuci prijave i odjave beleže se uz rezervaciju.",
+		"lockedBody2": "Ako domaćin kasnije izmeni oglas, čak i njegovu adresu ili pin na mapi, Vaša rezervisana vremena, rokovi otkazivanja i period za recenziju ostaju tačno kakvi su bili. Izmena oglasa utiče samo na nove zahteve.",
+		"timeTitle": "Kako se računa vreme",
+		"timeBody1": "Vreme pre prijave računa se u proteklim satima, pa jedan dan uvek znači 24 sata, čak i kada dođe do prelaska na letnje/zimsko računanje vremena. Tri dana pre prijave je tačno 72 sata pre zabeleženog trenutka prijave.",
+		"timeBody2": "Svaki rok prikazuje pomak koji važi na njegov datum, pa čas nikada nije dvosmislen.",
+		"timeExampleTitle": "Isti trenutak, dva sata",
+		"timeExampleProperty": "14:00, lokalno vreme objekta u Beogradu",
+		"timeExampleGuest": "16:00 u Dubaiju tokom letnjeg vremena, 17:00 zimi",
+		"timeExampleBody": "Sat objekta se ne pomera; menja se samo pomak na Vašem satu.",
+		"dstTitle": "Kada se satovi menjaju",
+		"dstBody1": "Dva puta godišnje lokalni satovi se pomeraju napred ili nazad za jedan sat. Ako lokalno vreme ne postoji jer je taj sat preskočen, ili se javlja dvaput jer je sat ponovljen, BGApartman odbija to vreme umesto da ga tiho pomeri.",
+		"dstBody2": "Domaćini vide jasnu poruku i mogu da izaberu drugo vreme; gosti nikada ne dobijaju trenutak prijave koji je tiho pomeren. Imenovana vremenska zona obezbeđuje pravilo, pa niko ne mora da zna koje zemlje primenjuju letnje/zimsko računanje vremena.",
+		"dstSpringTitle": "Pomeranje napred u proleće",
+		"dstSpringBody": "Preskočeni sat ne postoji, pa tražimo drugo vreme.",
+		"dstFallTitle": "Vraćanje nazad u jesen",
+		"dstFallBody": "Ponovljeni sat je dvosmislen, pa tražimo drugo vreme.",
+		"relatedTitle": "Srodna pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedCancellation": "Politika otkazivanja",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"HelpCancellationPolicyPage": {
+		"pageTitle": "Politika otkazivanja",
+		"metaDescription": "Fleksibilna, umerena i stroga politika otkazivanja, tačni rokovi za povraćaj, zaključani uslovi rezervacije i šta se dešava kada domaćin otkaže.",
+		"lead": "Svaki smeštaj na BGApartman-u ima politiku otkazivanja i vidite je pre nego što rezervišete. Ona određuje povraćaj na koji imate pravo ako otkažete, u zavisnosti od toga koliko vremena ostaje do prijave.",
+		"summaryTitle": "Ukratko",
+		"summaryDefault": "Podrazumevana fleksibilna politika daje pun povraćaj do 24 sata pre prijave, a nakon toga nema povraćaja.",
+		"summaryHosts": "Domaćini biraju fleksibilnu (24 sata), umerenu (5 dana) ili strogu (7 dana). Svaka unapred definisana opcija daje pun povraćaj do svog roka i nula nakon njega.",
+		"summaryPermission": "Otkazivanje je uvek dozvoljeno pre prijave. Politika određuje povraćaj, a ne to da li smete da otkažete.",
+		"summaryLocked": "Uslovi pod kojima rezervišete su zaključani. Kasnije izmene oglasa ne utiču na Vašu rezervaciju.",
+		"standardTitle": "Podrazumevano: fleksibilna",
+		"standardBody1": "Novi oglasi počinju sa fleksibilnom politikom: otkažite do 24 protekla sata pre planirane prijave za pun povraćaj po politici. Nakon tog tačnog roka povraćaj je nula.",
+		"standardBody2": "Domaćin može da izabere umerenu ili strogu politiku prilikom kreiranja ili izmene oglasa. Postojeće rezervacije zadržavaju zabeleženu politiku, uključujući prethodno dogovorene rasporede.",
+		"customTitle": "Tri jasna izbora politike",
+		"customIntro": "Svaka unapred definisana opcija ima jedan rok. Otkažite na taj rok ili pre njega za pun povraćaj; otkažite posle njega bez povraćaja. Delimični povraćaji nisu deo ove tri opcije.",
+		"customTableTime": "Politika",
+		"customTableRefund": "Rok za pun povraćaj",
+		"rangeSeven": "7 ili više dana pre prijave",
+		"rangeSevenRefund": "Pun povraćaj (100%)",
+		"rangeFive": "5-7 dana pre prijave",
+		"rangeThree": "3-5 dana pre prijave",
+		"rangeOne": "1-3 dana pre prijave",
+		"rangeFinal": "Poslednja 24 sata pre prijave",
+		"hostSets": "Domaćin određuje 100%, 50% ili 0%",
+		"boundaryTitle": "Gde su granice",
+		"boundaryBody": "Otkazivanje tačno na fleksibilnom roku od 24 sata, umerenom od 120 sati ili strogom od 168 sati donosi pun povraćaj. Svako otkazivanje posle primenljivog roka ne donosi povraćaj po toj opciji.",
+		"decreasingBody": "Rok se zamrzava kada rezervišete. Kasnija izmena oglasa ili politike nikada ne menja uslove Vaše rezervacije.",
+		"timingTitle": "Kako se računa vreme",
+		"timingBody1": "Dan znači 24 uzastopna sata pre planiranog vremena prijave, a ne kalendarski dan.",
+		"timingBody2": "Oduzimamo 24, 120 ili 168 proteklih sati od planirane prijave, a zatim prikazujemo tačan rok u vremenskoj zoni objekta. Letnje/zimsko računanje vremena može da promeni prikazano vreme na satu. Na primer: otkazivanje na prikazani lokalni rok ili pre njega kvalifikuje se za pun povraćaj.",
+		"lockedTitle": "Vaši uslovi su zaključani kada rezervišete",
+		"lockedBody": "Kada pošaljete zahtev za rezervaciju, beležimo politiku, vremensku zonu objekta i tačno vreme prijave za tu rezervaciju. Ako domaćin kasnije izmeni oglas ili njegovu politiku, Vaša rezervacija zadržava uslove pod kojima ste rezervisali.",
+		"cancellingTitle": "Otkazivanje rezervacije",
+		"cancellingBody1": "Pre prijave možete da otkažete rezervaciju. Politika određuje Vaš povraćaj; ona nikada ne određuje da li Vam je dozvoljeno da otkažete.",
+		"cancellingBody2": "Zahtev na čekanju još nije prihvaćen, pa njegovo povlačenje ništa ne košta.",
+		"cancellingBody3": "Kada prijava počne, rokovi pre dolaska više ne važe. Boravci koji su već počeli ne ispunjavaju uslove za povraćaj zbog otkazivanja u trenutnoj verziji.",
+		"cancellingBody4": "Završene, već otkazane ili odbijene rezervacije ne mogu ponovo da se otkažu.",
+		"hostTitle": "Ako domaćin otkaže",
+		"hostBody1": "Ako domaćin otkaže pre prijave, imate pravo na pun povraćaj svakog naplaćenog iznosa za boravak, bez obzira na to šta kaže politika otkazivanja za goste.",
+		"hostBody2": "Ako domaćin otkaže u roku od 24 sata od prijave, to tretiramo kao hitno otkazivanje: bivate obavešteni i naš tim za podršku otvara hitan slučaj da Vam pomogne.",
+		"seePolicyTitle": "Gde da pronađete politiku oglasa",
+		"seePolicyBody": "Svaki oglas sadrži svoju politiku otkazivanja. Pregledajte je pre nego što pošaljete zahtev za rezervaciju, zajedno sa cenom, kućnim pravilima i detaljima prijave.",
+		"paymentsTitle": "Plaćanja i povraćaji danas",
+		"paymentsBody": "BGApartman još ne prikuplja niti obrađuje plaćanja. Platforma ne uzima novac kada rezervišete, pa za sada gore navedeni procenti opisuju uslove otkazivanja za Vaš boravak, a ne povraćaj izvršenog plaćanja. Kada plaćanja budu pokrenuta, ažuriračemo ovu stranicu sa tačnim načinom obrade povraćaja.",
+		"relatedTitle": "Povezana pomoć",
+		"relatedBooking": "Kako funkcioniše rezervacija",
+		"relatedTimezone": "Vremenske zone objekata",
+		"relatedForHosts": "Za domaćine",
+		"questions": "Imate još pitanja?",
+		"contactSupport": "Kontaktirajte naš tim za podršku"
+	},
+	"FindBookingPage": {
+		"FindBookingClaimButton": {
+			"add": "Dodaj na moj nalog",
+			"failed": "Nismo mogli da nastavimo. Dozvolite skladištenje sesije u ovom pregledaču i pokušajte ponovo."
+		},
+		"requestAcknowledged": "Ako pronađemo rezervacije za ovu imejl adresu, poslaćemo Vam bezbedan link.",
+		"FindBookingHeader": {
+			"title": "Pronađite svoju rezervaciju",
+			"description": "Pristupite svojim rezervacijama bezbedno pomoću imejl adrese. Prijava nije potrebna."
+		},
+		"FindBookingForm": {
+			"email": "Imejl adresa",
+			"emailPlaceholder": "you@example.com",
+			"emailHint": "Unesite imejl adresu koju ste koristili pri rezervaciji da biste zatražili bezbedan link.",
+			"submit": "Pošalji link za rezervaciju",
+			"submitting": "Slanje linka...",
+			"checkInbox": "Proverite prijemno sanduče",
+			"inboxHint": "Otvorite link u imejl poruci da biste videli svoje rezervacije. Ako ne stigne, proverite fasciklu sa neželjenom poštom i imejl adresu iznad.",
+			"stepEmail": "Unesite imejl sa kojim ste rezervisali",
+			"stepLink": "Otvorite link koji Vam pošaljemo",
+			"stepBooking": "Pogledajte detalje svoje rezervacije"
+		},
+		"FindBookingDetails": {
+			"invalidTitle": "Ovaj link više nije važeći",
+			"invalidDescription": "Link je nevažeći ili je istekao. Zatražite novi link da biste videli svoje rezervacije.",
+			"requestNewLink": "Zatraži novi link",
+			"useAnotherEmail": "Koristi drugu imejl adresu",
+			"emptyTitle": "Nema pronađenih rezervacija",
+			"emptyDescription": "Trenutno nema rezervacija za ovu verifikovanu imejl adresu."
+		},
+		"FindBookingDetailsListHeader": {
+			"title": "Vaše rezervacije",
+			"description": "Rezervacije za imejl adresu koju ste verifikovali. Status pokazuje da li je domaćin potvrdio Vaš boravak."
+		},
+		"FindBookingDetailsItem": {
+			"alreadyLinked": "Ova rezervacija je već povezana sa nalogom. Možete njome da upravljate iz odeljka Moje rezervacije na tom nalogu.",
+			"checkIn": "Prijava",
+			"checkOut": "Odjava",
+			"guests": "Gosti",
+			"adult": "odrasla osoba",
+			"adults": "odrasle osobe",
+			"child": "dete",
+			"children": "dece"
+		},
+		"FindBookingDetailsDialog": {
+			"view": "Prikaži detalje",
+			"viewLabel": "Prikaži detalje rezervacije za {name}",
+			"close": "Zatvori"
+		},
+		"FindBookingDetailsDialogHeader": {
+			"title": "Detalji rezervacije"
+		},
+		"FindBookingDetailsDialogContent": {
+			"checkIn": "Prijava",
+			"checkOut": "Odjava",
+			"guests": "Gosti",
+			"adult": "odrasla osoba",
+			"adults": "odrasle osobe",
+			"child": "dete",
+			"children": "dece",
+			"guestName": "Ime gosta",
+			"email": "Imejl adresa",
+			"phone": "Broj telefona",
+			"specialRequests": "Posebni zahtevi"
+		},
+		"FindBookingDetailsLoading": {
+			"loading": "Učitavanje Vaših rezervacija"
+		}
+	},
+	"ClaimBookingPage": {
+		"ClaimBookingHeader": {
+			"title": "Dodajte rezervaciju na svoj nalog",
+			"description": "Potvrdite ovu rezervaciju da biste njome upravljali iz odeljka Moje rezervacije. Vaš nalog mora imati istu verifikovanu imejl adresu kao rezervacija."
+		},
+		"ClaimBookingContent": {
+			"noBookingTitle": "Prvo izaberite rezervaciju",
+			"noBookingDescription": "Pronađite svoju rezervaciju pomoću linka u imejl poruci, zatim izaberite Dodaj na moj nalog.",
+			"stay": "{checkIn} do {checkOut}",
+			"confirm": "Potvrdi i dodaj rezervaciju",
+			"adding": "Dodavanje rezervacije...",
+			"added": "Rezervacija je dodata na Vaš nalog.",
+			"alreadyAdded": "Ova rezervacija je već na Vašem nalogu.",
+			"myBookings": "Idi na Moje rezervacije",
+			"findBooking": "Pronađi rezervaciju"
+		},
+		"ClaimBookingContentLoading": {
+			"loading": "Provera Vaše rezervacije"
+		}
+	},
+	"ReviewsFeature": {
+		"ReviewDialog": {
+			"leaveReview": "Ostavite recenziju",
+			"deadline": "Ostavite recenziju do {date} po lokalnom vremenu objekta ({timeZone}).",
+			"cancel": "Otkaži"
+		},
+		"ReviewDialogAccommodationInfo": {
+			"title": "Ocenite svoj boravak",
+			"stay": "Vaš boravak: {checkIn} do {checkOut}"
+		},
+		"ReviewDialogForm": {
+			"comment": "Vaše iskustvo",
+			"commentHint": "Podelite šta je bilo dobro i šta bi moglo bolje. Najviše 2.000 karaktera. Ne navodite lične kontakt podatke u recenziji.",
+			"preview": "Pregled recenzije",
+			"chooseRating": "Izaberite ocenu",
+			"previewEmpty": "Tekst Vaše recenzije biće prikazan ovde.",
+			"immutable": "Vaša recenzija je javna i ne može se menjati nakon objavljivanja. Svaka završena rezervacija može se oceniti samo jednom.",
+			"publish": "Objavi recenziju",
+			"published": "Vaša recenzija je objavljena."
+		},
+		"ReviewDialogRating": {
+			"rating": "Ukupna ocena",
+			"stars": "{rating} / 5"
+		},
+		"Reviews": {
+			"title": "Recenzije gostiju",
+			"average": "{average} od 5",
+			"count": "{count} recenzija",
+			"noReviews": "Još nema recenzija",
+			"firstReview": "Samo gosti sa završenom rezervacijom mogu oceniti ovaj smeštaj.",
+			"distribution": "Raspodela ocena",
+			"filterRating": "Prikaži recenzije sa ocenom {rating} ({count})",
+			"filtered": "Prikazane su recenzije sa ocenom {rating}",
+			"clearFilter": "Prikaži sve ocene",
+			"showAll": "Prikaži svih {count} recenzija"
+		}
+	},
+	"MyReviewsPage": {
+		"MyReviewDetailsDialog": {
+			"title": "Moja recenzija",
+			"view": "Prikaži svoju recenziju",
+			"close": "Zatvori",
+			"notFoundTitle": "Recenzija nije pronađena",
+			"notFoundDescription": "Ova recenzija nije dostupna ili ne pripada Vašem nalogu."
+		},
+		"MyReviewDetailsDialogHeader": {
+			"unavailable": "Smeštaj više nije dostupan",
+			"hidden": "Sakriveno od javnosti",
+			"published": "Objavljeno",
+			"stay": "Vaš boravak: {checkIn} do {checkOut}"
+		},
+		"MyReviewDetailsDialogContent": {
+			"publishedNotice": "Vaša recenzija je javna. Objavljene recenzije se ne mogu menjati, a svaka završena rezervacija može se oceniti samo jednom.",
+			"hiddenNotice": "Naš tim za podršku sakrio je ovu recenziju od javnosti. Ona više ne utiče na ocenu smeštaja. I dalje je možete pročiti ovde, ali ova rezervacija ne može ponovo biti ocenjena.",
+			"contentLabel": "Vaša poslata recenzija",
+			"rating": "{rating} od 5",
+			"submitted": "Poslato {date}",
+			"viewAccommodation": "Prikaži recenzije smeštaja"
+		},
+		"pageTitle": "Moje recenzije",
+		"emptyTitle": "Još niste ocenili nijedan boravak",
+		"emptyDescription": "Nakon što domaćin označi boravak kao završen, imate 90 dana od odjave da podelite svoje iskustvo. Pronađite završen boravak u svojim rezervacijama da biste napisali recenziju.",
+		"viewBookings": "Prikaži moje rezervacije",
+		"MyReviewsHeader": {
+			"title": "Moje recenzije",
+			"description": "Recenzije koje ste napisali, najnovije prvo. Otvorite recenziju da biste videli celokupno iskustvo i njenu javnu vidljivost.",
+			"reviewStay": "Pronađite boravak za ocenjivanje"
+		},
+		"MyReviewItem": {
+			"unavailable": "Smeštaj više nije dostupan",
+			"hidden": "Sakriveno od javnosti",
+			"published": "Objavljeno",
+			"rating": "{rating} od 5 zvezdica",
+			"submitted": "Poslato {date}",
+			"view": "Prikaži recenziju"
+		}
+	},
+	"AdminDashboardPage": {
+		"pageTitle": "Kontrolna tabla | Admin",
+		"adminLabel": "Admin",
+		"dashboard": "Kontrolna tabla"
+	},
+	"AdminReviewsPage": {
+		"AdminReviewSupport": {
+			"title": "Rešavanje završenog boravka",
+			"description": "Koristite ovo samo nakon što proverite da se gost prijavio i odjavio. Unesite ID rezervacije iz njegovog linka za rezervaciju i zabeležite dokaz. Samo potvrđene rezervacije na dan odjave ili posle mogu biti završene. Rok za recenziju od 90 dana i dalje važi.",
+			"bookingId": "ID rezervacije",
+			"reason": "Provera i razlog",
+			"submit": "Potvrdi završetak boravka"
+		},
+		"pageTitle": "Recenzije",
+		"status": "Vidljivost recenzija",
+		"all": "Sve recenzije",
+		"empty": "Nema recenzija za ovaj prikaz",
+		"AdminReviewsHeader": {
+			"title": "Moderacija recenzija",
+			"description": "Sakrijte recenzije samo zbog kršenja pravila, spama ili otkrivenih ličnih podataka. Sakrivene recenzije se ne računaju u javne ocene. Rezervacija ostaje ocenjena i kada je njena recenzija sakrivena."
+		},
+		"AdminReviewItem": {
+			"reason": "Razlog moderacije",
+			"hidden": "Sakriveno",
+			"published": "Objavljeno",
+			"hide": "Sakrij recenziju",
+			"restore": "Vrati recenziju",
+			"lastReason": "Poslednji razlog moderacije: {reason}",
+			"unavailable": "Uklonjen smeštaj"
+		}
+	},
+	"BookAccommodationPage": {
+		"title": "Isplanirajte svoju rezervaciju",
+		"notFound": "Ovaj boravak više nije dostupan",
+		"notFoundHint": "Vratite se na pretragu da pronađete drugi smeštaj za svoje putovanje."
+	},
+	"BookingPage": {
+		"BookingHeader": {
+			"back": "Nazad na smeštaj",
+			"title": "Neka ovo bude Vaš sledeći boravak.",
+			"description": "Izaberite datume, unesite svoje podatke i pregledajte boravak pre nego što pošaljete zahtev za rezervaciju."
+		},
+		"BookSummary": {
+			"title": "Vaš boravak",
+			"nightlyRate": "Cena po noći",
+			"nights": "Noći",
+			"guests": "Gosti",
+			"fees": "Porezi i dodatne naknade",
+			"unconfirmed": "Čeka potvrdu",
+			"estimate": "Procena cene smeštaja",
+			"breakdown": "Cena po noći x {nights} noći",
+			"chooseDates": "Izaberite ispravne datume i broj gostiju da biste videli procenu.",
+			"disclaimer": "Poreze, dodatne naknade i naćin plaćanja potvrdite sa domaćinom. Ovde se ne naplaćuje nijedan iznos.",
+			"previewNotice": "Vaši podaci se šalju tek kada pošaljete zahtev za rezervaciju. Sada se ništa ne naplaćuje."
+		},
+		"BookCheckoutConfirmButton": {
+			"confirm": "Pošalji zahtev za rezervaciju"
+		},
+		"BookCheckoutForm": {
+			"sameDayUnavailable": "Rezervacija za današnji dolazak nije dostupna za ovaj smeštaj.",
+			"sameDayAvailable": "Rezervacija za današnji dolazak je moguća do {time} po lokalnom vremenu objekta.",
+			"guestLimit": "Maksimalno gostiju: {count}",
+			"minimumStay": "Minimalni boravak: {count} noći",
+			"maximumStay": "Maksimalni boravak: {count} noći",
+			"timeZone": "Vremenska zona: datumi i rokovi rezervacije koriste {timeZone}.",
+			"trip": "Vaše putovanje",
+			"tripHint": "Proverite datume i ko dolazi. Sva polja u ovom odeljku su obavezna.",
+			"checkOutTime": "Pre {time} po lokalnom vremenu objekta",
+			"limits": "Minimalni boravak: {minimum} noći. Ovaj objekat prima do {guests} gostiju.",
+			"guestDetails": "Vaši podaci",
+			"guestHint": "Podaci glavnog gosta. Ova polja su obavezna; za rezervaciju nije potreban nalog."
+		},
+		"BookingCheckout": {
+			"adults": "Odrasli",
+			"children": "Deca",
+			"firstName": "Ime",
+			"firstNamePlaceholder": "Marko",
+			"lastName": "Prezime",
+			"lastNamePlaceholder": "Marković",
+			"email": "Imejl adresa",
+			"emailPlaceholder": "you@example.com",
+			"emailHint": "Adresa na koju ćete objekat slati obaveštenja o rezervaciji.",
+			"phone": "Broj telefona",
+			"phonePlaceholder": "+381 60 123 4567",
+			"phoneHint": "Uključite pozivni broj zemlje. Koristiće se za dogovor oko dolaska.",
+			"requests": "Dodajte poseban zahtev (opciono)",
+			"requestsLabel": "Posebni zahtevi (opciono)",
+			"requestsPlaceholder": "Na primer, očekujem dolazak oko 16:00 i potreban mi je pristup bez stepenica.",
+			"requestsHint": "Na primer, vreme dolaska ili zahtev za pristupaćnost. Zahtevi zahtevaju potvrdu domaćina.",
+			"booked": "Zahtev za rezervaciju je poslat"
+		},
+		"BookingConfirmation": {
+			"eyebrow": "Korak bliže Vašem sledećem boravku",
+			"checkOut": "Odjava",
+			"viewAccommodation": "Prikaži smeštaj",
+			"next": "Šta se dešava dalje?",
+			"nextHint": "Domaćin mora da prihvati ili odbije zahtev u roku od 24 sata, ili pre planirane prijave ako je to ranije. Neodgovoreni zahtevi automatski ističu. Vaš boravak je rezervisan tek kada domaćin potvrdi.",
+			"saveLink": "Sačuvajte ovu stranicu u obeleživačima da bi Vam status rezervacije i detalji boravka uvek bili pri ruci.",
+			"noPayment": "Nije naplaćen nijedan iznos.",
+			"stay": "Smeštaj",
+			"dates": "Datumi",
+			"bookedHint": "Sačuvali smo Vaš zahtev za ovaj boravak. Domaćin ima do 24 sata da prihvati ili odbije, ili do planirane prijave ako je to ranije.",
+			"notFound": "Nismo mogli da pronađemo ovu rezervaciju",
+			"notFoundHint": "Link je možda nepotpun ili više nije važeći. Vratite se na početnu stranicu da nastavite sa planiranjem."
+		}
+	},
+	"AccommodationPage": {
+		"AccommodationReviewsItem": {
+			"verified": "Potvrđen boravak",
+			"stayed": "Boravak: {month}",
+			"rating": "{rating} od 5 zvezdica",
+			"readMore": "Prikaži više",
+			"showLess": "Prikaži manje",
+			"published": "Objavljeno {date}"
+		},
+		"AccommodationReviews": {
+			"noMatching": "Nema recenzija za ovu ocenu"
+		},
+		"title": "Detalji smeštaja",
+		"error": "Nismo mogli da učitamo ovaj smeštaj. Pokušajte ponovo.",
+		"notFound": "Ovaj smeštaj više nije dostupan",
+		"notFoundHint": "Vratite se na pretragu da pronađete drugo mesto za Vaše putovanje.",
+		"priceDetails": "Detalji cene",
+		"AccommodationHeader": {
+			"back": "Nazad na pretragu",
+			"reviewSummary": "{average} / 5 - {count} recenzija",
+			"entire": "Ceo objekat",
+			"private": "Privatna soba",
+			"shared": "Zajednička soba",
+			"share": "Link"
+		},
+		"AccommodationGallery": {
+			"photos": "Fotografije objekta",
+			"noPhotos": "Fotografije još nisu dodate."
+		},
+		"AccommodationGalleryDialogTrigger": {
+			"photoAlt": "{name}, fotografija {number}",
+			"showPhotos": "Prikaži fotografije ({count})"
+		},
+		"AccommodationGalleryDialog": {
+			"close": "Zatvori fotografije"
+		},
+		"AccommodationNavigation": {
+			"label": "Istražite ovaj smeštaj",
+			"reviews": "Recenzije",
+			"overview": "Pregled",
+			"amenities": "Sadržaji",
+			"location": "Lokacija",
+			"rules": "Kućna pravila",
+			"cancellation": "Otkazivanje"
+		},
+		"AccommodationDetailsOverview": {
+			"overview": "Vaš boravak na prvi pogled",
+			"showMore": "Prikaži više",
+			"showLess": "Prikaži manje"
+		},
+		"AccommodationReviewBookings": {
+			"chooseStay": "Ocenite završen boravak:"
+		},
+		"AccommodationDetailsAmenities": {
+			"amenities": "Šta nudi ovaj objekat",
+			"moreAmenities": "Prikaži još {count} sadržaja",
+			"showLess": "Prikaži manje",
+			"noAmenities": "Domaćin još nije naveo nijedan sadržaj."
+		},
+		"AccommodationDetailsLocation": {
+			"location": "Gde ćete boraviti",
+			"mapLoading": "Učitavanje mape lokacije...",
+			"mapError": "Mapa nije mogla da se učita. I dalje možete da otvorite ovu lokaciju u Google Maps.",
+			"openMap": "Otvori u Google Maps"
+		},
+		"AccommodationDetailsRules": {
+			"rules": "Što treba znati",
+			"arrival": "Dolazak i odlazak",
+			"checkIn": "Prijava",
+			"checkOut": "Odjava do",
+			"localTime": "Sva vremena su po lokalnom vremenu objekta.",
+			"houseRules": "Kućna pravila",
+			"petsAllowed": "Ljubimci su dozvoljeni",
+			"noPets": "Bez ljubimaca",
+			"smokingAllowed": "Pušenje je dozvoljeno",
+			"noSmoking": "Zabranjeno pušenje",
+			"partiesAllowed": "Žurke i događaji su dozvoljeni",
+			"noParties": "Bez žurki i događaja"
+		},
+		"AccommodationDetailsPricing": {
+			"title": "Cene po noći i rezervacija",
+			"weekendNights": "Noći petkom i subotom",
+			"hint": "Cene su po noći i uključuju prikazani popust. Izaberite datume da vidite procenu cene smeštaja."
+		},
+		"AccommodationSummary": {
+			"title": "Isplanirajte boravak",
+			"listedRate": "Početna cena po noći",
+			"weekendDays": "Petak i subota",
+			"minimum": "Minimalni boravak",
+			"maximum": "Maksimalni boravak",
+			"night": "noć",
+			"nights": "noći",
+			"capacity": "Maksimalno gostiju",
+			"reviewRules": "Pregledajte uslove boravka",
+			"cancellationDetails": "Prikaži rokove otkazivanja",
+			"planBooking": "Isplanirajte rezervaciju",
+			"priceHint": "Izaberite datume da vidite procenu cene smeštaja."
+		},
+		"AccommodationReviewBookingItem": {
+			"leaveReview": "Ostavite recenziju"
+		},
+		"CancellationPolicy": {
+			"fullTitle": "Pun povraćaj pre prijave",
+			"fullHint": "Otkažite u bilo kom trenutku pre planirane prijave za 100% povraćaja po ovoj politici.",
+			"customTitle": "Povraćaj zavisi od trenutka otkazivanja",
+			"customHint": "U nastavku pronađite period za otkazivanje. Što ste bliže prijavi, povraćaj je manji.",
+			"cancelWhen": "Kada otkažete",
+			"refund": "Povraćaj po ovoj politici",
+			"beforeArrival": "Možete da otkažete pre planirane prijave, čak i kada povraćaj ne važi. Otkazivanja tokom boravka nisu obuhvaćena ovom politikom.",
+			"noPayment": "Rezervacija ne vrši naplatu. Procenti povraćaja opisuju uslove otkazivanja."
+		}
+	},
+	"AuthFeature": {
+		"AuthData": {
+			"indefinitely": "Neograničeno",
+			"oneDay": "1 dan",
+			"sevenDays": "7 dana",
+			"thirtyDays": "30 dana"
+		},
+		"AuthDialog": {
+			"title": "Prijavite se ili napravite nalog",
+			"close": "Zatvori"
+		},
+		"ForgotPasswordForm": {
+			"forgotYourPassword": "Zaboravili ste lozinku?",
+			"emailResetDescription": "Unesite svoju imejl adresu i poslaćemo Vam kod za resetovanje lozinke.",
+			"setNewPassword": "Postavite novu lozinku",
+			"resetCodeDescription": "Unesite kod koji smo Vam poslali imejlom, a zatim izaberite novu lozinku.",
+			"email": "Imejl adresa",
+			"verificationCode": "Verifikacioni kod",
+			"newPassword": "Nova lozinka",
+			"confirmPassword": "Potvrdite lozinku",
+			"sendResetCode": "Pošalji kod za resetovanje",
+			"resetPassword": "Resetuj lozinku",
+			"backToSignIn": "Nazad na prijavu"
+		},
+		"LogoutButton": {
+			"signedOutSuccessfully": "Uspešno ste se odjavili",
+			"signingOut": "Odjavljivanje",
+			"signingOutEllipsis": "Odjavljivanje..."
+		},
+		"SignInForm": {
+			"welcomeBack": "Dobro došli nazad",
+			"loginDescription": "Unesite svoju imejl adresu ispod da biste se prijavili na nalog",
+			"email": "Imejl adresa",
+			"password": "Lozinka",
+			"rememberSession": "Zapamti Vašu sesiju.",
+			"forgotYourPassword": "Zaboravili ste lozinku?",
+			"signIn": "Prijavi se",
+			"continueWithGoogle": "Nastavite uz Google",
+			"noAccount": "Nemate nalog?",
+			"signUp": "Registruj se"
+		},
+		"SignUpForm": {
+			"createAccount": "Napravite nalog",
+			"createAccountDescription": "Unesite svoje podatke ispod da biste napravili nalog",
+			"fullName": "Ime i prezime",
+			"fullNamePlaceholder": "Petar Petrović",
+			"email": "Imejl adresa",
+			"emailDescription": "Koristićemo je za kontakt sa Vama. Vašu imejl adresu nećemo deliti ni sa kim drugim.",
+			"password": "Lozinka",
+			"confirmPassword": "Potvrdite lozinku",
+			"confirmPasswordDescription": "Molimo potvrdite svoju lozinku.",
+			"continueWithGoogle": "Nastavite uz Google",
+			"alreadyHaveAccount": "Već imate nalog?",
+			"signIn": "Prijavite se",
+			"verificationCodeToast": "Proverite imejl, poslali smo Vam verifikacioni kod."
+		},
+		"VerifyEmailForm": {
+			"verifyYourEmail": "Potvrdite svoju imejl adresu",
+			"verifyEmailDescription": "Poslali smo Vam šestocifreni kod na imejl. Unesite ga ispod da biste završili registraciju.",
+			"email": "Imejl adresa",
+			"emailPlaceholder": "m@example.com",
+			"verificationCode": "Verifikacioni kod",
+			"verifyEmail": "Potvrdi imejl",
+			"didntReceiveCode": "Niste dobili kod?",
+			"resendCodeIn": "Pošalji kod ponovo za {seconds} s",
+			"resendCode": "Pošalji kod ponovo",
+			"anotherVerificationCode": "Poslali smo Vam još jedan verifikacioni kod.",
+			"backToSignIn": "Nazad na prijavu"
+		}
+	},
+	"SearchFeature": {
+		"SearchInput": {
+			"searchPlaceholder": "Pretraži...",
+			"clearSearch": "Obriši pretragu"
+		}
+	},
+	"NewslettersFeature": {
+		"NewslettersSection": {
+			"eyebrow": "Bilten",
+			"title": "Pretplatite se na naš bilten",
+			"description": "Prvi saznajte o novim smeštajima, ekskluzivnim ponudama i novostima.",
+			"emailLabel": "Imejl adresa",
+			"emailPlaceholder": "you@example.com",
+			"subscribe": "Pretplati se",
+			"subscribing": "Pretplata u toku…",
+			"subscribed": "Ako ova imejl adresa postoji, pretplatili smo je na naš bilten.",
+			"subscribeError": "Trenutno nismo mogli da Vas pretplatimo. Pokušajte ponovo.",
+			"privacyHint": "Bez spama. Odjavite se u bilo kom trenutku."
+		}
+	},
+	"FeedbacksFeature": {
+		"type": {
+			"bug": "Prijava greške",
+			"question": "Pitanje"
+		},
+		"category": {
+			"booking": "Rezervacija",
+			"payment": "Plaćanje",
+			"account": "Nalog",
+			"accommodation": "Smeštaj",
+			"other": "Nešto drugo"
+		}
+	},
+	"FeedbackPage": {
+		"pageTitle": "Povratne informacije",
+		"title": "Pošaljite povratne informacije",
+		"description": "Našli ste grešku ili imate pitanje? Recite nam šta se desilo i pogledaćemo.",
+		"FeedbackForm": {
+			"type": "O čemu se radi?",
+			"category": "Oblast",
+			"title": "Sažetak",
+			"titlePlaceholder": "Kratak sažetak",
+			"message": "Detalji",
+			"messagePlaceholder": "Šta se desilo i šta ste očekivali?",
+			"email": "Imejl",
+			"emailPlaceholder": "you@example.com",
+			"emailHint": "Kako bismo mogli da odgovorimo ako bude potrebno.",
+			"submit": "Pošalji povratne informacije",
+			"signedInHint": "Odgovorićemo na {email}."
+		},
+		"successTitle": "Hvala na povratnim informacijama",
+		"successDescription": "Primili smo ih i razmotrićemo.",
+		"sendAnother": "Pošalji još jednu",
+		"error": "Nismo mogli da pošaljemo Vaše povratne informacije. Pokušajte ponovo."
+	},
+	"UploadFileFeature": {
+		"UploadFileDropzone": {
+			"clickOrDragAndDrop": "Kliknite ili prevucite",
+			"addOneOrMoreImages": "Dodajte jednu ili više slika",
+			"addOneImage": "Dodajte jednu sliku"
+		},
+		"UploadFilePreviewItem": {
+			"uploadedImage": "Otpremljena slika",
+			"coverImage": "Naslovna slika",
+			"setAsCover": "Postavi kao naslovnu",
+			"cover": "Naslovna",
+			"remove": "Ukloni",
+			"moveLeft": "Pomeri levo",
+			"moveRight": "Pomeri desno"
+		}
+	},
+	"TimezoneFeature": {
+		"unavailable": "Nismo mogli da otkrijemo vremensku zonu. Pokušajte ponovo.",
+		"ambiguous": "Ova lokacija ima više od jedne vremenske zone. Pomerite pin na tačnu lokaciju objekta."
+	},
+	"AccommodationsFeature": {
+		"AccommodationCancellationPolicy": {
+			"chooseMode": "Uslovi otkazivanja za goste",
+			"modeHint": "Izaberite Fleksibilna, Umerena ili Čvrsta. Svaka daje pun povraćaj do svog roka, a nakon toga nema povraćaja. Izmene važe samo za buduće rezervacije i čuvaju se kada izaberete Sačuvaj."
+		},
+		"AccommodationAmenities": {
+			"wifi": "Wi-Fi",
+			"parking": "Parking",
+			"kitchen": "Kuhinja",
+			"air-conditioning": "Klima",
+			"heating": "Grejanje",
+			"towels": "Peškiri",
+			"washer": "Mašina za veš",
+			"dryer": "Mašina za sušenje",
+			"dishwasher": "Mašina za pranje sudova",
+			"refrigerator": "Frižider",
+			"coffee-maker": "Aparat za kafu",
+			"breakfast": "Doručak",
+			"baby-friendly": "Prilagođeno bebama",
+			"self-check-in": "Samostalna prijava",
+			"tv": "TV",
+			"workspace": "Radni prostor",
+			"elevator": "Lift",
+			"garden": "Bašta",
+			"balcony-terrace": "Balkon ili terasa",
+			"pool": "Bazen",
+			"spa-wellness": "Spa i wellness",
+			"gym": "Teretana",
+			"selected": "{count} izabrano",
+			"popular": "Popularni sadržaji",
+			"additional": "+{count} još izabrano"
+		},
+		"AccommodationAmenitiesGroupItem": {
+			"selected": "{count} izabrano"
+		},
+		"AccommodationAmenitiesDialog": {
+			"essentials": "Svakodnevne osnove",
+			"work": "Rad i zabava",
+			"outdoors": "Zgrada i dvorište",
+			"edit": "Izmeni sadržaje",
+			"addMore": "Dodaj još sadržaja",
+			"results": "{count} pronađenih sadržaja"
+		},
+		"AccommodationAmenitiesDialogHeader": {
+			"close": "Zatvori sadržaje",
+			"search": "Pretraži sadržaje",
+			"selected": "{count} izabrano",
+			"viewSelected": "Prikaži izabrano",
+			"viewAll": "Prikaži sve sadržaje"
+		},
+		"AccommodationAmenitiesDialogEmpty": {
+			"noMatches": "Nema odgovarajućih sadržaja",
+			"noneSelected": "Još nije izabran nijedan sadržaj",
+			"emptyHint": "Prikažite sve sadržaje ili pokušajte drugu pretragu.",
+			"viewAll": "Prikaži sve sadržaje"
+		},
+		"AccommodationAmenitiesDialogFooter": {
+			"cancel": "Otkaži",
+			"save": "Sačuvaj sadržaje"
+		},
+		"AccommodationCard": {
+			"loyaltyRewards": "Pogodnosti lojalnosti",
+			"guest": "gost",
+			"guests": "gostiju",
+			"bedroom": "spavaća soba",
+			"bedrooms": "spavaće sobe",
+			"bed": "ležaj",
+			"beds": "ležaja",
+			"bathroom": "kupatilo",
+			"bathrooms": "kupatila",
+			"night": "po noći"
+		},
+		"AccommodationCardRating": {
+			"ratingScore": "{average}/5",
+			"ratingLabel": "Ocena {average} od 5",
+			"reviewCount": "Ukupno {count} recenzija"
+		},
+		"AccommodationRuleCard": {
+			"enabled": "Omogućeno",
+			"disabled": "Onemogućeno"
+		},
+		"AccommodationCancellationPolicyItem": {
+			"fiveToSevenDays": "5-7 dana",
+			"fiveToSevenDaysExample": "Na primer, 6 dana pre",
+			"threeToFiveDays": "3-5 dana",
+			"threeToFiveDaysExample": "Na primer, 4 dana pre",
+			"oneToThreeDays": "1-3 dana",
+			"oneToThreeDaysExample": "Na primer, 2 dana pre",
+			"under24Hours": "Poslednja 24 sata",
+			"under24HoursExample": "Na primer, 12 sati pre",
+			"guestRefund": "Povraćaj gostu",
+			"refundIncreases": "Povraćaj ne može biti veći nego u prethodnom periodu. Prilagodite ovaj izbor ili prethodni period.",
+			"invalidRefund": "Izaberite pun povraćaj (100%), povraćaj od 50% ili bez povraćaja (0%).",
+			"refund100": "Pun povraćaj (100%)",
+			"refund50": "Povraćaj od 50%",
+			"refund0": "Bez povraćaja (0%)"
+		},
+		"AccommodationCancellationPolicyCustom": {
+			"cancellationTime": "Kada gost otkaže?",
+			"timeBeforeCheckIn": "Vreme pre prijave",
+			"rangesHint": "Izaberite povraćaj za gosta za svaki period. Povraćaji moraju ostati isti ili se smanjivati kako se prijava približava. Jedan dan znaći 24 sata.",
+			"sevenDaysOrMore": "7+ dana",
+			"sevenDaysExample": "Na primer, 10 dana pre",
+			"fixedRefund": "Pun povraćaj (100%), fiksno",
+			"boundaryHint": "Na tačno 7, 5, 3 ili 1 dan pre prijave primenjuje se period koji poćinje tim brojem."
+		},
+		"AccommodationCancellationPolicyPreview": {
+			"previewTitle": "Pregled politike otkazivanja za goste",
+			"fullRefundPreview": "Gosti koji otkažu pre prijave imaju pravo na pun povraćaj.",
+			"cancellationAllowed": "Gosti mogu otkazati pre prijave bez odobrenja domaćina, ukljućujući i slućajeve kada nema povraćaja.",
+			"invalidPreview": "Ispravite označene iznose povraćaja da biste videli pregled ove politike.",
+			"noPayment": "Ovo su uslovi otkazivanja boravka. Platforma još ne prikuplja plaćanja niti vrši povraćaje."
+		},
+		"AccommodationCancellationPolicyModeItem": {
+			"full_refund": "Pun povraćaj pre prijave",
+			"custom": "Podesite iznose povraćaja prema vremenu otkazivanja"
+		},
+		"AccommodationTimeZone": {
+			"label": "Vremenska zona objekta",
+			"placeholder": "Postavite pin objekta na mapu",
+			"detecting": "Otkrivanje vremenske zone objekta...",
+			"retry": "Pokušaj ponovo otkrivanje vremenske zone",
+			"hint": "Otkriva se na osnovu pina objekta na mapi. Rokovi za prijavu, odjavu i otkazivanje koriste ovu lokalnu vremensku zonu."
+		},
+		"BookingMode": {
+			"preferences": "Podešavanja rezervacije",
+			"label": "Način rezervacije",
+			"instant": "Trenutna rezervacija",
+			"request": "Rezervacija na zahtev",
+			"requestRecommended": "Rezervacija na zahtev (toplo preporučeno)",
+			"instantHint": "Vaš boravak se potvrđuje odmah nakon rezervacije. Nije potrebno odobrenje domaćina.",
+			"requestHint": "Vaš boravak se potvrđuje tek kada domaćin prihvati zahtev. Neodgovoreni zahtevi ističu u roku od 24 sata ili u vreme planirane prijave ako je to ranije.",
+			"hostHint": "Rezervacija na zahtev Vam omogućava da pregledate i prihvatite svaki boravak. Trenutna rezervacija automatski potvrđuje rezervacije bez Vašeg odobrenja.",
+			"recommendation": "Toplo preporučujemo rezervaciju na zahtev kako biste mogli da proverite dostupnost i pripremite se pre nego što prihvatite boravak. Kod trenutne rezervacije rezervacija se potvrđuje čak i ako niste videli obaveštenje, što može dovesti do nepripremljenog objekta ili poteškoća pri dolasku. Uključite je samo ako možete da održavate dostupnost ažurnom, pravovremeno pratite nove rezervacije i obezbedite da pripreme za prijavu budu spremne.",
+			"bookInstantly": "Rezerviši odmah",
+			"confirmed": "Vaša rezervacija je potvrđena",
+			"confirmedNext": "Vaš boravak je potvrđen. Proverite e-poruku sa potvrdom, pregledajte detalje prijave i, ako treba da dogovorite pristup, kontaktirajte domaćina pre dolaska. Ovde nije naplaćen nijedan iznos.",
+			"instantPreview": "Ovo je procena. Ako izaberete „Rezerviši odmah“, Vaš boravak se potvrđuje odmah. Ovde se ne naplaćuje nikakav iznos.",
+			"instantHeader": "Rezervišite boravak odmah",
+			"instantHeaderHint": "Pregledajte podatke o boravku i kontakt podatke pre rezervacije. Vaša rezervacija se potvrđuje odmah, bez odobrenja domaćina. Ovde se ne naplaćuje nikakav iznos."
+		},
+		"ReservationRulesHost": {
+			"sameDayLabel": "Dozvoli rezervacije za današnji dolazak",
+			"sameDayHint": "Kada je isključeno, dolazak mora biti sutra ili kasnije. Kada je uključeno, gosti mogu rezervisati današnji dolazak, na primer od danas do sutra. Svaka rezervacija zahteva noćenje.",
+			"sameDayLimitations": "Današnji dan i krajnji rok računaju se u vremenskoj zoni smeštaja. Rezervacija mora biti završena striktno pre početka prijave. Uključivanjem ove opcije ne može se ponovo otvoriti boravak čije je vreme prijave prošlo. Dostupnost, ograničenja broja gostiju, kućna pravila i minimalni/maksimalni broj noćenja i dalje važe; rezervacije na zahtev i dalje zahtevaju odobrenje pre početka boravka."
+		},
+		"ReservationRulesGuest": {
+			"title": "Uslovi boravka",
+			"sameDayOn": "Rezervišite pre {time} po lokalnom vremenu objekta. Nakon toga izaberite kasniji datum dolaska.",
+			"sameDayOff": "Rezervacije za današnji dolazak nisu dostupne. Izaberite sutra ili kasnije.",
+			"conditions": "Datumi moraju biti dostupni, a boravak mora da ispuni minimalni i maksimalni broj noćenja smeštaja, ograničenje broja gostiju ({guests}) i kućna pravila. Minimalni boravak: {minimum} noćenja. Datumi i rokovi za rezervaciju računaju se u vremenskoj zoni {timeZone}.",
+			"approval": "Vaš zahtev ne zadržava datume. Domaćin mora da prihvati zahtev pre roka za odgovor ili pre planirane prijave, u zavisnosti od toga šta nastupi ranije.",
+			"dayUse": "Boravak preko dana",
+			"duration": "Trajanje boravka",
+			"overnightRequired": "Samo boravci sa noćenjem. Odjavite se na datum kasniji od dolaska.",
+			"minimumStay": "Minimalni boravak",
+			"maximumStay": "Maksimalni boravak",
+			"guestLimit": "Ograničenje broja gostiju",
+			"timeZone": "Vremenska zona",
+			"night": "noćenje",
+			"nights": "noćenja",
+			"arrivalToday": "Dolazite danas?",
+			"conditionsHint": "Datumi moraju biti dostupni i primenjuju se kućna pravila. Svi rokovi za rezervaciju računaju se u vremenskoj zoni objekta.",
+			"approvalTitle": "Potrebno je odobrenje domaćina"
+		},
+		"Pricing": {
+			"discount": "Popust (%)",
+			"discountHint": "0 znači bez popusta. Podržava do dve decimale.",
+			"original": "Originalna cena po noćenju",
+			"current": "Cena po noćenju sa popustom",
+			"discountLabel": "{percent}% popusta",
+			"loyaltyDiscountLabel": "{percent}% popusta - Lojalnost",
+			"preview": "Cena po noćenju za gosta",
+			"weekend": "Cena po noćenju za vikend",
+			"weekendHint": "Noći s petka na subotu i sa subote na nedelju, po lokalnom vremenu objekta. Ostavite prazno da se koristi uobičajena cena. Popusti važe za obe cene.",
+			"weekendTooLow": "Cena za vikend mora biti najmanje jednaka uobičajenoj ceni po noćenju.",
+			"from": "Od",
+			"regularNights": "Redovne noći",
+			"weekendNights": "Noći za vikend",
+			"total": "Ukupno za boravak",
+			"savingsIncluded": "Uštedite {amount}",
+			"discountIncluded": "Popust je uključen u procenu."
+		},
+		"AccommodationBillingStatusBadge": {
+			"active": "Aktivno",
+			"awaitingPayment": "Čeka uplatu",
+			"expired": "Rok za plaćanje je istekao"
+		},
+		"AccommodationFlatFeePaymentButton": {
+			"pay": "Plati odmah",
+			"renew": "Obnovi odmah",
+			"success": "Status plaćanja je proveren. Pogledajte detalje naknade za smeštaj.",
+			"waitingForApproval": "Čeka odobrenje"
+		}
+	},
+	"BookingsFeature": {
+		"BookingStayDatesCalendar": {
+			"stayDates": "Datumi boravka",
+			"unavailable": "Rezervisana ili blokirana noć"
+		},
+		"BookingStayDatesHeader": {
+			"checkIn": "Prijava",
+			"checkOut": "Odjava",
+			"selectDates": "Izaberite datume"
+		},
+		"BookingStayDatesLegend": {
+			"legend": "Legenda kalendara",
+			"weekendRate": "Noći petkom i subotom: {price} po noći. Ukupan iznos Vašeg boravka ukljućuje ovu tarifu.",
+			"selectable": "Datum koji se može izabrati",
+			"arrivalDeparture": "Dolazak / odlazak",
+			"selectedNights": "Izabrane noći",
+			"today": "Danas (uokvireno)",
+			"tooEarly": "Prerano za rezervaciju",
+			"availabilityHint": "Dostupnost se ponovo proverava kada pošaljete zahtev; izbor datuma ih ne rezerviše.",
+			"unavailable": "Rezervisana ili blokirana noć"
+		},
+		"BookingCancellationPolicy": {
+			"title": "Politika otkazivanja",
+			"refund100": "Pun povraćaj (100%)",
+			"refund50": "Povraćaj od 50%",
+			"refund0": "Bez povraćaja (0%)",
+			"fullRefund": "Pun povraćaj za otkazivanje pre prijave.",
+			"customRefund": "Procenat povraćaja se smanjuje kako se približava prijava.",
+			"cancelNow": "Ako otkažete sada: {refund} po ovoj politici.",
+			"recordedTerms": "Ovo su uslovi zabeleženi kada ste poslali zahtev za ovaj boravak. Kasnije izmene oglasa ih ne menjaju.",
+			"noPaymentCollected": "Nije naplaćen nijedan iznos. Ovi procenti opisuju politiku; nema plaćanja koje treba vratiti.",
+			"noPaymentRequired": "Nijedan iznos se ne naplaćuje kada zahtevate rezervaciju. Ovi procenti opisuju politiku otkazivanja.",
+			"propertyTime": "Svi rokovi koriste lokalno vreme objekta ({timeZone}). Svaki datum prikazuje svoje vremensko odstupanje.",
+			"policyTime": "Rokovi otkazivanja koriste lokalno vreme objekta ({timeZone}).",
+			"selectDates": "Izaberite datume boravka da biste videli tačne rokove otkazivanja.",
+			"invalidDate": "Ne možemo da utvrdimo prijavu za ovaj datum. Izaberite drugi datum prijave da biste videli tačne rokove.",
+			"checkInPassed": "Planirano vreme prijave je prošlo. Ova politika pre prijave više ne važi.",
+			"beforeCheckInOnly": "Ova politika dozvoljava otkazivanje pre planiranog vremena prijave, ukljućujući i slućajeve bez povraćaja. Otkazivanje tokom boravka nije obuhvaćeno ovom politikom.",
+			"elapsedHours": "Jedan dan znaći 24 sata pre planirane prijave."
+		},
+		"BookingCancellationPolicyItem": {
+			"appliesNow": "Važi sada",
+			"after": "Posle {date}",
+			"until": "Do {date}",
+			"beforeCheckIn": "Pre prijave {date}",
+			"beforeCheckInUndated": "Pre planiranog vremena prijave",
+			"passed": "Rok je istekao",
+			"untilDays": "Do {days} dana pre prijave",
+			"afterUntilDays": "Nakon toga, do {days} dana pre prijave",
+			"until24Hours": "Do 24 sata pre prijave",
+			"afterUntil24Hours": "Nakon toga, do 24 sata pre prijave",
+			"afterBeforeCheckIn": "Nakon toga, pre planiranog vremena prijave"
+		},
+		"BookingCancellationDialog": {
+			"withdraw": "Povuci zahtev",
+			"cancel": "Otkaži rezervaciju",
+			"reviewUpdated": "Pregledajte izmenjene uslove",
+			"noPayment": "Nije naplaćen nijedan iznos. Nema plaćanja koje treba vratiti."
+		},
+		"BookingCancellationDialogHeader": {
+			"withdraw": "Povlačenje zahteva",
+			"cancel": "Otkazivanje rezervacije",
+			"withdrawDescription": "Domaćin nije potvrdio ovaj zahtev. Povlačenje stupa na snagu odmah, bez naknade za otkazivanje.",
+			"cancelDescription": "Otkazivanje stupa na snagu odmah. Odobrenje domaćina nije potrebno. Pregledajte ishod ispod pre potvrde.",
+			"checkIn": "Planirana prijava: {date}, lokalno vreme objekta ({timeZone})."
+		},
+		"BookingCancellationDialogForm": {
+			"reason": "Zašto otkazujete?",
+			"reasonHint": "Razlog je obavezan i biće podeljen sa domaćinom. Maksimalno 500 karaktera.",
+			"withdrawReason": "Zašto povlačite ovaj zahtev?",
+			"keepRequest": "Zadrži zahtev",
+			"keepBooking": "Zadrži rezervaciju",
+			"confirmWithdrawal": "Potvrdi povlačenje",
+			"confirmCancellation": "Potvrdi otkazivanje",
+			"withdrawn": "Vaš zahtev je povučen.",
+			"cancelled": "Vaša rezervacija je otkazana."
+		},
+		"BookingCancellationDetails": {
+			"withdrawn": "Gost je povukao zahtev",
+			"cancelled": "Gost je otkazao rezervaciju",
+			"refund": "Povraćaj po prihvaćenoj politici: {percentage}%.",
+			"noPayment": "Nije naplaćen nijedan iznos. Nema plaćanja koje treba vratiti."
+		},
+		"status": {
+			"pending": "Na čekanju",
+			"confirmed": "Potvrđeno",
+			"declined": "Odbijeno",
+			"cancelled": "Otkazano",
+			"expired": "Zahtev je istekao",
+			"expiredHint": "Domaćin nije prihvatio ni odbio zahtev pre roka za odgovor. Ovaj boravak nije rezervisan. Možete poslati novi zahtev.",
+			"completed": "Završeno",
+			"confirmedHint": "Vaš boravak je potvrđen. Proverite e-poruku sa potvrdom i pregledajte detalje prijave pre dolaska.",
+			"declinedHint": "Domaćin je odbio ovaj zahtev. Vaš boravak nije rezervisan. Možete izabrati drugi smeštaj ili druge datume.",
+			"cancelledHint": "Ova rezervacija je otkazana. Vaš boravak više nije rezervisan.",
+			"completedHint": "Ovaj boravak je završen."
+		},
+		"BookingSortSelect": {
+			"label": "Sortiraj rezervacije po datumu",
+			"newest": "Najnovije prvo",
+			"oldest": "Najstarije prvo"
+		}
+	},
+	"FavoritesFeature": {
+		"FavoriteButton": {
+			"save": "Dodaj {name} u omiljene",
+			"remove": "Ukloni {name} iz omiljenih"
+		},
+		"FavoriteFeedback": {
+			"added": "Dodato u omiljene",
+			"removed": "Uklonjeno iz omiljenih",
+			"undo": "Poništi"
+		}
+	},
+	"FavoritesPage": {
+		"pageTitle": "Sačuvani smeštaji",
+		"findStay": "Pronađi smeštaj",
+		"emptyTitle": "Još nema sačuvanih smeštaja",
+		"emptyDescription": "Dodirnite srce na smeštaju koji Vam se sviđa i on če biti sačuvan ovde za kasnije.",
+		"FavoritesHeader": {
+			"guestLabel": "Gost",
+			"description": "Nastavite tamo gde ste stali i pregledajte smeštaje koje ste sačuvali."
+		}
+	},
+	"AuthErrorPage": {
+		"accountBannedTitle": "Nalog je blokiran",
+		"authenticationErrorTitle": "Greška autentifikacije",
+		"accessBlocked": "Pristup je blokiran",
+		"yourAccountIsBanned": "Vaš nalog je blokiran",
+		"bannedDescription": "Pristup ovoj aplikaciji Vam je zabranjen. Obratite se podršci ako smatrate da je došlo do greške.",
+		"remaining": "Preostalo: {time}.",
+		"banEnds": "Blokada ističe: {date}.",
+		"banDoesNotExpire": "Ova blokada ne ističe.",
+		"tryAgain": "Pokušaj ponovo",
+		"goHome": "Idi na početnu"
+	},
+	"ErrorPage": {
+		"tryAgain": "Pokušajte ponovo",
+		"goHome": "Nazad na početnu"
+	},
+	"SearchPage": {
+		"staysIn": "Smeštaji u {destination}",
+		"staysInArea": "Smeštaji u ovoj oblasti",
+		"mapResultCount": "Smeštaji u ovoj oblasti: {count}",
+		"chooseDestination": "Pretražite odredište",
+		"chooseDestinationHint": "Unesite gde želite da boravite, a zatim izaberite datume i goste.",
+		"error": "Trenutno nismo mogli da učitamo smeštaje. Pokušajte ponovo sa trenutnom pretragom.",
+		"empty": "Nema smeštaja u ovoj oblasti",
+		"emptyHint": "Pomerite ili umanjite mapu ili promenite odredište, goste, sobe ili filtere.",
+		"mapTitle": "Google mapa {destination}",
+		"mapLoading": "Učitavanje mape...",
+		"mapError": "Nismo mogli da učitamo mapu.",
+		"SearchFilters": {
+			"filters": "Filteri",
+			"close": "Zatvori filtere"
+		},
+		"SearchFiltersRoomCount": {
+			"bedrooms": "Spavaće sobe",
+			"beds": "Ležajevi",
+			"bathrooms": "Kupatila",
+			"any": "Svejedno"
+		},
+		"SearchFiltersAmenities": {
+			"amenities": "Sadržaji",
+			"popularAmenities": "Popularni sadržaji",
+			"allAmenities": "Prikaži sve sadržaje",
+			"additionalAmenities": "Još {count} izabranih sadržaja"
+		},
+		"SearchFiltersPrice": {
+			"price": "Cena po noći",
+			"minPrice": "Minimum ({currency})",
+			"maxPrice": "Maksimum ({currency})",
+			"noMaximum": "Bez maksimuma"
+		},
+		"SearchFiltersType": {
+			"type": "Tip objekta"
+		},
+		"SearchFiltersClearButton": {
+			"clear": "Obriši sve"
+		},
+		"SearchFiltersApplyButton": {
+			"show": "Prikaži rezultate",
+			"invalid": "Maksimalna cena mora biti najmanje jednaka minimalnoj ceni."
+		},
+		"SearchToolbar": {
+			"map": "Prikaži mapu",
+			"list": "Prikaži listu"
+		},
+		"SearchToolbarSortSelect": {
+			"sort": "Sortiraj po",
+			"recommended": "Preporučeno",
+			"priceAsc": "Cena: od najniže ka najvišoj",
+			"priceDesc": "Cena: od najviše ka najnižoj",
+			"guestRating": "Ocena gostiju: najviša prvo"
+		},
+		"SearchFiltersSelected": {
+			"remove": "Ukloni {filter}",
+			"clear": "Obriši sve"
+		},
+		"SearchStay": {
+			"save": "Sačuvaj {name}",
+			"bedroom": "spavaća soba",
+			"bedrooms": "spavaće sobe",
+			"bed": "ležaj",
+			"beds": "ležaja",
+			"bathroom": "kupatilo",
+			"bathrooms": "kupatila",
+			"guest": "gost",
+			"guests": "gostiju",
+			"total": "ukupno",
+			"night": "po noći",
+			"nights": "{count} noći",
+			"previous": "Prethodna fotografija",
+			"next": "Sledeća fotografija",
+			"photo": "{name}, fotografija {number}",
+			"noPhoto": "Fotografija u pripremi",
+			"details": "Prikaži smeštaj",
+			"close": "Zatvori detalje smeštaja",
+			"rules": "Kućna pravila",
+			"checkIn": "Prijava: {start}-{end}",
+			"checkOut": "Odjava: {time}",
+			"minimum": "Minimalni boravak: {count} noći"
+		},
+		"pageTitle": "Pretraga"
+	},
+	"AdminFeedbackPage": {
+		"pageTitle": "Povratne informacije | Admin",
+		"searchPlaceholder": "Pretraži povratne informacije...",
+		"clearFilters": "Obriši filtere ({count})",
+		"typeColumn": "Tip",
+		"feedbackColumn": "Povratne informacije",
+		"categoryColumn": "Oblast",
+		"fromColumn": "Od",
+		"submittedColumn": "Poslato",
+		"actionColumn": "Akcija",
+		"noMatching": "Nema povratnih informacija koje odgovaraju",
+		"noneYet": "Još nema povratnih informacija",
+		"searchEmptyDescription": "Ništa ne odgovara pojmu „{term}“.",
+		"filtersEmptyDescription": "Ništa ne odgovara ovim filterima.",
+		"emptyDescription": "Povratne informacije poslate sa stranice za povratne informacije pojaviće se ovde.",
+		"loadError": "Nismo mogli da učitamo povratne informacije. Pokušajte ponovo.",
+		"AdminFeedbackHeader": {
+			"adminLabel": "Podrška",
+			"itemsFound": "Povratne informacije - pronađeno: {count}",
+			"itemsLabel": "Povratne informacije",
+			"filteredLabel": "Povratne informacije - filtrirano",
+			"description": "Greške i pitanja poslata sa stranice za povratne informacije."
+		},
+		"AdminFeedbackTableItem": {
+			"guest": "Gost",
+			"resolved": "Rešeno"
+		},
+		"ResolveFeedbackDialog": {
+			"resolve": "Reši",
+			"title": "Da označite ovu povratnu informaciju kao rešenu?",
+			"description": "Biće označena kao rešena. I dalje ćete je videti na listi.",
+			"cancel": "Otkaži",
+			"resolved": "Povratna informacija je označena kao rešena."
+		},
+		"FeedbackMessageDialog": {
+			"close": "Zatvori"
+		}
+	},
+	"AdminNewslettersPage": {
+		"pageTitle": "Bilteni | Admin",
+		"searchPlaceholder": "Pretraži po imejl adresi...",
+		"emailColumn": "Imejl",
+		"statusColumn": "Status",
+		"subscribedColumn": "Datum pretplate",
+		"unsubscribedColumn": "Datum odjave",
+		"loadError": "Nismo mogli da učitamo pretplatnike biltena. Pokušajte ponovo.",
+		"noMatchingSubscribers": "Nema pretplatnika koji odgovaraju",
+		"noSubscribersYet": "Još nema pretplatnika",
+		"searchEmptyDescription": "Ništa ne odgovara pojmu „{term}“.",
+		"emptyDescription": "Prijave preko obrasca za bilten na početnoj strani pojaviće se ovde.",
+		"AdminNewslettersHeader": {
+			"adminLabel": "Marketing",
+			"subscribersFound": "Pretplatnici - pronađeno: {count}",
+			"subscribersLabel": "Pretplatnici",
+			"filteredLabel": "Pretplatnici - rezultati pretrage",
+			"description": "Svaka imejl adresa prikupljena prijavom za bilten na početnoj strani."
+		},
+		"AdminNewslettersTableItem": {
+			"subscribed": "Pretplaćen",
+			"unsubscribed": "Odjavljen"
+		}
+	},
+	"AdminUsersPage": {
+		"pageTitle": "Korisnici | Admin",
+		"searchPlaceholder": "Pretraži imena ili imejl adrese...",
+		"clearFilters": "Obriši filtere ({count})",
+		"userColumn": "Korisnik",
+		"roleColumn": "Uloga",
+		"statusColumn": "Status",
+		"joinedColumn": "Datum registracije",
+		"noMatchingUsers": "Nema korisnika koji odgovaraju",
+		"noUsersYet": "Još nema korisnika",
+		"searchEmptyDescription": "Ništa ne odgovara pojmu „{term}“.",
+		"filtersEmptyDescription": "Ništa ne odgovara ovim filterima.",
+		"emptyDescription": "Nema naloga za prikaz.",
+		"AdminUsersHeader": {
+			"adminLabel": "Admin",
+			"usersFound": "Korisnici - pronađeno: {count}",
+			"usersLabel": "Korisnici",
+			"foundLabel": "pronađeno",
+			"filteredLabel": "Korisnici - filtrirano",
+			"description": "Pregledajte naloge, uloge i status verifikacije."
+		},
+		"AdminUsersTableItem": {
+			"suspended": "Suspendovan",
+			"verified": "Verifikovan",
+			"unverified": "Neverifikovan"
+		}
+	},
+	"AdminUserPage": {
+		"pageTitle": "Korisnik | Admin",
+		"AdminUserHeader": {
+			"backToUsers": "Nazad na korisnike"
+		},
+		"AdminUserTabs": {
+			"userDetails": "Podaci o korisniku",
+			"profile": "Profil",
+			"settings": "Podešavanja",
+			"sessions": "Sesije",
+			"logs": "Evidencija"
+		},
+		"AdminUserTabsProfileBanned": {
+			"accountBanned": "Ovaj nalog je blokiran",
+			"expires": "Ističe",
+			"noExpirationSet": "Rok nije postavljen",
+			"reason": "Razlog"
+		},
+		"AdminUserTabsProfileData": {
+			"verified": "Verifikovan",
+			"unverified": "Nije verifikovan",
+			"banned": "Blokiran",
+			"active": "Aktivan",
+			"id": "ID",
+			"copyUserId": "Kopiraj ID korisnika",
+			"appId": "ID aplikacije",
+			"copyAppUserId": "Kopiraj ID korisnika aplikacije"
+		},
+		"AdminUserTabsProfileLifecycle": {
+			"lifecycle": "Životni ciklus",
+			"created": "Kreiran",
+			"lastUpdated": "Poslednje ažuriranje"
+		},
+		"AdminUserTabsSessions": {
+			"sessions": "Sesije",
+			"description": "Sesije prijave zabeležene za ovog korisnika.",
+			"noSessions": "Nema sesija",
+			"noSessionsDescription": "Za ovog korisnika nije zabeležena nijedna sesija prijave."
+		},
+		"AdminUserTabsSessionsItem": {
+			"active": "Aktivna",
+			"expired": "Istekla",
+			"impersonated": "Impersonisana",
+			"ipUnavailable": "IP nedostupan",
+			"userAgentUnavailable": "Korisnički agent nedostupan",
+			"impersonatedBy": "od {user}",
+			"started": "Počela",
+			"lastActive": "Poslednja aktivnost",
+			"expires": "Ističe"
+		},
+		"AdminUserTabsLogs": {
+			"logs": "Evidencija",
+			"description": "Revizorske aktivnosti zabeležene za ovog korisnika.",
+			"noActivity": "Još nema aktivnosti",
+			"noActivityDescription": "Za ovog korisnika nema zabeleženih revizorskih zapisa."
+		},
+		"AdminUserTabsLogsItem": {
+			"resource": "Resurs",
+			"resourceWithId": "{type} {id}"
+		},
+		"AdminUserTabsSettingsAccess": {
+			"userRole": "Korisnik",
+			"adminRole": "Administrator",
+			"access": "Pristup",
+			"description": "Upravljajte ulogom ovog korisnika i pristupom nalogu.",
+			"role": "Uloga",
+			"pendingRoleChange": "Na čekanju - sačuvajte da biste promenili ulogu na {role}.",
+			"adminsCanManage": "Administratori mogu da upravljaju korisnicima iz ovog dela.",
+			"accountAccess": "Pristup nalogu",
+			"banned": "Blokiran",
+			"active": "Aktivan",
+			"accessBlockedUntil": "Pristup je blokiran do {date}.",
+			"accessBlockedNoExpiration": "Pristup je blokiran bez postavljenog roka.",
+			"userCanSignIn": "Korisnik može normalno da se prijavi."
+		},
+		"AdminUserTabsSettingsDangerZone": {
+			"userDeleted": "Korisnik je obrisan.",
+			"dangerZone": "Zona opasnosti",
+			"description": "Trajne radnje na nalogu. Ove radnje se ne mogu poništiti.",
+			"deleteAccount": "Obriši nalog",
+			"deleteDescription": "Uklanja nalog, sesije i povezane naloge za autentifikaciju.",
+			"deleteConfirmationTitle": "Obrisati {name}?",
+			"deleteConfirmationDescription": "Ovo trajno uklanja nalog i sve njegove sesije i povezane naloge.",
+			"typeToConfirm": "Unesite {email} za potvrdu",
+			"cancel": "Otkaži"
+		},
+		"BanUserDialog": {
+			"userBanned": "Korisnik je blokiran.",
+			"banUser": "Blokiraj korisnika",
+			"banTitle": "Blokirati {name}?",
+			"banDescription": "Blokiranje korisnika odmah prekida sve njegove aktivne sesije.",
+			"reason": "Razlog",
+			"reasonPlaceholder": "Opcioni razlog za revizorski trag",
+			"duration": "Trajanje",
+			"cancel": "Otkaži"
+		},
+		"SaveRoleButton": {
+			"roleUpdated": "Uloga korisnika je ažurirana.",
+			"saveRole": "Sačuvaj ulogu"
+		},
+		"UnbanUserButton": {
+			"userUnbanned": "Korisnik je odblokiran.",
+			"unbanUser": "Odblokiraj korisnika"
+		},
+		"userNotFound": "Korisnik nije pronađen",
+		"userNotFoundDescription": "Ovaj nalog je možda uklonjen ili je link nevažeći."
+	},
+	"AdminLogsPage": {
+		"pageTitle": "Dnevnici | Admin",
+		"adminLabel": "Admin",
+		"auditLogs": "Dnevnici revizije",
+		"description": "Pregledajte aktivnosti zabeležene u celoj aplikaciji.",
+		"eventColumn": "Događaj",
+		"severityColumn": "Ozbiljnost",
+		"actorColumn": "Izvršilac",
+		"resourceColumn": "Resurs",
+		"timeColumn": "Vreme",
+		"actor": "Izvršilac: {actor}",
+		"system": "Sistem",
+		"resource": "Resurs",
+		"resourceWithId": "{type} {id}",
+		"none": "Nema",
+		"noActivity": "Još nema aktivnosti",
+		"noActivityDescription": "Nema zabeleženih revizijskih dnevnika."
+	},
+	"Components": {
+		"DataTable": {
+			"emptyTitle": "Još nema stavki",
+			"emptyDescription": "Još nema ničega za prikaz."
+		},
+		"DataList": {
+			"emptyTitle": "Još nema stavki",
+			"emptyDescription": "Još nema ničega za prikaz."
+		},
+		"ErrorComponent": {
+			"retry": "Pokušaj ponovo"
+		},
+		"PaginatedData": {
+			"page": "Strana {page}",
+			"pageWithTotal": "Strana {page} / {total}",
+			"previousPage": "Prethodna strana",
+			"nextPage": "Sledeća strana"
+		},
+		"DataTableItem": {
+			"selectRow": "Izaberi red"
+		},
+		"DataTableSelectionBar": {
+			"selected": "Izabrano",
+			"item": "stavka",
+			"items": "stavki",
+			"clearSelection": "Poništi izbor",
+			"clear": "Poništi"
+		},
+		"InfiniteScroll": {
+			"loading": "Učitavanje još stavki...",
+			"loadMore": "Prikaži još",
+			"retry": "Pokušaj ponovo",
+			"end": "Nema više stavki."
+		},
+		"PasswordInput": {
+			"hidePassword": "Sakrij lozinku",
+			"showPassword": "Prikaži lozinku"
+		},
+		"SearchCard": {
+			"location": "Lokacija",
+			"locationPlaceholder": "Kuda putujete?",
+			"search": "Pretraži",
+			"openSearch": "Otvori pretragu"
+		},
+		"SearchCardStayDates": {
+			"stayDates": "Datumi boravka",
+			"selectDates": "Izaberi datume"
+		},
+		"SearchCardGuests": {
+			"label": "Izaberite broj gostiju",
+			"adult": "odrasla osoba",
+			"adults": "odraslih",
+			"child": "dete",
+			"children": "dece",
+			"room": "soba",
+			"rooms": "soba",
+			"close": "Zatvori"
+		},
+		"GoogleLocationSearchInput": {
+			"clear": "Obriši lokaciju",
+			"suggestions": "Predlozi lokacija"
+		},
+		"GoogleStreetInput": {
+			"label": "Ulica",
+			"placeholder": "Knez Mihailova",
+			"hint": "Počnite da kucate da biste pronašli ulicu ili unesite adresu ručno.",
+			"clear": "Obriši lokaciju",
+			"suggestions": "Predlozi lokacija",
+			"loading": "Traženje adrese...",
+			"unavailable": "Predlozi adresa nisu dostupni. Adresu možete uneti ručno.",
+			"noResults": "Nema pronađenih ulica. Adresu možete uneti ručno."
+		},
+		"ImageGalleryBig": {
+			"carouselLabel": "Fotografije",
+			"previousImage": "Prethodna fotografija",
+			"nextImage": "Sledeća fotografija",
+			"thumbnailLabel": "Izaberite fotografiju",
+			"selectImage": "Prikaži fotografiju {index}",
+			"noImages": "Još nema fotografija"
+		},
+		"ImageGallerySmall": {
+			"carouselLabel": "Fotografije",
+			"previousImage": "Prethodna fotografija",
+			"nextImage": "Sledeća fotografija",
+			"selectImage": "Prikaži fotografiju {index}"
+		},
+		"Counter": {
+			"decrease": "Smanji {label}",
+			"increase": "Povečaj {label}"
+		},
+		"NativeSelect": {
+			"select": "Izaberite..."
+		},
+		"NativeSheet": {
+			"close": "Zatvori"
+		},
+		"NativeSheetFallback": {
+			"open": "Otvori panel",
+			"description": "Prikazuje sadržaj panela."
+		},
+		"NativeSidebar": {
+			"label": "Bočna traka",
+			"mobileNavigation": "Mobilna navigacija"
+		},
+		"NativeSidebarUser": {
+			"user": "Korisnik",
+			"openAccountMenu": "Otvori meni naloga",
+			"settings": "Podešavanja",
+			"logOut": "Odjavi se"
+		},
+		"NativeSidebarPageHeader": {
+			"title": "Početna",
+			"openNavigation": "Otvori navigaciju"
+		},
+		"CopyValue": {
+			"copy": "Kopiraj {label}",
+			"copied": "{label} je kopirano"
+		},
+		"Footer": {
+			"tagline": "Pažljivo odabrana mesta za boravak, uz direktnu rezervaciju kod lokalnih domaćina.",
+			"bookStay": "Rezerviši smeštaj",
+			"searchStays": "Pretraži smeštaje",
+			"findBooking": "Pronađi rezervaciju",
+			"cancellationPolicy": "Politika otkazivanja",
+			"support": "Podrška",
+			"helpCenter": "Centar za pomoć",
+			"contactUs": "Kontaktirajte nas",
+			"feedback": "Pošaljite povratne informacije",
+			"hosting": "Domaćinstvo",
+			"listYourProperty": "Oglaši svoj objekat",
+			"hostHelp": "Pomoć za domaćine",
+			"whatsapp": "Razgovarajte na WhatsApp-u",
+			"instagram": "Instagram",
+			"copyright": "© {year} {name}. Sva prava zadržana."
+		},
+		"Form": {
+			"savedSuccessfully": "Uspešno sačuvano.",
+			"fixHighlightedFields": "Ispravite označena polja.",
+			"uploadFailed": "Otpremanje datoteke nije uspelo.",
+			"uploadCancelled": "Otpremanje datoteke je otkazano."
+		},
+		"FormUploadFile": {
+			"preparingFiles": "Priprema datoteka...",
+			"uploadingFiles": "Otpremanje datoteka",
+			"uploadProgress": "Napredak otpremanja datoteke"
+		},
+		"HeaderAnnouncement": {
+			"title": "Vaši boravci otključavaju više.",
+			"description": "Otkrijte uštede do {discount}% po osnovu lojalnosti u objektima koji učestvuju.",
+			"mobileDescription": "Do {discount}% na odabrane smeštaje.",
+			"benefits": "Pogledajte pogodnosti"
+		},
+		"Header": {
+			"home": "Početna",
+			"navigation": "Glavna navigacija",
+			"closeMenu": "Zatvori meni",
+			"contact": "Kontakt",
+			"feedback": "Povratne informacije",
+			"signOut": "Odjavi se",
+			"signIn": "Prijavi se",
+			"listYourProperty": "Oglaši svoj objekat",
+			"switchToHosting": "Pređi na domaćinski režim",
+			"trips": "Putovanja",
+			"saved": "Sačuvano",
+			"findBooking": "Pronađi rezervaciju",
+			"accountSettings": "Podešavanja naloga",
+			"help": "Pomoć",
+			"adminDashboard": "Admin panel"
+		},
+		"HostSidebar": {
+			"hosting": "Domaćinski režim",
+			"navigationLabel": "Navigacija za domaćine",
+			"openNavigation": "Otvori navigaciju za domaćine",
+			"general": "Opšte",
+			"accommodations": "Smeštaji",
+			"bookings": "Rezervacije",
+			"backToHome": "Nazad na početnu stranu",
+			"dashboard": "Kontrolna tabla",
+			"addAccommodation": "Dodaj smeštaj",
+			"myAccommodations": "Moji smeštaji",
+			"switchToTravelling": "Pređi na gostujući režim"
+		},
+		"GuestSidebar": {
+			"benefits": "Moje pogodnosti",
+			"reviews": "Moje recenzije",
+			"travelling": "Gostujući režim",
+			"navigationLabel": "Navigacija za gostujući režim",
+			"openNavigation": "Otvori navigaciju za gostujući režim",
+			"bookings": "Rezervacije",
+			"accommodations": "Smeštaji",
+			"account": "Nalog",
+			"backToExploring": "Nazad na istraživanje",
+			"trips": "Putovanja",
+			"saved": "Sačuvano",
+			"claimBooking": "Preuzmi rezervaciju",
+			"settings": "Podešavanja",
+			"switchToHosting": "Pređi na domaćinski režim"
+		},
+		"SvelteHead": {
+			"home": "Početna"
+		}
+	},
+	"ValidationMessages": {
+		"required": "Ova vrednost ne može biti prazna.",
+		"invalid": "Unesite ispravnu vrednost.",
+		"invalidSelection": "Izaberite ispravnu opciju.",
+		"number": "Unesite ispravan broj.",
+		"integer": "Unesite ceo broj.",
+		"date": "Unesite ispravan datum.",
+		"time": "Unesite ispravno vreme.",
+		"minLength": "Koristite najmanje {minimum} karaktera.",
+		"maxLength": "Koristite najviše {maximum} karaktera.",
+		"minItems": "Najmanji broj stavki: {minimum}.",
+		"maxItems": "Najveći broj stavki: {maximum}.",
+		"minimum": "Unesite vrednost od najmanje {minimum}.",
+		"maximum": "Unesite vrednost od najviše {maximum}.",
+		"greaterThan": "Unesite vrednost veću od {minimum}.",
+		"lessThan": "Unesite vrednost manju od {maximum}.",
+		"multipleOf": "Unesite vrednost u koracima od {step}.",
+		"passwordsDoNotMatch": "Lozinke se ne poklapaju.",
+		"invalidEmail": "Unesite ispravnu imejl adresu.",
+		"userAlreadyExists": "Nalog sa ovom imejl adresom već postoji.",
+		"invalidOtp": "Taj kod nije ispravan. Proverite ga i pokušajte ponovo.",
+		"otpExpired": "Taj kod je istekao. Zatražite novi.",
+		"tooManyAttempts": "Previše pokušaja. Pokušajte ponovo za nekoliko minuta.",
+		"pastStayDate": "Datum prijave mora biti danas ili neki datum u budućnosti.",
+		"stayDateOrder": "Odlazak mora biti posle dolaska. Da biste došli i otišli istog dana, izaberite boravak na dan ako ga ovaj objekat nudi.",
+		"minimumStay": "Izaberite najmanje {count} noći za ovaj objekat.",
+		"maximumStay": "Ovaj objekat dozvoljava boravke do {count} noći.",
+		"guestLimit": "Unesite najmanje jednog odraslog i najviše {count} gostiju ukupno, koristeći cele brojeve.",
+		"invalidTimeZone": "Izaberite ispravnu vremensku zonu objekta.",
+		"discountPriceTooLow": "Snižena cena po noći mora biti najmanje 0.01."
+	},
+	"BackendMessages": {
+		"invalidAnalyticsRange": "Izaberite ispravan period od najviše 366 dana.",
+		"bookingRequestExpired": "Rok za odgovor je prošao. Ovaj zahtev se više ne može menjati. Možete poslati novi zahtev.",
+		"invalidCancellationPolicy": "Izaberite Fleksibilnu, Umerenu ili Čvrstu kao politiku otkazivanja.",
+		"rateLimitSingle": "Dostigli ste ograničenje broja zahteva. Pokušajte ponovo za 1 sekund.",
+		"rateLimitMultiple": "Dostigli ste ograničenje broja zahteva. Pokušajte ponovo za {seconds} sekundi.",
+		"unauthenticated": "Prijavite se i pokušajte ponovo.",
+		"forbidden": "Nemate dozvolu za to.",
+		"accountHasActiveBookings": "Ne možete obrisati ovaj nalog dok ima zahteve na čekanju ili potvrđene boravke. Prvo rešite te rezervacije; potvrđeni boravci moraju biti otkazani ili označeni kao završeni nakon odjave.",
+		"accountHasAccommodations": "Uklonite oglase smeštaja ovog naloga pre brisanja. Istorija rezervacija će biti sačuvana.",
+		"captchaFailed": "Završite bezbednosnu proveru i pokušajte ponovo.",
+		"uploadNotFound": "Otpremljeni fajl nije pronađen.",
+		"invalidUpload": "Izabrani fajl nije ispravan.",
+		"invalidAccommodation": "Neki detalji oglasa nedostaju ili nisu ispravni. Pregledajte svaki odeljak i proverite dostupne datume.",
+		"invalidBooking": "Neki detalji rezervacije nedostaju ili nisu ispravni. Proverite datume, goste i podatke za kontakt.",
+		"invalidBookingRecoveryRequest": "Unesite ispravnu imejl adresu koju ste koristili za rezervaciju.",
+		"invalidBookingRecoveryToken": "Ovaj link rezervacije nije ispravan ili je istekao. Zatražite novi link.",
+		"bookingEmailUnverified": "Verifikujte imejl adresu svog naloga pre dodavanja ove rezervacije.",
+		"bookingEmailMismatch": "Prijavite se nalogom ćija se verifikovana imejl adresa poklapa sa imejl adresom rezervacije.",
+		"bookingAlreadyClaimed": "Ova rezervacija već pripada drugom nalogu.",
+		"bookingNotFound": "Ta rezervacija više ne postoji.",
+		"invalidBookingStatus": "Ta promena statusa nije dozvoljena za ovu rezervaciju.",
+		"bookingNotFinished": "Boravak se može završiti samo na dan odjave ili kasnije. Potvrdite da je gost zaista boravio i otišao.",
+		"invalidBookingCancellation": "Navedite razlog otkazivanja od najviše 500 karaktera.",
+		"bookingCancellationNotEligible": "Ova rezervacija se više ne može otkazati. Otkazivanje je moguće samo za rezervacije na čekanju ili potvrđene rezervacije pre planirane prijave.",
+		"bookingCancellationChanged": "Status rezervacije ili procenat povraćaja su se promenili. Pregledajte ažurirane uslove pre nastavka.",
+		"invalidReview": "Proverite ocenu, tekst recenzije i eventualni razlog moderacije, pa pokušajte ponovo.",
+		"reviewAlreadyExists": "Već ste recenzirali ovu rezervaciju. Možete napisati recenziju za neki drugi završeni boravak.",
+		"reviewNotEligible": "Ova rezervacija ne ispunjava uslove za recenziju. Recenzije zahtevaju završen boravak i moraju se poslati u roku od 90 dana nakon odjave.",
+		"reviewNotFound": "Ta recenzija nije pronađena.",
+		"accommodationNotFound": "Ovaj smeštaj više nije dostupan. Vratite se na pretragu i izaberite drugi smeštaj.",
+		"accommodationHasActiveBookings": "Ovaj smeštaj još ima zahteve na čekanju ili potvrđene boravke. Rešite te rezervacije pre brisanja; istorija rezervacija se čuva.",
+		"invalidFeedback": "Neki detalji povratne informacije nedostaju ili nisu ispravni. Pregledajte formu i pokušajte ponovo.",
+		"invalidContactForm": "Neki podaci za kontakt nedostaju ili nisu ispravni. Proverite polja i pokušajte ponovo.",
+		"feedbackNotFound": "Ta povratna informacija više ne postoji.",
+		"duplicateUpload": "Uklonite duplikate fajlova i pokušajte ponovo.",
+		"uploadBatchTooLarge": "Ukupno otpremanje slika ne može preći {maxSizeMB} MB.",
+		"bookingTermsUnavailable": "Ovaj objekat mora imati potvrđenu vremensku zonu i uslove otkazivanja pre nego što može prihvatiti nove rezervacije. Kontaktirajte domaćina.",
+		"bookingCheckOutTimeUnavailable": "Vreme odjave nije dostupno ili se na ovaj datum javlja dvaput zbog promene sata. Kontaktirajte domaćina da dogovorite drugo vreme odjave.",
+		"bookingCheckInTimeUnavailable": "Vreme prijave nije dostupno ili se na ovaj datum javlja dvaput zbog promene sata. Kontaktirajte domaćina da dogovorite drugo vreme prijave.",
+		"bookingModeChanged": "Domaćin je promenio način rezervacije. Osvežite ovu stranicu i pregledajte kako će Vaš boravak biti potvrđen pre nastavka.",
+		"bookingDatesUnavailable": "Ti datumi su već rezervisani. Izaberite druge datume.",
+		"bookingAvailabilityUnavailable": "Dostupnost nije mogla biti proverena. Pokušajte ponovo kasnije ili kontaktirajte podršku.",
+		"sameDayReservationDisabled": "Ovaj smeštaj ne prihvata rezervacije sa dolaskom danas. Izaberite sutra ili kasniji datum u vremenskoj zoni smeštaja.",
+		"bookingStartPassed": "Planirano vreme dolaska je već počelo ili prošlo u vremenskoj zoni smeštaja. Izaberite kasniji datum dolaska, čak i ako su rezervacije sa dolaskom danas omogućene.",
+		"invalidBlockedDateRange": "Izaberite 1-30 uzastopnih datuma, poćev od danas ili kasnije u vremenskoj zoni smeštaja.",
+		"blockedDatesBookingConflict": "Ovi datumi se preklapaju sa potvrđenom rezervacijom. Nijedan datum nije blokiran.",
+		"paymentMethodUnsupported": "Prihvaćeni načini plaćanja za ovaj smeštaj su promenjeni. Osvežite stranicu i izaberite dostupan način plaćanja.",
+		"bookingPriceChanged": "Cena po noći je promenjena. Pregledajte ažuriranu cenu pre ponovnog slanja.",
+		"accommodationBillingPlanLocked": "Vaš plaćeni period pavšalne naknade još traje. Plan možete promeniti kada se završi.",
+		"accommodationBillingPlanChanged": "Vaš plan naknade za smeštaj je promenjen. Pregledajte trenutni plan i pokušajte ponovo.",
+		"accommodationPaymentSimulationDisabled": "Pregledi plaćanja su onemogućeni. Koristite plaćanje naknade za smeštaj.",
+		"bookingBenefitsChanged": "Ukljućene pogodnosti su promenjene. Pregledajte sažetak rezervacije pre ponovnog slanja.",
+		"feeCheckoutExpired": "Ovo plaćanje je isteklo. Započnite novo plaćanje.",
+		"feeCheckoutPending": "Ovaj pokušaj plaćanja se još proverava. Pokušajte ponovo kasnije.",
+		"feeRefundUnavailable": "Ovo plaćanje više ne ispunjava uslove za pregledani povraćaj. Osvežite i pregledajte ga ponovo.",
+		"feeRefundNotSupported": "Povraćaji još nisu dostupni za ovo plaćanje."
+	},
+	"AddAccommodationPage": {
+		"title": "Dodajte smeštaj",
+		"untitled": "Smeštaj bez naziva",
+		"AccommodationHeader": {
+			"title": "Kreirajte svoj smeštaj",
+			"localOnly": "Podaci ostaju na ovoj stranici dok ne objavite. Ako je napustite, biće izgubljeni.",
+			"basicsTitle": "Recite nam nešto o svom objektu",
+			"basicsHint": "Izaberite prostor i koliko ljudi u njemu može udobno da spava.",
+			"locationTitle": "Gde će Vaši gosti boraviti?",
+			"locationHint": "Unesite punu adresu, uključujući broj zgrade ili stana.",
+			"amenitiesTitle": "Šta nudi Vaš objekat?",
+			"amenitiesHint": "Izaberite šta je dostupno gostima. Više možete dodati kasnije.",
+			"photosTitle": "Pomozite gostima da zamisle svoj boravak",
+			"photosHint": "Dodajte 5-30 fotografija. Prva fotografija je naslovna. Koristite strelice za promenu redosleda.",
+			"pricingTitle": "Podesite cenu i načine plaćanja koje prihvatate",
+			"pricingHint": "Izaberite plan plaćanja za platformu, cenu po noći, ograničenja boravka i načine plaćanja za goste.",
+			"rulesTitle": "Izaberite kako gosti rezervišu i podesite pravila boravka",
+			"rulesHint": "Izaberite odobravanje domaćina ili trenutnu potvrdu, zatim podesite vremena dolaska i kućna pravila.",
+			"reviewTitle": "Pogledajte još jednom",
+			"reviewHint": "Proverite detalje i plan plaćanja pre kreiranja ovog smeštaja.",
+			"cancellationPolicyTitle": "Politika otkazivanja",
+			"cancellationPolicyHint": "Izaberite Fleksibilnu, Umerenu ili Čvrstu. Svaka daje pun povraćaj do svog roka, a nakon njega nema povraćaja."
+		},
+		"AccommodationProgress": {
+			"position": "{current} od {total}",
+			"sections": "Delovi smeštaja",
+			"basics": "Osnovni podaci o objektu",
+			"location": "Lokacija",
+			"amenities": "Sadržaji",
+			"photos": "Fotografije i opis",
+			"pricing": "Cene i plaćanje",
+			"rules": "Rezervacije i kućna pravila",
+			"review": "Pregled i objavljivanje",
+			"cancellationPolicy": "Politika otkazivanja"
+		},
+		"AddAccommodationFormAmenities": {
+			"previous": "Nazad"
+		},
+		"AddAccommodationFormBasicInfo": {
+			"guests": "Maksimalan broj gostiju",
+			"bedrooms": "Spavaće sobe",
+			"beds": "Ležajevi",
+			"bathrooms": "Kupatila",
+			"type": "Tip objekta",
+			"apartment": "Apartman",
+			"studio": "Studio",
+			"house": "Kuća",
+			"villa": "Vila",
+			"room": "Soba",
+			"other": "Drugo",
+			"spaceType": "Šta će gosti imati?",
+			"entire": "Ceo objekat",
+			"private": "Privatna soba",
+			"shared": "Zajednićka soba"
+		},
+		"AddAccommodationFormLocation": {
+			"streetNumber": "Broj ulice",
+			"streetNumberPlaceholder": "12A",
+			"city": "Grad",
+			"cityPlaceholder": "Beograd",
+			"postalCode": "Poštanski broj (opciono)",
+			"postalCodePlaceholder": "11000",
+			"country": "Zemlja",
+			"mapTitle": "Postavite pin za svoj smeštaj",
+			"mapHint": "Prevucite pin ili kliknite na mapu da ispravite njegov položaj.",
+			"mapWaiting": "Unesite ulicu, grad i zemlju da biste pronašli lokaciju na mapi.",
+			"mapLoading": "Učitavanje mape...",
+			"mapSearching": "Pronalaženje ove adrese na mapi...",
+			"mapNoResult": "Nismo uspeli da pronađemo ovu adresu. Kliknite na mapu da postavite pin.",
+			"mapUnavailable": "Mapa nije dostupna. Proverite podešavanja za Google Maps.",
+			"mapPinTitle": "Lokacija smeštaja. Prevucite da prilagodite.",
+			"mapPinRequired": "Postavite pin na mapu pre nego što nastavite.",
+			"previous": "Nazad"
+		},
+		"AddAccommodationFormPhotos": {
+			"name": "Naslov oglasa",
+			"namePlaceholder": "Sunčan apartman blizu starog grada",
+			"nameHint": "Jasan naslov, između 3 i 100 karaktera.",
+			"description": "Opis",
+			"descriptionPlaceholder": "Tih, svetao apartman sa balkonom i pogledom na park.",
+			"descriptionHint": "Najmanje 20 karaktera. Recite gostima šta prostor čini udobnim.",
+			"photoCount": "Dodato {count} od 5 obaveznih fotografija",
+			"previous": "Nazad"
+		},
+		"AddAccommodationFormPricing": {
+			"nightlyPrice": "Osnovna cena po noći",
+			"nightlyPricePlaceholder": "75",
+			"minimumStay": "Minimalni boravak (noći)",
+			"minimumStayPlaceholder": "2",
+			"maximumStay": "Maksimalni boravak (noći)",
+			"maximumStayPlaceholder": "Neograničeno",
+			"oneDay": "1 dan",
+			"sevenDays": "7 dana",
+			"thirtyDays": "30 dana",
+			"previous": "Nazad",
+			"billingTitle": "Plačanje smeštaja",
+			"billingHint": "Izaberite kako plačate platformi. To je odvojeno od toga kako gosti plačaju svoj boravak.",
+			"flatFee": "Pavšalna naknada: {amount} EUR za {months} meseci",
+			"flatFeeHint": "Kreirajte smeštaj sada, a zatim ga platite da biste ga aktivirali. Ostaje skriven od gostiju dok se plačanje ne potvrdi. Bez provizije platforme po rezervaciji.",
+			"bookingFee": "Naknada po rezervaciji: bez plačanja oglasa unapred",
+			"bookingFeeHint": "Povežite nalog za isplatu pre nego što smeštaj postane vidljiv. Platforma uzima {percent}% od svake rezervacije."
+		},
+		"AddAccommodationFormReview": {
+			"preview": "Pregled oglasa",
+			"noPhotos": "Dodajte naslovnu fotografiju",
+			"capacity": "{guests} gostiju ? {bedrooms} spavaćih soba ? {beds} ležajeva ? {bathrooms} kupatila",
+			"night": "po noći",
+			"smokingAllowed": "Dozvoljeno pušenje",
+			"yes": "Dozvoljeno",
+			"no": "Nije dozvoljeno",
+			"petsAllowed": "Dozvoljeni ljubimci",
+			"partiesAllowed": "Dozvoljene zabave ili događaji",
+			"minimumStay": "Minimalni boravak (noći)",
+			"maximumStay": "Maksimalni boravak (noći)",
+			"unlimited": "Neograničeno",
+			"checkInStart": "Prijava od",
+			"checkInEnd": "Prijava do",
+			"checkOut": "Odjava do",
+			"basics": "Osnovni podaci o objektu",
+			"location": "Lokacija",
+			"amenities": "Sadržaji",
+			"photos": "Fotografije i oglas",
+			"pricing": "Cena i dostupnost",
+			"rules": "Pravila za goste",
+			"previous": "Nazad",
+			"apartment": "Stan",
+			"studio": "Studio",
+			"house": "Kuća",
+			"villa": "Vila",
+			"room": "Soba",
+			"other": "Drugo",
+			"entire": "Ceo objekat",
+			"private": "Privatna soba",
+			"shared": "Zajednička soba",
+			"sections": "Delovi smeštaja",
+			"cancellationPolicy": "Politika otkazivanja",
+			"timeZone": "Vremenska zona objekta",
+			"billingTitle": "Plačanje smeštaja",
+			"flatFee": "Pavšalna naknada: {amount} EUR za {months} meseci",
+			"flatFeeHint": "Kreirajte smeštaj sada, a zatim ga platite da biste ga aktivirali. Ostaje skriven od gostiju dok se plačanje ne potvrdi. Bez provizije platforme po rezervaciji.",
+			"bookingFee": "Naknada po rezervaciji: bez plačanja oglasa unapred",
+			"bookingFeeHint": "Povežite nalog za isplatu pre nego što smeštaj postane vidljiv. Platforma uzima {percent}% od svake rezervacije."
+		},
+		"AddAccommodationFormRules": {
+			"checkInStart": "Prijava od",
+			"checkInEnd": "Prijava do",
+			"checkOut": "Odjava do",
+			"checkInWindowHint": "Gosti mogu da se prijave između ovih vremena.",
+			"checkOutHint": "Vreme do kojeg gosti moraju da napuste smeštaj.",
+			"smokingAllowed": "Dozvoljeno pušenje",
+			"smokingAllowedHint": "Gosti mogu da puše unutar objekta.",
+			"petsAllowed": "Dozvoljeni ljubimci",
+			"petsAllowedHint": "Gosti mogu da dovedu svoje ljubimce.",
+			"partiesAllowed": "Dozvoljene zabave ili događaji",
+			"partiesAllowedHint": "Gosti mogu da organizuju zabave ili događaje.",
+			"houseRules": "Dodatna pravila (opciono)",
+			"houseRulesPlaceholder": "Tišina posle 22 časa. Bez obuće u objektu.",
+			"previous": "Nazad"
+		},
+		"AddAccommodationForm": {
+			"published": "Smeštaj je kreiran",
+			"images": "Fotografije",
+			"publishError": "Nismo mogli da sačuvamo Vaš smeštaj. Vaši unosi su i dalje na ovoj stranici. Pokušajte ponovo.",
+			"savedAwaitingPayment": "Smeštaj je sačuvan. Platite naknadu za oglas da biste ga aktivirali."
+		},
+		"AddAccommodationContinueButton": {
+			"continue": "Nastavi"
+		},
+		"AddAccommodationSaveButton": {
+			"save": "Sačuvaj smeštaj",
+			"saveAwaitingPayment": "Kreiraj smeštaj"
+		},
+		"AddAccommodationFormCancellationPolicy": {
+			"previous": "Prethodno"
+		}
+	},
+	"MyAccommodationsPage": {
+		"pageTitle": "Moji smeštaji",
+		"searchPlaceholder": "Pretraga po nazivu...",
+		"clearFilters": "Obriši filtere ({count})",
+		"noMatchingAccommodations": "Nema smeštaja koji odgovaraju",
+		"noAccommodationsYet": "Još nema smeštaja",
+		"searchEmptyDescription": "Ništa ne odgovara pretrazi „{term}“.",
+		"filtersEmptyDescription": "Ništa ne odgovara ovim filterima.",
+		"emptyDescription": "Dodajte prvi smeštaj da počnete da primate rezervacije.",
+		"addAccommodation": "Dodaj smeštaj",
+		"MyAccommodationsHeader": {
+			"hostLabel": "Domaćin",
+			"accommodationsFound": "Smeštaji - {count} pronađeno",
+			"accommodationsLabel": "Smeštaji",
+			"foundLabel": "pronađeno",
+			"filteredLabel": "Smeštaji - filtrirano",
+			"description": "Upravljajte oglasima koje gosti mogu da rezervišu."
+		},
+		"columns": {
+			"accommodation": "Smeštaj",
+			"visibility": "Vidljivost",
+			"feePlan": "Plan naknada",
+			"nightlyPrice": "Cena po noći",
+			"paidUntil": "Plaćeno do",
+			"actions": "Radnje"
+		},
+		"loading": "Učitavanje smeštaja",
+		"MyAccommodationItem": {
+			"visible": "Vidljivo",
+			"paused": "Pauzirano",
+			"expired": "Isteklo",
+			"paymentRequired": "Potrebno plaćanje",
+			"payoutsRequired": "Potrebno podešavanje isplata",
+			"setUpPayouts": "Podesite isplate",
+			"flatFee": "Pavšalna naknada",
+			"bookingFee": "Naknada po rezervaciji",
+			"flatPrice": "{amount} svakih {months} meseci",
+			"bookingRate": "{percent}% po rezervaciji",
+			"perNight": "po noći",
+			"noPaidPeriod": "Nema plaćenog perioda pavšalne naknade",
+			"manage": "Upravljaj",
+			"manageLabel": "Upravljajte smeštajem {name}",
+			"free": "Besplatno",
+			"noFees": "Nema naknada platforme",
+			"forever": "Zauvek"
+		}
+	},
+	"MyAccommodationPage": {
+		"pageTitle": "Upravljajte smeštajem",
+		"notFound": "Nismo mogli da pronađemo ovaj smeštaj",
+		"notFoundHint": "Možda je uklonjen ili nemate pristup. Vratite se na svoje smeštaje da izaberete drugi oglas.",
+		"MyAccommodationTabs": {
+			"label": "Sekcije smeštaja",
+			"listing": "Oglas",
+			"calendar": "Kalendar",
+			"settings": "Podešavanja",
+			"billing": "Naplata"
+		},
+		"MyAccommodationHeader": {
+			"back": "Moji smeštaji",
+			"published": "Objavljeno",
+			"unpublished": "Neobjavljeno",
+			"view": "Prikaži javni oglas",
+			"setUpPayouts": "Podesite isplate"
+		},
+		"MyAccommodationTabListing": {
+			"title": "Vaš oglas",
+			"description": "Upravljajte detaljima koje gosti vide i pravilima za njihov boravak."
+		},
+		"MyAccommodationTabListingSection": {
+			"customCancellationPolicy": "Iznos povraćaja zavisi od vremena otkazivanja",
+			"fullRefundCancellationPolicy": "Pun povraćaj pre prijave",
+			"property": "Objekat",
+			"booking": "Detalji rezervacije",
+			"basicsSummary": "{type} - gostiju: {guests} - spavaćih soba: {bedrooms} - ležajeva: {beds}",
+			"amenitiesSummary": "Izabrano sadržaja: {count}",
+			"photosSummary": "Fotografija: {count}",
+			"pricingSummary": "{price} / noć - minimum {nights} noći",
+			"rulesSummary": "Prijava {start}-{end} - odjava {checkout}"
+		},
+		"MyAccommodationTabListingEditor": {
+			"back": "Nazad na oglas",
+			"cancel": "Otkaži",
+			"mapTitle": "Lokacija na mapi",
+			"mapHint": "Prevucite pin ili kliknite na mapu da podesite tačnu lokaciju.",
+			"mapPinRequired": "Postavite pin na mapu pre čuvanja."
+		},
+		"MyAccommodationTabListingSaveButton": {
+			"save": "Sačuvaj izmene"
+		},
+		"MyAccommodationTabListingSections": {
+			"cancellationPolicy": "Politika otkazivanja",
+			"cancellationPolicyHint": "Izaberite Fleksibilnu (24 sata), Umerenu (5 dana) ili Čvrstu (7 dana). Fleksibilna je podrazumevana za nove oglase. Ovi rokovi važe za otkazivanja gostiju; otkazivanje od strane domaćina uvek daje gostu pravo na pun povraćaj.",
+			"basics": "Osnovni podaci o objektu",
+			"basicsHint": "Podesite tip objekta, kapacitet gostiju i raspored spavanja.",
+			"location": "Lokacija",
+			"locationHint": "Vaša adresa i lokacija pomoću koje gosti pronalaze Vaš smeštaj.",
+			"amenities": "Sadržaji",
+			"amenitiesHint": "Izaberite sadržaje koje gosti mogu da očekuju tokom boravka.",
+			"photos": "Fotografije i opis",
+			"photosHint": "Pružite gostima jasnu sliku Vašeg prostora. Dodajte najmanje 5 fotografija.",
+			"pricing": "Cene i plaćanje",
+			"pricingHint": "Podesite cenu po noći, ograničenja boravka i prihvaćene načine plaćanja.",
+			"rules": "Rezervacije i kućna pravila",
+			"rulesHint": "Izaberite kako se rezervacije potvrđuju, zatim podesite vreme dolaska i odlaska i kućna pravila."
+		},
+		"MyAccommodationTabCalendar": {
+			"available": "Dostupno",
+			"booked": "Rezervisano",
+			"imported": "Sinhronizovana rezervacija",
+			"blocked": "Blokirano",
+			"exampleRange": "26-28. oktobar",
+			"loading": "Učitavanje dostupnosti...",
+			"loadError": "Dostupnost nije mogla da se učita. Datumi se ne mogu bezbedno izabrati. Probajte drugi mesec ili osvežite stranicu."
+		},
+		"MyAccommodationCalendarDayItem": {
+			"available": "Dostupno",
+			"booked": "Rezervisano",
+			"imported": "Sinhronizovana rezervacija",
+			"blocked": "Blokirano",
+			"selected": "Izabrani datumi",
+			"bookedUnavailable": "Nedostupno: već rezervisano",
+			"importedUnavailable": "Nedostupno: sinhronizovana rezervacija",
+			"unknown": "Dostupnost nepoznata"
+		},
+		"MyAccommodationTabSettings": {
+			"financial": "Finansije",
+			"financialHint": "Podaci za naplatu za ovaj smeštaj, uključujući zaduženja i fakture.",
+			"billingOverview": "Naplata za smeštaj",
+			"notConfigured": "Nije podešeno",
+			"plan": "Plan",
+			"cycle": "Ciklus naplate",
+			"amount": "Periodična naplata",
+			"nextInvoice": "Sledeća faktura",
+			"paymentMethod": "Naćin plaćanja",
+			"billingContact": "Kontakt za naplatu",
+			"notSet": "Nije podešeno",
+			"notAdded": "Nije dodato",
+			"notScheduled": "Nije zakazano",
+			"invoicesEmpty": "Još nema faktura za ovaj smeštaj.",
+			"viewInvoices": "Prikaži fakture",
+			"calendar": "Povezani kalendari",
+			"calendarHint": "Održavajte dostupnost usklađenu sa oglasima na drugim platformama.",
+			"syncedExample": "Sinhronizovano - primer",
+			"lastSync": "Primer sinhronizacije: 27. sep 2026, 10:30",
+			"refresh": "Sinhronizuj sada",
+			"notConnected": "Nije povezano",
+			"connectHint": "Uvezite rezervacije da blokirate te datume ovde.",
+			"connect": "Poveži",
+			"export": "Izvezite svoj kalendar",
+			"exportHint": "Delite dostupnost putem iCal linka.",
+			"copyLink": "Kopiraj iCal link",
+			"syncHint": "Ažuriranja kalendara mogu da potraju. Proverite poslednju uspešnu sinhronizaciju pre potvrde rezervacije na drugoj platformi.",
+			"loadError": "Nije moguće učitati naknade za smeštaj. Osvežite stranicu i pokušajte ponovo.",
+			"loading": "Učitavanje naknada za smeštaj"
+		},
+		"MyAccommodationTabSettingsDangerZone": {
+			"title": "Zona opasnosti",
+			"description": "Kontrolišite da li je ovaj smeštaj vidljiv ili ga trajno uklonite.",
+			"visibilityTitle": "Vidljivost oglasa",
+			"visibilityHint": "Sakrijte oglas od novih gostiju dok zadržavate njegove detalje ili ga ponovo objavite kada budete spremni.",
+			"deleteTitle": "Brisanje smeštaja",
+			"deleteHint": "Trajno uklonite ovaj oglas. Ova radnja se ne može poništiti. Postojeće rezervacije prvo moraju biti rešene."
+		},
+		"DangerZoneStatusButton": {
+			"unpublish": "Ukloni smeštaj iz objave",
+			"publish": "Objavi smeštaj",
+			"unpublishedToast": "Oglas je uklonjen iz objave. Sakriven je od novih gostiju.",
+			"publishedToast": "Objavljivanje je omogućeno. Vaš oglas je vidljiv gostima kada naplata i podešavanje isplata budu završeni."
+		},
+		"DangerZoneDeleteButton": {
+			"delete": "Obriši smeštaj"
+		},
+		"MyAccommodationTabCalendarHeader": {
+			"title": "Dostupnost",
+			"description": "Pregled Vaših noći, rezervacija i vremena koje ste odvojili za sebe.",
+			"blockDates": "Blokiraj datume"
+		},
+		"MyAccommodationCalendar": {
+			"title": "Dostupnost"
+		},
+		"MyAccommodationCalendarMonth": {
+			"caption": "{month}, kalendar dostupnosti"
+		},
+		"loading": "Učitavanje Vašeg smeštaja",
+		"MyAccommodationCalendarHeader": {
+			"today": "Danas",
+			"previousMonth": "Prethodni mesec",
+			"nextMonth": "Sledeći mesec"
+		},
+		"MyAccommodationCalendarBookedDay": {
+			"booked": "Rezervisano"
+		},
+		"MyAccommodationCalendarBlockedDay": {
+			"ownerStay": "Blokirano"
+		},
+		"MyAccommodationTabSelectedDates": {
+			"selected": "Izabrani datumi",
+			"rangeHint": "Izaberite do 30 uzastopnih datuma. Svaki izabrani datum blokira tu noć, uključujući i poslednji datum. Izaberite jedan datum da blokirate jednu noć. Potvrđene rezervacije ne mogu se blokirati.",
+			"availability": "Dostupnost",
+			"blocked": "Blokirano",
+			"reason": "Razlog blokade",
+			"maintenance": "Održavanje",
+			"privateNote": "Privatna beleška",
+			"sampleNote": "Osvežite boju pre sledećeg dolaska.",
+			"noteHint": "Vidljivo samo Vama.",
+			"nightlyRate": "Cena po noći (EUR)",
+			"rateHint": "Opciona izmena cene za ove noći.",
+			"save": "Sačuvaj datume",
+			"timeZone": "Datumi koriste vremensku zonu smeštaja: {timeZone}.",
+			"nights": "Izabrano noći: {count}",
+			"unblockDates": "Odblokiraj datume",
+			"blockedSuccess": "Izabrane noći su blokirane.",
+			"unblockedSuccess": "Ručne blokade su uklonjene. Postojeće rezervacije su nepromenjene.",
+			"pendingWarning": "Zahtevi na čekanju koji su pogođeni: {count}. Njihove noći moraju biti odblokirane pre potvrde.",
+			"pendingHint": "Zahtevi na čekanju ne drže datume. Blokiranje ne otkazuje zahteve; oni ne mogu biti odobreni dok su njihove noći blokirane. Odblokiranje uklanja samo ručne blokade i nikada ne otkazuje rezervaciju."
+		},
+		"MyAccommodationTabCalendarAvailability": {
+			"rules": "Pravila dostupnosti",
+			"rulesHint": "Podrazumevana podešavanja za buduće rezervacije. Ovo su primer podešavanja.",
+			"stayLength": "Dužina boravka",
+			"stayValue": "2-30 noći",
+			"advanceNotice": "Najava unapred",
+			"noticeValue": "Najmanje 1 dan",
+			"preparation": "Vreme pripreme",
+			"preparationValue": "1 noć između boravaka",
+			"bookingWindow": "Period za rezervacije",
+			"windowValue": "6 meseci unapred"
+		},
+		"MyAccommodationTabBilling": {
+			"loading": "Učitavanje podataka o naplati...",
+			"loadError": "Podaci o naplati nisu mogli da se učitaju. Pokušajte ponovo."
+		},
+		"MyAccommodationTabBillingHeader": {
+			"title": "Naplata",
+			"description": "Pregledajte trenutni plan, status plaćanja i istoriju plaćanja naknada.",
+			"manageFees": "Upravljajte naknadama za smeštaj u podešavanjima"
+		},
+		"MyAccommodationTabBillingSummary": {
+			"currentPlan": "Trenutni plan",
+			"bookingFee": "Naknada po rezervaciji",
+			"flatFee": "Pavšalna naknada",
+			"flatPrice": "{amount} za {months} meseci",
+			"bookingRate": "{percent}% od svake rezervacije",
+			"paidUntil": "Plaćeno do {date}",
+			"visible": "Vaš smeštaj je vidljiv u pretrazi.",
+			"payoutsRequired": "Vaš smeštaj je skriven dok ne podesite isplate u podešavanjima za domaćine.",
+			"paused": "Vaš smeštaj je pauziran.",
+			"hidden": "Vaš smeštaj zahteva plaćanje ili prelazak na naknade po rezervaciji u podešavanjima. Takođe je potrebno podesiti isplate.",
+			"free": "Besplatno",
+			"noFees": "Bez pavšalne naknade ili provizije po rezervaciji. Ovim planom upravlja administrator.",
+			"freeUntil": "Besplatno do {date}. Nakon toga primenjuje se plan sa naknadom po rezervaciji.",
+			"freeForever": "Besplatno zauvek."
+		},
+		"MyAccommodationTabSettingsFees": {
+			"currentPlan": "Trenutni plan",
+			"bookingFee": "Naknada po rezervaciji",
+			"flatFee": "Pavšalna naknada",
+			"flatPrice": "{amount} za {months} meseci",
+			"bookingRate": "{percent}% od svake rezervacije",
+			"locked": "Možete preći na naknade po rezervaciji nakon {date}.",
+			"paidLocked": "Možete preći na naknade po rezervaciji kada se završi Vaš plaćeni period.",
+			"free": "Besplatno",
+			"noFees": "Bez pavšalne naknade ili provizije po rezervaciji. Ovim planom upravlja administrator.",
+			"freeUntil": "Besplatno do {date}. Nakon toga primenjuje se plan sa naknadom po rezervaciji.",
+			"freeForever": "Besplatno zauvek."
+		},
+		"MyAccommodationTabSettingsFeesHeader": {
+			"title": "Naknade za smeštaj",
+			"description": "Izaberite kako plaćate oglašavanje ovog smeštaja. Načini plaćanja gostiju podešavaju se u Vašem oglasu."
+		},
+		"MyAccommodationTabSettingsFeesSwitchToFlatDialog": {
+			"switchToFlat": "Pređi na pavšalnu naknadu",
+			"confirmationTitle": "Preći na pavšalnu naknadu?",
+			"confirmationHint": "Vaš smeštaj biće odmah skriven iz pretrage dok ne platite {amount} za {months} meseci i završite podešavanje isplata. Možete se vratiti na naknade po rezervaciji u bilo kom trenutku pre plaćanja.",
+			"cancel": "Zadrži naknade po rezervaciji",
+			"confirm": "Pređi i sakrij smeštaj",
+			"updatedHidden": "Pavšalna naknada je izabrana. Vaš smeštaj zahteva plaćanje i završeno podešavanje isplata da bi se prikazao gostima."
+		},
+		"MyAccommodationTabSettingsFeesSwitchToBookingButton": {
+			"switchToBooking": "Pređi na naknade po rezervaciji",
+			"updatedVisible": "Naknada po rezervaciji je izabrana. Vaš objavljeni smeštaj se prikazuje kada se završi podešavanje isplata.",
+			"updatedPaused": "Naknada po rezervaciji je izabrana. Vaš smeštaj ostaje pauziran."
+		}
+	},
+	"MyBookingsPage": {
+		"pageTitle": "Moje rezervacije",
+		"searchPlaceholder": "Pretraži po prezimenu ili imejl adresi...",
+		"statusTabsLabel": "Filtriraj po statusu rezervacije",
+		"allStatuses": "Sve",
+		"noMatchingBookings": "Nema rezervacija koje odgovaraju",
+		"noBookingsYet": "Još nema rezervacija",
+		"searchEmptyDescription": "Ništa ne odgovara pretrazi „{term}“.",
+		"filtersEmptyDescription": "Nijedna rezervacija ne odgovara ovom statusu.",
+		"emptyDescription": "Rezervacije koje napravite prikazaće se ovde.",
+		"findAccommodation": "Pronađi smeštaj",
+		"MyBookingsHeader": {
+			"description": "Pogledajte gde odsedate, kada putujete i da li je Vaša rezervacija potvrđena."
+		},
+		"MyBookingItem": {
+			"checkIn": "Prijava",
+			"checkOut": "Odjava",
+			"trip": "Trajanje boravka i gosti",
+			"night": "noć",
+			"nights": "noći",
+			"guest": "gost",
+			"guests": "gostiju",
+			"pending": "Na čekanju",
+			"pendingHint": "Vaš zahtev je sačuvan. Domaćin mora da ga prihvati ili odbije u roku od 24 sata, ili pre planirane prijave ako je to ranije. Zahtevi bez odgovora automatski ističu.",
+			"confirmed": "Potvrđeno",
+			"confirmedHint": "Objekat je potvrdio Vašu rezervaciju.",
+			"declined": "Odbijeno",
+			"declinedHint": "Objekat nije mogao da prihvati ovaj zahtev. Ovaj boravak nije rezervisan.",
+			"cancelled": "Otkazano",
+			"cancelledHint": "Ova rezervacija je otkazana.",
+			"completed": "Završeno",
+			"completedHint": "Ovaj boravak je završen. Detalji Vaše rezervacije sačuvani su ovde.",
+			"unavailable": "Smeštaj nije dostupan",
+			"viewAccommodation": "Prikaži smeštaj",
+			"viewAccommodationLabel": "Prikaži smeštaj: {name}",
+			"details": "Podaci o gostima i zahtevi",
+			"leadGuest": "Glavni gost",
+			"guestBreakdown": "Raspodela gostiju",
+			"adults": "Odrasli",
+			"children": "Deca",
+			"email": "Imejl adresa",
+			"phone": "Broj telefona",
+			"requests": "Posebni zahtevi",
+			"requestsHint": "Posebne zahteve potvrđuje objekat.",
+			"requested": "Zahtev poslat {date}",
+			"cancellation": "Otkazivanje",
+			"cancellationFullRefund": "Pun povraćaj dostupan do {date}.",
+			"cancellationPartialRefund": "Povraćaj od {percentage}% dostupan do {date}.",
+			"cancellationNoRefund": "Nema povraćaja ako otkažete sada.",
+			"cancellationClosed": "Rok za otkazivanje je istekao.",
+			"cancellationPolicyLink": "Pogledajte celu politiku otkazivanja"
+		}
+	},
+	"HostBookingsPage": {
+		"HostBookingsCompleteButton": {
+			"title": "Potvrdite da je boravak završen",
+			"description": "Označite ovu rezervaciju kao završenu samo ako se gost prijavio, boravio i sada se odjavio. Tako gost može da ostavi recenziju. Otkazane rezervacije i nedolasci ne smeju se označavati kao završeni.",
+			"cancel": "Zadrži potvrđenu rezervaciju"
+		},
+		"pageTitle": "Rezervacije",
+		"searchPlaceholder": "Pretražite po prezimenu gosta ili imejl adresi...",
+		"noMatchingBookings": "Nema rezervacija koje odgovaraju",
+		"noBookingsYet": "Još nema rezervacija",
+		"searchEmptyDescription": "Ništa ne odgovara pojmu „{term}“.",
+		"filtersEmptyDescription": "Nijedna rezervacija ne odgovara ovom statusu.",
+		"emptyDescription": "Ovde če se pojavljivati zahtevi za smeštaje koje izdajete.",
+		"addAccommodation": "Dodaj smeštaj",
+		"statusTabsLabel": "Filtriraj po statusu rezervacije",
+		"allStatuses": "Sve",
+		"columns": {
+			"guest": "Gost",
+			"stay": "Boravak",
+			"accommodation": "Smeštaj",
+			"status": "Status",
+			"actions": "Radnje"
+		},
+		"HostBookingsHeader": {
+			"description": "Pregledajte zahteve, potvrđujte boravke i pratite svakog gosta."
+		},
+		"HostBookingsItem": {
+			"night": "noć",
+			"nights": "noći",
+			"guest": "gost",
+			"guests": "gostiju",
+			"unavailable": "Smeštaj nije dostupan",
+			"requested": "Zatraženo {time}",
+			"until": "do",
+			"awaitingResponse": "Čeka se Vaš odgovor",
+			"specialRequest": "Poseban zahtev",
+			"guestBreakdown": "{adults} odraslih, {children} dece"
+		},
+		"HostBookingsItemActions": {
+			"complete": "Označi kao završeno",
+			"toastCompleted": "Boravak je označen kao završen"
+		},
+		"HostBookingsConfirmButton": {
+			"confirm": "Potvrdi",
+			"confirmTitle": "Potvrditi rezervaciju gosta {name}?",
+			"confirmDescription": "Gost se obaveštava da je boravak rezervisan. Koristite njegove kontakt podatke da dogovorite dolazak i plačanje.",
+			"confirmSubmit": "Potvrdi rezervaciju",
+			"keep": "Zadr~i rezervaciju",
+			"toastConfirmed": "Rezervacija je potvrđena"
+		},
+		"HostBookingsArchiveButton": {
+			"archive": "Arhiviraj",
+			"title": "Arhivirati ovu rezervaciju?",
+			"description": "Ovim se rezervacija skriva iz Vašeg radnog prostora za domaćine. Zapis o rezervaciji ostaje sačuvan za gosta i administratore.",
+			"keep": "Zadr~i rezervaciju",
+			"toastArchived": "Rezervacija je arhivirana"
+		},
+		"HostBookingsCancelButton": {
+			"decline": "Odbij",
+			"declineTitle": "Odbiti zahtev gosta {name}?",
+			"declineDescription": "Zahtev se označava kao odbijen i ne može se ponovo otvoriti. Gost se ne kontaktira automatski.",
+			"cancel": "Otkaži rezervaciju",
+			"cancelTitle": "Otkazati rezervaciju gosta {name}?",
+			"cancelDescription": "Boravak se označava kao otkazan i ne može se ponovo otvoriti. Gost se ne kontaktira automatski.",
+			"keep": "Zadr~i rezervaciju",
+			"toastDeclined": "Zahtev je odbijen",
+			"toastCancelled": "Rezervacija je otkazana"
+		},
+		"HostBookingsDetailsDialog": {
+			"details": "Detalji",
+			"detailsLabel": "Prikaži detalje za {name}",
+			"close": "Zatvori",
+			"requested": "Zatraženo {date}"
+		},
+		"HostBookingsDetailsDialogStay": {
+			"stay": "Boravak",
+			"checkIn": "Prijava",
+			"checkOut": "Odjava"
+		},
+		"HostBookingsDetailsDialogGuests": {
+			"trip": "Trajanje i gosti",
+			"night": "noć",
+			"nights": "noći",
+			"guest": "gost",
+			"guests": "gostiju",
+			"guestBreakdown": "Odrasli {adults}, deca {children}"
+		},
+		"HostBookingsDetailsDialogGuestInfo": {
+			"contact": "Kontakt gosta",
+			"email": "Imejl adresa",
+			"phone": "Broj telefona"
+		},
+		"HostBookingsDetailsDialogAccommodationInfo": {
+			"accommodation": "Smeštaj",
+			"unavailable": "Smeštaj nije dostupan"
+		},
+		"HostBookingsDetailsDialogSpecialRequests": {
+			"requests": "Posebni zahtevi"
+		}
+	},
+	"ErrorMessages": {
+		"unexpected": "Nešto je pošlo naopako. Pokušajte ponovo.",
+		"loadFailed": "Nismo mogli da učitamo ovaj sadržaj. Pokušajte ponovo."
+	},
+	"HostDashboardPage": {
+		"pageTitle": "Kontrolna tabla | Domaćin",
+		"hostLabel": "Domaćin",
+		"dashboard": "Kontrolna tabla",
+		"pendingTitle": "Rezervacije na čekanju zahtevaju Vašu pažnju",
+		"pendingDescription": "Imate zahteve za rezervaciju za svoje smeštaje koji čekaju odgovor. Pregledajte ih i potvrdite ili odbijte svaki zahtev.",
+		"reviewPending": "Pregledajte rezervacije na čekanju"
+	},
+	"GuestSettingsPage": {
+		"pageTitle": "Podešavanja naloga",
+		"GuestSettingsHeader": {
+			"description": "Upravljajte svojim profilom, bezbednošću naloga i isplatama."
+		},
+		"GuestSettingsTabs": {
+			"label": "Odeljci podešavanja naloga",
+			"profile": "Profil",
+			"security": "Bezbednost",
+			"dangerZone": "Zona opasnosti"
+		},
+		"GuestSettingsTabProfile": {
+			"title": "Profil",
+			"description": "Ovako se Vaše ime prikazuje na rezervacijama koje napravite.",
+			"displayName": "Ime za prikaz",
+			"email": "Imejl adresa",
+			"emailHint": "Koristi se za prijavu i za slanje potvrda rezervacija.",
+			"verified": "Verifikovano",
+			"unverified": "Nije verifikovano",
+			"save": "Sačuvaj izmene",
+			"updated": "Profil je ažuriran"
+		},
+		"GuestSettingsTabSecurity": {
+			"title": "Bezbednost",
+			"description": "Promenite lozinku i pregledajte gde ste prijavljeni.",
+			"passwordTitle": "Lozinka",
+			"passwordDescription": "Izaberite jaku lozinku koju ne koristite nigde drugde.",
+			"sessionsTitle": "Aktivne sesije",
+			"sessionsDescription": "Uređaji prijavljeni na Vaš nalog. Odjavite sve što ne prepoznajete.",
+			"signOutOthers": "Odjavi druge sesije",
+			"signedOutOthers": "Odjavljeni ste sa svih ostalih sesija"
+		},
+		"GuestSettingsPasswordDialog": {
+			"title": "Promenite lozinku",
+			"description": "Unesite trenutnu lozinku, a zatim izaberite novu.",
+			"changePassword": "Promeni lozinku",
+			"current": "Trenutna lozinka",
+			"next": "Nova lozinka",
+			"confirm": "Potvrdite novu lozinku",
+			"requirements": "Koristite najmanje 8 znakova.",
+			"revokeOthers": "Odjavi druge uređaje",
+			"revokeOthersHint": "Zadržava prijavu samo na ovom uređaju.",
+			"cancel": "Otkaži",
+			"submit": "Ažuriraj lozinku",
+			"mismatch": "Nove lozinke se ne poklapaju.",
+			"updated": "Lozinka je ažurirana"
+		},
+		"GuestSettingsSessionItem": {
+			"current": "Ovaj uređaj",
+			"lastActive": "Poslednja aktivnost",
+			"started": "Prijava",
+			"expires": "Ističe",
+			"signOut": "Odjavi se",
+			"signOutLabel": "Odjavi se sa ove sesije",
+			"signedOut": "Sesija je odjavljena",
+			"unknownAgent": "Nepoznat uređaj",
+			"unknownIp": "IP nedostupan"
+		},
+		"GuestSettingsTabDangerZone": {
+			"title": "Zona opasnosti",
+			"description": "Trajno obrišite svoj nalog i njegove sačuvane podatke. Ovo se ne može poništiti.",
+			"deleteAccount": "Obriši nalog",
+			"dialogTitle": "Obrisati svoj nalog?",
+			"dialogDescription": "Poslaćemo Vam link imejlom. Njegovo otvaranje trajno briše Vaš nalog, sačuvane smeštaje i podatke za prijavu. Rezervacije koje ste već napravili ostaju zabeležene kod domaćina.",
+			"typeToConfirm": "Unesite {email} da potvrdite",
+			"keepAccount": "Zadrži moj nalog",
+			"sent": "Imejl sa potvrdom je poslat. Otvorite link u njemu da biste završili brisanje naloga."
+		}
+	},
+	"PaymentsFeature": {
+		"supported": "Prihvaćeni načini plaćanja",
+		"supportedOptions": {
+			"cash": "Samo gotovina",
+			"online": "Samo online",
+			"both": "Gotovina i online"
+		},
+		"method": "Način plaćanja",
+		"methods": {
+			"cash": "Gotovina",
+			"online": "Online karticom"
+		},
+		"hint": "Izaberite kako želite da platite. Prilikom rezervacije se ne naplaćuje nikakav iznos.",
+		"cashHint": "Smeštaj plaćate u gotovini.",
+		"onlineHint": "Dogovorite plaćanje karticom online sa smeštajem.",
+		"selectedHint": "Ovaj smeštaj prihvata ovaj način plaćanja. Prilikom rezervacije se ne naplaćuje nikakav iznos.",
+		"FeePayments": {
+			"title": "Istorija plaćanja naknada",
+			"empty": "Još nema evidentiranih plaćanja naknada.",
+			"manualRenewal": "Svako plaćanje pokriva jedan fiksni period. Obnova zahteva novo plaćanje; nema automatskih naplata.",
+			"creating": "Pokretanje plaćanja",
+			"pending": "Čeka se plaćanje",
+			"processing": "Plaćanje se obrađuje",
+			"paid": "Plaćeno",
+			"expired": "Plaćanje je isteklo",
+			"failed": "Plaćanje nije uspelo",
+			"refundPending": "Povraćaj se obrađuje",
+			"refunded": "Povraćaj izvršen",
+			"refundFailed": "Povraćaj zahteva pažnju",
+			"partiallyRefunded": "Delimičan povraćaj",
+			"refundAmount": "Povraćaj: {amount}",
+			"refresh": "Proveri status",
+			"checkoutCancelled": "Plaćanje je otkazano. Da pokušate ponovo, otvorite Podešavanja i izaberite Plati sada u odeljku Naknade za smeštaj."
+		}
+	},
+	"AdminAccommodationsPage": {
+		"pageTitle": "Smeštaji | Administrator",
+		"searchPlaceholder": "Pretraži nazive smeštaja",
+		"clearFilters": "Očisti filtere ({count})",
+		"empty": "Nijedan smeštaj ne odgovara pretrazi ili filterima.",
+		"columns": {
+			"accommodation": "Smeštaj",
+			"owner": "Vlasnik",
+			"visibility": "Vidljivost",
+			"billing": "Status naplate",
+			"feePlan": "Plan naknada",
+			"periodEnds": "Kraj perioda",
+			"actions": "Radnje"
+		},
+		"filters": {
+			"publication": "Objavljivanje",
+			"allPublication": "Sva stanja objavljivanja",
+			"published": "Objavljeno",
+			"paused": "Pauzirano",
+			"deleted": "Obrisano",
+			"feePlan": "Plan naknada",
+			"allPlans": "Svi planovi naknada",
+			"flatFee": "Pavšalna naknada",
+			"bookingFee": "Naknada po rezervaciji",
+			"free": "Besplatno",
+			"billing": "Status naplate",
+			"allBilling": "Svi statusi naplate",
+			"active": "Aktivno",
+			"paymentRequired": "Potrebno plaćanje"
+		},
+		"AdminAccommodationsHeader": {
+			"title": "Smeštaji",
+			"description": "Pregledajte vidljivost oglasa, uslove naknada i periode naplate."
+		},
+		"AdminAccommodationsItem": {
+			"id": "ID",
+			"owner": "Vlasnik",
+			"deleted": "Obrisano",
+			"paused": "Pauzirano",
+			"visible": "Vidljivo",
+			"hidden": "Skriveno",
+			"expired": "Isteklo",
+			"active": "Aktivno",
+			"paymentRequired": "Potrebno plaćanje",
+			"flatFee": "Pavšalna naknada",
+			"flatPrice": "{amount} svakih {months} meseci",
+			"bookingFee": "Naknada po rezervaciji",
+			"commission": "{percent}% po rezervaciji",
+			"free": "Besplatno",
+			"noFees": "Nema naknada platforme",
+			"forever": "Zauvek"
+		},
+		"AdminAccommodationsLoyaltyDialog": {
+			"trigger": "Status lojalnosti",
+			"title": "Lojalnost za {name}",
+			"hint": "Kontrolišite da li ovaj objekat učestvuje u programu pogodnosti lojalnosti i koji nivo pogodnosti je uključen uz boravak.",
+			"status": "Status lojalnosti",
+			"statusEnabled": "Lojalnost je omogućena.",
+			"statusDisabled": "Lojalnost je onemogućena. Nivoi su sada neaktivni.",
+			"levelTitle": "Omogući pogodnosti lojalnosti nivoa {level}",
+			"levelEnabled": "Pogodnosti nivoa {level} su omogućene.",
+			"levelDisabled": "Pogodnosti nivoa {level} su onemogućene.",
+			"close": "Zatvori"
+		},
+		"AdminAccommodationsFeeDialog": {
+			"trigger": "Uredi naknade"
+		},
+		"AdminAccommodationsFeeDialogHeader": {
+			"title": "Naknade za {name}",
+			"hint": "Izmene stupaju na snagu odmah i poništavaju ograničenja za promenu plana od strane domaćina."
+		},
+		"AdminAccommodationsFeeDialogSaveButton": {
+			"save": "Sačuvaj naknade",
+			"saved": "Naknade smeštaja su ažurirane.",
+			"invalid": "Proverite vrednosti naknada. Aktivne pavšalne naknade i privremeni besplatan pristup zahtevaju budući datum završetka."
+		},
+		"AdminAccommodationsFeeDialogForm": {
+			"plan": "Plan naknada",
+			"bookingFee": "Naknada po rezervaciji",
+			"flatFee": "Pavšalna naknada",
+			"free": "Besplatno",
+			"commission": "Provizija po rezervaciji (%)",
+			"commissionHint": "Standardna provizija po rezervaciji je 10%. Nula znači bez provizije po rezervaciji.",
+			"amount": "Pavšalna naknada (EUR)",
+			"months": "Trajanje perioda (meseci)",
+			"status": "Status naplate",
+			"pendingPayment": "Potrebno plaćanje",
+			"active": "Aktivno",
+			"forever": "Besplatno zauvek",
+			"freeHint": "Bez pavšalne naknade i provizije po rezervaciji. Privremeni besplatan pristup se po isteku vraća na plan naknade po rezervaciji.",
+			"deadline": "Kraj perioda (Vaše lokalno vreme)",
+			"cancel": "Otkaži"
+		},
+		"AdminAccommodationsRefundFeeDialog": {
+			"trigger": "Povraćaj naknade",
+			"title": "Vratiti naknadu za {name}?",
+			"hint": "Vratite preostali iznos ovog plaćanja. Pun povraćaj trenutnog plaćenog perioda skriva smeštaj dok se pavšalna naknada ponovo ne plati. Noviji plaćeni periodi i postojeće rezervacije ostaju sačuvani.",
+			"cancel": "Otkaži",
+			"saved": "Naknada je vraćena. Istorija plaćanja je ažurirana."
+		}
+	},
+	"AccommodationPaymentCheckout": {
+		"pageTitle": "Plaćanje smeštaja",
+		"description": "Pregledajte detalje plaćanja naknade za oglas smeštaja.",
+		"loading": "Učitavanje detalja plaćanja",
+		"checkoutUnavailable": "Online plaćanje još nije dostupno. Pokušajte ponovo kasnije.",
+		"result": "Prikaži status plaćanja",
+		"period": "Jednokratno plaćanje za {months} meseci. Nema automatske obnove."
+	},
+	"AccommodationPaymentResult": {
+		"pageTitle": "Plaćanje smeštaja",
+		"successTitle": "Vaše plaćanje je potvrđeno",
+		"successDescription": "Hvala Vam. Naknada za oglas smeštaja je plaćena i Vaš plaćeni period je sada aktivan. Oglasom i rezervacijama možete upravljati u odeljku Moji smeštaji.",
+		"pendingTitle": "Potvrđujemo Vaše plaćanje",
+		"pendingDescription": "Vaše plaćanje se još proverava. Ova stranica će se ažurirati kada potvrda stigne. Možete bezbedno napustiti ovu stranicu i vratiti se na svoje smeštaje. Nemojte ponovo plaćati.",
+		"otherDescription": "Evo najnovijeg statusa plaćanja naknade za oglas. Proverite svoje smeštaje da biste pregledali trenutni oglas i podešavanja naplate.",
+		"unavailable": "Nismo pronašli ovo plaćanje za Vaš nalog. Otvorite Moji smeštaji da biste proverili istoriju plaćanja.",
+		"loading": "Učitavanje detalja plaćanja",
+		"details": "Detalji plaćanja",
+		"amount": "Naknada za oglas",
+		"status": "Status plaćanja",
+		"paidOn": "Plaćeno (UTC)",
+		"paidThrough": "Plaćeno do (UTC)",
+		"manualRenewal": "Ovo je bilo jednokratno plaćanje. Vaš oglas takođe zahteva podešavanje isplata i mora biti objavljen da bi bio vidljiv gostima. Obnova je ručna; nećete biti automatski naplaćeni.",
+		"accommodations": "Proveri moje smeštaje",
+		"refresh": "Proveri status plaćanja"
+	},
+	"HostSettingsPage": {
+		"pageTitle": "Podešavanja domaćina",
+		"HostSettingsHeader": {
+			"description": "Upravljajte svojim profilom, bezbednošću naloga i isplatama."
+		},
+		"HostSettingsTabs": {
+			"label": "Kartice podešavanja domaćina",
+			"payouts": "Isplate",
+			"profile": "Profil",
+			"security": "Bezbednost",
+			"dangerZone": "Zona opasnosti"
+		},
+		"HostSettingsTabPayouts": {
+			"title": "Podešavanje isplata",
+			"description": "Podesite isplate da biste primali plaćanja za svoj smeštaj. Oglasi ostaju skriveni dok podešavanje isplata ne bude verifikovano.",
+			"connect": "Podesi isplate",
+			"pending": "Podešavanje isplata još nije dostupno. Pokušajte ponovo kasnije."
+		}
+	}
+}

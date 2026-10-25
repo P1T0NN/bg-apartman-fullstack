@@ -35,7 +35,10 @@ export default defineConfig(({ mode }) => {
 				urlPatterns: [
 					{
 						pattern: ':protocol://:domain(.*)::port?/:path(.*)?',
-						localized: [['en', ':protocol://:domain(.*)::port?/en/:path(.*)?']]
+						localized: [
+							['en', ':protocol://:domain(.*)::port?/en/:path(.*)?'],
+							['sr', ':protocol://:domain(.*)::port?/sr/:path(.*)?']
+						]
 					}
 				]
 			}),
