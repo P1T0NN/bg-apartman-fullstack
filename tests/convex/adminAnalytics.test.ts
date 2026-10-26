@@ -1,6 +1,7 @@
 /// <reference types="vite/client" />
 
 // LIBRARIES
+import { registerResend } from '../fixtures/resend.js';
 import aggregateTest from '@convex-dev/aggregate/test';
 import rateLimiterTest from '@convex-dev/rate-limiter/test';
 import { convexTest } from 'convex-test';
@@ -38,11 +39,18 @@ const range = {
 beforeEach(() => {
 	vi.useFakeTimers();
 	vi.setSystemTime(new Date('2026-10-19T12:00:00Z'));
+	// Host cancellations queue a guest email.
+	vi.stubEnv('RESEND_API_KEY', 'test-key');
+	vi.stubEnv('EMAIL_FROM', 'test@example.com');
 });
-afterEach(() => vi.useRealTimers());
+afterEach(() => {
+	vi.useRealTimers();
+	vi.unstubAllEnvs();
+});
 
 async function setup() {
 	const t = convexTest(schema, modules);
+	registerResend(t);
 	for (const name of [
 		'accommodationOwnerAggregate',
 		'bookingAdminAggregate',

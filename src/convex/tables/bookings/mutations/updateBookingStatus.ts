@@ -14,6 +14,7 @@ import { bookingAdminAggregate } from '../aggregates/bookingAdminAggregate.js';
 
 // EMAILS
 import { sendBookingConfirmationEmail } from '../emails/sendBookingConfirmationEmail.js';
+import { sendBookingHostCancellationEmail } from '../emails/sendBookingHostCancellationEmail.js';
 
 // UTILS
 import { calculateBookingRequestExpiry } from '../../../../shared/features/bookings/utils/calculateBookingRequestExpiry.js';
@@ -66,6 +67,16 @@ export const updateBookingStatus = authenticatedMutation({
 			await completeBooking(ctx, booking, getOwnerId(ctx.identity));
 			return null;
 		} else {
+			// Inline so TypeScript narrows the status passed to the email.
+			if (args.status === 'declined' || args.status === 'cancelled') {
+				const accommodation = await ctx.db.get('accommodations', booking.accommodationId);
+				await sendBookingHostCancellationEmail(ctx, {
+					bookingId: booking._id,
+					booking,
+					accommodationName: accommodation?.name ?? '',
+					status: args.status
+				});
+			}
 			await ctx.db.patch('bookings', args.id, { status: args.status });
 			if (booking.status === 'confirmed')
 				await syncHostBookingAggregate(ctx, { ...booking, status: args.status });

@@ -924,7 +924,7 @@ test('failed confirmation enqueue leaves the request pending and allows a later 
 	expect(emails()).toHaveLength(1);
 });
 
-test('unauthorized confirmation and declining a request do not queue a confirmation email', async () => {
+test('declining a request notifies only the guest, without a confirmation email', async () => {
 	const { t, args, host, drain } = await setup();
 	const bookingId = await t.mutation(create, withExpectedTotal(args));
 	await drain();
@@ -942,7 +942,30 @@ test('unauthorized confirmation and declining a request do not queue a confirmat
 		account.mutation(updateStatus, { id: bookingId, status: 'confirmed' })
 	).rejects.toMatchObject({ data: { code: 'INVALID_BOOKING_STATUS' } });
 	await drain();
-	expect(fetch).not.toHaveBeenCalled();
+	const messages = emails();
+	expect(messages).toHaveLength(1);
+	expect(messages[0]).toMatchObject({
+		to: 'guest@example.com',
+		subject: 'Your booking request was declined'
+	});
+	expect(messages[0].text).toContain('Sunny apartment');
+});
+
+test('host cancelling a confirmed stay notifies the guest', async () => {
+	const { t, args, host, drain } = await setup();
+	const bookingId = await t.mutation(create, withExpectedTotal(args));
+	const account = t.withIdentity({ subject: host._id, tokenIdentifier: `issuer|${host._id}` });
+	await account.mutation(updateStatus, { id: bookingId, status: 'confirmed' });
+	await drain();
+	vi.mocked(fetch).mockClear();
+	await account.mutation(updateStatus, { id: bookingId, status: 'cancelled' });
+	await drain();
+	const messages = emails();
+	expect(messages).toHaveLength(1);
+	expect(messages[0]).toMatchObject({
+		to: 'guest@example.com',
+		subject: 'Your booking was cancelled by the host'
+	});
 });
 
 test('confirmation delivery retries asynchronously without undoing the confirmed booking', async () => {

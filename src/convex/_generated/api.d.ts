@@ -60,6 +60,7 @@ import type * as emails_templates_headerTemplate from "../emails/templates/heade
 import type * as emails_translations_sendBookingCancellationEmailTranslation from "../emails/translations/sendBookingCancellationEmailTranslation.js";
 import type * as emails_translations_sendBookingConfirmationEmailTranslation from "../emails/translations/sendBookingConfirmationEmailTranslation.js";
 import type * as emails_translations_sendBookingExpirationEmailTranslation from "../emails/translations/sendBookingExpirationEmailTranslation.js";
+import type * as emails_translations_sendBookingHostCancellationEmailTranslation from "../emails/translations/sendBookingHostCancellationEmailTranslation.js";
 import type * as emails_translations_sendBookingRecoveryEmailTranslation from "../emails/translations/sendBookingRecoveryEmailTranslation.js";
 import type * as emails_translations_sendBookingRequestEmailTranslation from "../emails/translations/sendBookingRequestEmailTranslation.js";
 import type * as emails_types_emailTypes from "../emails/types/emailTypes.js";
@@ -178,6 +179,7 @@ import type * as tables_bookings_crons_expireBookingRequestsCron from "../tables
 import type * as tables_bookings_emails_sendBookingCancellationEmail from "../tables/bookings/emails/sendBookingCancellationEmail.js";
 import type * as tables_bookings_emails_sendBookingConfirmationEmail from "../tables/bookings/emails/sendBookingConfirmationEmail.js";
 import type * as tables_bookings_emails_sendBookingExpirationEmail from "../tables/bookings/emails/sendBookingExpirationEmail.js";
+import type * as tables_bookings_emails_sendBookingHostCancellationEmail from "../tables/bookings/emails/sendBookingHostCancellationEmail.js";
 import type * as tables_bookings_emails_sendBookingRequestEmail from "../tables/bookings/emails/sendBookingRequestEmail.js";
 import type * as tables_bookings_helpers_checkBookingAvailability from "../tables/bookings/helpers/checkBookingAvailability.js";
 import type * as tables_bookings_helpers_completeBooking from "../tables/bookings/helpers/completeBooking.js";
@@ -312,6 +314,7 @@ declare const fullApi: ApiFromModules<{
   "emails/translations/sendBookingCancellationEmailTranslation": typeof emails_translations_sendBookingCancellationEmailTranslation;
   "emails/translations/sendBookingConfirmationEmailTranslation": typeof emails_translations_sendBookingConfirmationEmailTranslation;
   "emails/translations/sendBookingExpirationEmailTranslation": typeof emails_translations_sendBookingExpirationEmailTranslation;
+  "emails/translations/sendBookingHostCancellationEmailTranslation": typeof emails_translations_sendBookingHostCancellationEmailTranslation;
   "emails/translations/sendBookingRecoveryEmailTranslation": typeof emails_translations_sendBookingRecoveryEmailTranslation;
   "emails/translations/sendBookingRequestEmailTranslation": typeof emails_translations_sendBookingRequestEmailTranslation;
   "emails/types/emailTypes": typeof emails_types_emailTypes;
@@ -430,6 +433,7 @@ declare const fullApi: ApiFromModules<{
   "tables/bookings/emails/sendBookingCancellationEmail": typeof tables_bookings_emails_sendBookingCancellationEmail;
   "tables/bookings/emails/sendBookingConfirmationEmail": typeof tables_bookings_emails_sendBookingConfirmationEmail;
   "tables/bookings/emails/sendBookingExpirationEmail": typeof tables_bookings_emails_sendBookingExpirationEmail;
+  "tables/bookings/emails/sendBookingHostCancellationEmail": typeof tables_bookings_emails_sendBookingHostCancellationEmail;
   "tables/bookings/emails/sendBookingRequestEmail": typeof tables_bookings_emails_sendBookingRequestEmail;
   "tables/bookings/helpers/checkBookingAvailability": typeof tables_bookings_helpers_checkBookingAvailability;
   "tables/bookings/helpers/completeBooking": typeof tables_bookings_helpers_completeBooking;
