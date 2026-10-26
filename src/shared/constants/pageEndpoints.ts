@@ -35,6 +35,7 @@ export const UNPROTECTED_PAGE_ENDPOINTS = {
 	HELP_TIMEZONE: resolve('/help/timezone'),
 	HELP_CANCELLATION_POLICY: resolve('/help/cancellation-policy'),
 	CONTACT: resolve('/contact'),
+	DONATE: resolve('/donate'),
 	FEEDBACK: resolve('/feedback'),
 	SIGN_IN: resolve('/sign-in'),
 	SIGN_UP: resolve('/sign-up'),

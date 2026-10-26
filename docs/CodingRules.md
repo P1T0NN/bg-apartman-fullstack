@@ -59,7 +59,12 @@ caller, and state why it was required.
 - Authenticated/token-bearing, remote-function, Authorization-bearing and
   Set-Cookie responses must use `Cache-Control: private, no-store`. Public
   responses retain their existing caching policy. HSTS is HTTPS-only outside dev.
-- Keep SvelteKit's default CSRF origin checks enabled. Run
+- CSRF origin checks run in `csrfHandle` (`src/hooks.server.ts`), not SvelteKit's
+  built-in check (`csrf.trustedOrigins: ['*']`), because the Raiffeisen bank
+  callbacks (`/api/payment/notify`, `/api/payment/apartment/success`) post without
+  a usable Origin and SvelteKit cannot exempt single paths. Do not add exemptions
+  beyond `BANK_CALLBACK_PATHS`; notify verifies the bank signature and success only
+  redirects. Run
   `bun scripts/check-security.ts http://127.0.0.1:5173` against a production
   preview after security changes; development deliberately relaxes some checks.
 

@@ -38,6 +38,34 @@ const securityHandle: Handle = async ({ event, resolve }) => {
 	});
 };
 
+// The bank posts these server-to-server or from its own origin, often without an Origin header.
+const BANK_CALLBACK_PATHS = new Set(['/api/payment/notify', '/api/payment/apartment/success']);
+const FORM_CONTENT_TYPES = [
+	'application/x-www-form-urlencoded',
+	'multipart/form-data',
+	'text/plain'
+];
+
+// SvelteKit's CSRF check is disabled in vite.config.ts only because it cannot exempt single
+// paths; this reproduces it for every route except the bank callbacks.
+const csrfHandle: Handle = ({ event, resolve }) => {
+	const { request, url } = event;
+	const contentType = request.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+	const isCrossSiteFormWrite =
+		!dev &&
+		['POST', 'PUT', 'PATCH', 'DELETE'].includes(request.method) &&
+		FORM_CONTENT_TYPES.includes(contentType ?? '') &&
+		request.headers.get('origin') !== url.origin &&
+		!BANK_CALLBACK_PATHS.has(url.pathname);
+
+	if (isCrossSiteFormWrite) {
+		return new Response(`Cross-site ${request.method} form submissions are forbidden`, {
+			status: 403
+		});
+	}
+	return resolve(event);
+};
+
 const appHandle: Handle = ({ event, resolve }) =>
 	paraglideMiddleware(event.request, ({ request, locale }) => {
 		event.request = request;
@@ -52,7 +80,7 @@ const appHandle: Handle = ({ event, resolve }) =>
 		);
 	});
 
-export const handle: Handle = sequence(securityHandle, appHandle);
+export const handle: Handle = sequence(securityHandle, csrfHandle, appHandle);
 
 // Unexpected errors — log/report the real thing, return a sanitized App.Error so
 // internals and stack traces never reach the client. Expected errors (thrown via

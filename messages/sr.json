@@ -3018,5 +3018,28 @@
 			"connect": "Podesi isplate",
 			"pending": "Podešavanje isplata još nije dostupno. Pokušajte ponovo kasnije."
 		}
+	},
+	"DonatePage": {
+		"pageTitle": "Plaćanje",
+		"description": "Izvršite sigurno plaćanje karticom u dinarima za BGApartman.",
+		"DonateForm": {
+			"title": "Plaćanje",
+			"lead": "Unesite iznos u dinarima i nastavite na plaćanje.",
+			"placeholder": "npr. 5000",
+			"amountLabel": "Iznos u dinarima",
+			"invalidAmount": "Iznos mora biti ceo broj između {min} i {max} RSD.",
+			"pay": "Plati {amount}",
+			"redirecting": "Preusmeravanje na banku...",
+			"initiateFailed": "Pokretanje plaćanja nije uspelo. Pokušajte ponovo."
+		},
+		"DonateResult": {
+			"successTitle": "Plaćanje uspešno",
+			"successText": "Vaše plaćanje je uspešno obrađeno.",
+			"orderReference": "Broj porudžbine",
+			"anotherPayment": "Novo plaćanje",
+			"failureTitle": "Plaćanje nije uspelo",
+			"failureText": "Plaćanje nije moglo biti obrađeno. Pokušajte ponovo.",
+			"tryAgain": "Pokušajte ponovo"
+		}
 	}
 }

@@ -18,6 +18,12 @@ export default defineConfig(({ mode }) => {
 		CspDirectives['connect-src']
 	>;
 
+	const { RAIFFEISEN_GATEWAY_URL } = loadEnv(mode, process.cwd(), 'RAIFFEISEN_');
+	// SAFETY: an HTTPS origin is a valid CSP host source.
+	const gatewaySources = (
+		RAIFFEISEN_GATEWAY_URL ? [new URL(RAIFFEISEN_GATEWAY_URL).origin] : []
+	) as NonNullable<CspDirectives['form-action']>;
+
 	return {
 		plugins: [
 			paraglideVitePlugin({
@@ -44,6 +50,8 @@ export default defineConfig(({ mode }) => {
 			}),
 			tailwindcss(),
 			sveltekit({
+				// Enforced in hooks.server.ts instead, which exempts only the bank callback paths.
+				csrf: { trustedOrigins: ['*'] },
 				csp: {
 					mode: 'auto',
 					directives: {
@@ -80,7 +88,8 @@ export default defineConfig(({ mode }) => {
 						'worker-src': ['self', 'blob:'],
 						'object-src': ['none'],
 						'base-uri': ['none'],
-						'form-action': ['self'],
+						// The donate page posts its signed payment form to the bank gateway.
+						'form-action': ['self', ...gatewaySources],
 						'frame-ancestors': ['none']
 					}
 				},

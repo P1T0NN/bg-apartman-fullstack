@@ -1,11 +1,16 @@
 <script lang="ts">
+	// SVELTEKIT IMPORTS
+	import { resolve } from '$app/paths';
+
 	// LIBRARIES
 	import { getLocalTimeZone } from '@internationalized/date';
+	import { z } from 'zod';
 
 	// COMPONENTS
 	import SearchCardGuests from './search-card-guests.svelte';
 	import SearchCardStayDates from './search-card-stay-dates.svelte';
 	import { Button } from '@/components/ui/button/index.js';
+	import { Spinner } from '@/components/ui/spinner/index.js';
 	import * as Card from '@/components/ui/card/index.js';
 	import * as Field from '@/components/ui/field/index.js';
 	import GoogleLocationSearchInput from '@/components/ui/custom-components/google-components/google-location-search-input/google-location-search-input.svelte';
@@ -48,6 +53,10 @@
 		onsearch?: () => void;
 	} = $props();
 
+	const autocompleteResponseSchema = z.object({
+		suggestions: z.array(z.object({ placeId: z.string(), label: z.string() }))
+	});
+
 	const SEARCH_PARAM_KEYS = ['location', 'checkIn', 'checkOut', 'adults', 'children', 'rooms'];
 
 	const uid = $props.id();
@@ -79,6 +88,7 @@
 		rooms: readGuestCount('rooms', 1)
 	});
 	let submitAttempted = $state(false);
+	let resolvingLocation = $state(false);
 
 	const locationValidation = $derived(searchLocationSchema.safeParse(place));
 	const locationError = $derived.by(() => {
@@ -113,7 +123,34 @@
 		})
 	);
 
-	function handleSearch(): void {
+	/** Typed text without a picked suggestion: use Google's best city/country match instead. */
+	async function resolveTypedLocation(): Promise<void> {
+		const input = location.trim();
+		if (place || input.length < 2) return;
+
+		resolvingLocation = true;
+		try {
+			const response = await fetch(resolve('/api/places/autocomplete'), {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ input, languageCode: getLocale() })
+			});
+			if (!response.ok) return;
+			const parsed = autocompleteResponseSchema.safeParse(await response.json());
+			const bestMatch = parsed.success ? parsed.data.suggestions[0] : undefined;
+			if (!bestMatch) return;
+			location = bestMatch.label;
+			place = { placeId: bestMatch.placeId };
+		} catch {
+			// Unresolved text falls through to the normal "select a location" error.
+		} finally {
+			resolvingLocation = false;
+		}
+	}
+
+	async function handleSearch(): Promise<void> {
+		if (resolvingLocation) return;
+		await resolveTypedLocation();
 		submitAttempted = true;
 
 		if (!locationValidation.success) {
@@ -227,7 +264,15 @@
 				<SearchCardStayDates bind:value={dateRange} {dark} />
 				<SearchCardGuests bind:value={guests} {dark} />
 				{#if inlineSearch}
-					<Button class="w-full lg:w-auto" onclick={handleSearch}>
+					<Button
+						class="w-full lg:w-auto"
+						disabled={resolvingLocation}
+						aria-busy={resolvingLocation}
+						onclick={handleSearch}
+					>
+						{#if resolvingLocation}
+							<Spinner />
+						{/if}
 						{m['Components.SearchCard.search']()}
 					</Button>
 				{/if}
@@ -236,7 +281,15 @@
 
 		{#if !inlineSearch}
 			<Card.Footer>
-				<Button class="w-full sm:ms-auto sm:w-auto" onclick={handleSearch}>
+				<Button
+					class="w-full sm:ms-auto sm:w-auto"
+					disabled={resolvingLocation}
+					aria-busy={resolvingLocation}
+					onclick={handleSearch}
+				>
+					{#if resolvingLocation}
+						<Spinner />
+					{/if}
 					{m['Components.SearchCard.search']()}
 				</Button>
 			</Card.Footer>

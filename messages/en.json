@@ -3018,5 +3018,28 @@
 			"connect": "Set up payouts",
 			"pending": "Payout setup is not available yet. Please try again later."
 		}
+	},
+	"DonatePage": {
+		"pageTitle": "Payment",
+		"description": "Make a secure card payment in RSD to BGApartman.",
+		"DonateForm": {
+			"title": "Payment",
+			"lead": "Enter the amount in RSD and proceed to payment.",
+			"placeholder": "e.g. 5000",
+			"amountLabel": "Amount in RSD",
+			"invalidAmount": "Amount must be a whole number between {min} and {max} RSD.",
+			"pay": "Pay {amount}",
+			"redirecting": "Redirecting to bank...",
+			"initiateFailed": "Payment initiation failed. Please try again."
+		},
+		"DonateResult": {
+			"successTitle": "Payment Successful",
+			"successText": "Your payment has been processed successfully.",
+			"orderReference": "Order Reference",
+			"anotherPayment": "Make Another Payment",
+			"failureTitle": "Payment Failed",
+			"failureText": "The payment could not be processed. Please try again.",
+			"tryAgain": "Try Again"
+		}
 	}
 }
