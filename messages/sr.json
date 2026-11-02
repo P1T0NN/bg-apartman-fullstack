@@ -3019,6 +3019,37 @@
 			"pending": "Podešavanje isplata još nije dostupno. Pokušajte ponovo kasnije."
 		}
 	},
+	"LoyaltyProgramPage": {
+		"pageTitle": "Program lojalnosti",
+		"description": "Rezervišite direktno preko BGApartmana i otključajte do {discount}% popusta, uz besplatan parking, doručak i pristup spa centru, u objektima koji učestvuju.",
+		"LoyaltyProgramHero": {
+			"title": "Što više boravite, to manje plaćate.",
+			"description": "Rezervišite direktno preko BGApartmana i otključajte do {discount}% popusta, uz besplatan parking, doručak i pristup spa centru, u objektima koji učestvuju. Vaš nivo nikada ne ističe."
+		},
+		"LoyaltyProgramActions": {
+			"createAccount": "Napravite nalog",
+			"logIn": "Prijavite se"
+		},
+		"LoyaltyProgramLevels": {
+			"title": "Svi nivoi, jedan pored drugog",
+			"description": "Viši nivo zamenjuje prethodni popust i zadržava sve usluge koje ste već otključali."
+		},
+		"LoyaltyProgramSteps": {
+			"title": "Kako funkcioniše",
+			"accountTitle": "Napravite nalog",
+			"accountDescription": "Prijavite se pre rezervacije da bi Vam se boravci računali. Rezervisali ste kao gost? Povežite tu rezervaciju sa svojim nalogom.",
+			"bookTitle": "Rezervišite objekat koji učestvuje",
+			"bookDescription": "Potražite oznaku programa lojalnosti. Računaju se i plaćanje gotovinom i plaćanje karticom.",
+			"stayTitle": "Završite boravak",
+			"stayDescription": "Svaka završena rezervacija automatski donosi jedan kredit za boravak, uključujući i ponovne posete.",
+			"saveTitle": "Uštedite na sledećoj rezervaciji",
+			"saveDescription": "Pogodnosti važe za rezervacije koje napravite nakon dostizanja nivoa."
+		},
+		"LoyaltyProgramCta": {
+			"title": "Vaš prvi boravak pokreće brojanje.",
+			"description": "Dostignite nivo 1 posle {stays} završena boravka u objektima koji učestvuju."
+		}
+	},
 	"DonatePage": {
 		"pageTitle": "Plaćanje",
 		"description": "Izvršite sigurno plaćanje karticom u dinarima za BGApartman.",

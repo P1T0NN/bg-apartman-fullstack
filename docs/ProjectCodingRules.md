@@ -17,6 +17,11 @@ and [`InfiniteScrollingSystemDesign.md`](./InfiniteScrollingSystemDesign.md).
   and admin layouts do not inherit it. Public loyalty copy reads shared
   `LOYALTY_LEVELS`, explains qualifying stays and property-specific availability,
   and is shown only while `LOYALTY_CONFIG.BOOKING_ENABLED` is true.
+- `/loyalty-program` is the shareable public loyalty landing page (404 while
+  `LOYALTY_CONFIG.BOOKING_ENABLED` is false), with no announcement bar. Its components live under
+  `components/pages/(unprotected)/loyalty-program`; the FAQ is shared with the
+  homepage through `features/loyalty/components/loyalty-faq`.
+- `/login` renders the `/sign-in` page under a second URL; keep them identical.
 - `(app)/(unprotected)` contains the map search, accommodation detail, booking
   checkout and confirmation, feedback, sign-in, sign-up, verify-email, and
   forgot-password screens. `/find-booking` composes a static header and the shared

@@ -3019,6 +3019,37 @@
 			"pending": "Payout setup is not available yet. Please try again later."
 		}
 	},
+	"LoyaltyProgramPage": {
+		"pageTitle": "Loyalty program",
+		"description": "Book directly with BGApartman and unlock up to {discount}% off, plus free parking, breakfast and spa access, at participating properties.",
+		"LoyaltyProgramHero": {
+			"title": "The more you stay, the less you pay.",
+			"description": "Book directly with BGApartman and unlock up to {discount}% off, plus free parking, breakfast and spa access, at participating properties. Your level never expires."
+		},
+		"LoyaltyProgramActions": {
+			"createAccount": "Create an account",
+			"logIn": "Log in"
+		},
+		"LoyaltyProgramLevels": {
+			"title": "Every level, side by side",
+			"description": "A higher level replaces your previous discount and keeps every service you have already unlocked."
+		},
+		"LoyaltyProgramSteps": {
+			"title": "How it works",
+			"accountTitle": "Create your account",
+			"accountDescription": "Sign in before you book so your stays count. Booked as a guest? Link that booking to your account.",
+			"bookTitle": "Book a participating stay",
+			"bookDescription": "Look for the Loyalty rewards label. Cash and card payments both count.",
+			"stayTitle": "Finish your stay",
+			"stayDescription": "Each completed booking adds one stay credit automatically, including repeat visits.",
+			"saveTitle": "Save on your next booking",
+			"saveDescription": "Your benefits apply to bookings you make after reaching a level."
+		},
+		"LoyaltyProgramCta": {
+			"title": "Your first stay starts the count.",
+			"description": "Reach Level 1 after {stays} completed stays at participating properties."
+		}
+	},
 	"DonatePage": {
 		"pageTitle": "Payment",
 		"description": "Make a secure card payment in RSD to BGApartman.",

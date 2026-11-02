@@ -4,35 +4,13 @@
 
 	// COMPONENTS
 	import Section from '@/components/ui/custom-components/section/section.svelte';
+	import LoyaltyFaq from '@/features/loyalty/components/loyalty-faq/loyalty-faq.svelte';
 	import LoyaltyTierItem from './loyalty-tier-item.svelte';
 
 	// DATA
 	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	const uid = $props.id();
-
-	const faqs = [
-		{
-			question: m['HomePage.LoyaltySection.accountQuestion'](),
-			answer: m['HomePage.LoyaltySection.account']()
-		},
-		{
-			question: m['HomePage.LoyaltySection.availabilityQuestion'](),
-			answer: m['HomePage.LoyaltySection.availability']()
-		},
-		{
-			question: m['HomePage.LoyaltySection.qualifyingQuestion'](),
-			answer: m['HomePage.LoyaltySection.qualifying']()
-		},
-		{
-			question: m['HomePage.LoyaltySection.futureBookingsQuestion'](),
-			answer: m['HomePage.LoyaltySection.futureBookings']()
-		},
-		{
-			question: m['HomePage.LoyaltySection.discountsQuestion'](),
-			answer: m['HomePage.LoyaltySection.discounts']()
-		}
-	];
 </script>
 
 <Section
@@ -68,25 +46,7 @@
 				{m['HomePage.LoyaltySection.faqTitle']()}
 			</h3>
 
-			<div class="divide-y divide-header-foreground/15 border-y border-header-foreground/15">
-				{#each faqs as faq (faq.question)}
-					<details class="group py-5">
-						<summary
-							class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-md font-medium focus-visible:ring-3 focus-visible:ring-ring/70 focus-visible:outline-none [&::-webkit-details-marker]:hidden"
-						>
-							{faq.question}
-							<span
-								class="icon-[lucide--chevron-down] size-4 shrink-0 text-header-foreground/75 transition-transform group-open:rotate-180"
-								aria-hidden="true"
-							></span>
-						</summary>
-
-						<p class="mt-3 max-w-prose text-sm leading-6 text-pretty text-header-foreground/75">
-							{faq.answer}
-						</p>
-					</details>
-				{/each}
-			</div>
+			<LoyaltyFaq />
 		</div>
 	</div>
 </Section>
