@@ -110,6 +110,7 @@ export const accommodationOwnerPage = accommodationPage.extend({
 export const createAccommodationValidator = accommodations.validator
 	.omit(
 		'loyaltyEligible',
+		'searchRank',
 		'loyaltyServices',
 		'ownerId',
 		'billingPlanId',
@@ -139,6 +140,7 @@ export const createAccommodationValidator = accommodations.validator
 export const updateAccommodationValidator = accommodations.validator
 	.omit(
 		'loyaltyEligible',
+		'searchRank',
 		'loyaltyServices',
 		'ownerId',
 		'billingPlanId',

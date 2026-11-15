@@ -9,6 +9,16 @@ export const backfillAccommodationEligibility = migrations.define({
 	}
 });
 
+/** Mirror loyaltyEligible into the search ranking key so loyalty listings sort first; safe to rerun. */
+export const backfillAccommodationSearchRank = migrations.define({
+	table: 'accommodations',
+	migrateOne: async (ctx, accommodation) => {
+		const searchRank = accommodation.loyaltyEligible ? 0 : 1;
+		if (accommodation.searchRank === searchRank) return;
+		await ctx.db.patch('accommodations', accommodation._id, { searchRank });
+	}
+});
+
 export const backfillBookingLoyaltyStatus = migrations.define({
 	table: 'bookings',
 	migrateOne: async (ctx, booking) => {

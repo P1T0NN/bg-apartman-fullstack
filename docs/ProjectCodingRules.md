@@ -78,6 +78,12 @@ and [`InfiniteScrollingSystemDesign.md`](./InfiniteScrollingSystemDesign.md).
 - `backfillLoyalty` initialized eligibility across 101 development properties and
   ineligible status across 394 bookings, then the fields were made required. No
   historical stays were credited. Membership-level migration is also registered.
+- Search ranks loyalty listings first for Recommended and both price sorts (not
+  guest rating). Ascending indexes use `searchRank` (0 loyalty, 1 otherwise,
+  written only by create/seed/admin loyalty toggle); price-desc uses
+  `loyaltyEligible` because one index scans one direction. After deploying, run
+  `bunx convex run migrations/migrations:run "{fn:'migrations/backfillLoyalty:backfillAccommodationSearchRank'}"`,
+  then the field can be made required.
 - Reactive booking quotes and reusable service displays live under
   `features/loyalty`. Anonymous bookings get no discounts; cash/card use the same
   rules. `createBooking` recomputes and validates price and services, freezes

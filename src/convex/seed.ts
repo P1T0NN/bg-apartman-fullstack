@@ -378,6 +378,7 @@ export const seedAccommodations = internalMutation({
 				houseRules: pick(HOUSE_RULES, random),
 				billingPlanId: 'booking_fee',
 				loyaltyEligible: false,
+				searchRank: 1,
 				billingTerms: ACCOMMODATION_BILLING_PLANS.booking_fee,
 				billingStatus: 'active',
 				billingPeriodEndsAt: null,

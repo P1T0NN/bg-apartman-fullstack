@@ -40,6 +40,8 @@ export const accommodations = defineTable({
 	amenities: v.array(v.string()),
 	// Only admins opt properties in; backfilled to false on existing listings.
 	loyaltyEligible: v.boolean(),
+	/** 0 for loyalty listings, 1 otherwise: ascending search indexes rank loyalty first. Mirrors loyaltyEligible. */
+	searchRank: v.optional(v.number()),
 	// Explicit service commitments; ordinary listing edits cannot grant loyalty rewards.
 	loyaltyServices: v.optional(loyaltyServicesValidator),
 	// Ordered R2 keys; the first image is the cover.
@@ -105,7 +107,9 @@ export const accommodations = defineTable({
 	// eslint-disable-next-line @convex-dev/no-duplicate-indexes
 	.index('by_address_country_city', ['address.country', 'address.city'])
 	.index('by_latitude', ['latitude'])
-	.index('by_price', ['effectivePricePerNightMinor'])
+	// Search sorts put loyalty listings first: searchRank for ascending, loyaltyEligible for descending.
+	.index('by_search_rank_price', ['searchRank', 'effectivePricePerNightMinor'])
+	.index('by_loyalty_eligible_price', ['loyaltyEligible', 'effectivePricePerNightMinor'])
 	.index('by_guest_rating_average_guest_review_count', ['guestRatingAverage', 'guestReviewCount'])
 	.index('by_address_country_guest_rating_average_guest_review_count', [
 		'address.country',
@@ -118,13 +122,30 @@ export const accommodations = defineTable({
 		'guestRatingAverage',
 		'guestReviewCount'
 	])
-	.index('by_address_country_price', ['address.country', 'effectivePricePerNightMinor'])
-	.index('by_address_country_city_price', [
+	.index('by_address_country_search_rank_price', [
 		'address.country',
-		'address.city',
+		'searchRank',
 		'effectivePricePerNightMinor'
 	])
-	.index('by_recommendation_sort_key_price', [
+	.index('by_address_country_loyalty_eligible_price', [
+		'address.country',
+		'loyaltyEligible',
+		'effectivePricePerNightMinor'
+	])
+	.index('by_address_country_city_search_rank_price', [
+		'address.country',
+		'address.city',
+		'searchRank',
+		'effectivePricePerNightMinor'
+	])
+	.index('by_address_country_city_loyalty_eligible_price', [
+		'address.country',
+		'address.city',
+		'loyaltyEligible',
+		'effectivePricePerNightMinor'
+	])
+	.index('by_search_rank_recommendation_price', [
+		'searchRank',
 		'recommendationSortKey',
 		'effectivePricePerNightMinor'
 	])
@@ -133,14 +154,16 @@ export const accommodations = defineTable({
 		'recommendationSortKey',
 		'effectivePricePerNightMinor'
 	])
-	.index('by_address_country_recommendation_sort_key_price', [
+	.index('by_address_country_search_rank_recommendation_price', [
 		'address.country',
+		'searchRank',
 		'recommendationSortKey',
 		'effectivePricePerNightMinor'
 	])
-	.index('by_address_country_city_recommendation_sort_key_price', [
+	.index('by_address_country_city_search_rank_recommendation_price', [
 		'address.country',
 		'address.city',
+		'searchRank',
 		'recommendationSortKey',
 		'effectivePricePerNightMinor'
 	])

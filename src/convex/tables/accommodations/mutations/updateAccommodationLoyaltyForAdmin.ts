@@ -18,6 +18,7 @@ export const updateAccommodationLoyaltyForAdmin = adminMutation({
 			throw new ConvexError<BackendErrorData>({ code: 'ACCOMMODATION_NOT_FOUND' });
 		await ctx.db.patch('accommodations', id, {
 			loyaltyEligible,
+			searchRank: loyaltyEligible ? 0 : 1,
 			loyaltyServices: loyaltyServices ?? accommodation.loyaltyServices,
 			updatedAt: Date.now()
 		});

@@ -1466,7 +1466,7 @@ test('list rows and map pins apply the same discounted stay filters through pagi
 	}
 });
 
-test('recommendation, price and guest rating order filtered results before cursor pagination', async () => {
+test('recommendation and price sorts rank loyalty listings first; guest rating does not', async () => {
 	const t = setup();
 	const query =
 		api.tables.accommodations.queries.fetchAccommodationsSearch.fetchAccommodationsSearch;
@@ -1481,6 +1481,8 @@ test('recommendation, price and guest rating order filtered results before curso
 		cancellationPolicy: ACCOMMODATION_CONFIG.CANCELLATION_DEFAULT_POLICY,
 		imageKeys: [],
 		ownerId: 'sorting-test',
+		loyaltyEligible: false,
+		searchRank: 1,
 		pricePerNightMinor: 9000,
 		discountBps: 0,
 		weekendPricePerNightMinor: null,
@@ -1558,7 +1560,9 @@ test('recommendation, price and guest rating order filtered results before curso
 			discountBps: 0,
 			weekendPricePerNightMinor: null,
 			effectivePricePerNightMinor: 5000,
-			recommendationSortKey: -4
+			recommendationSortKey: -4,
+			loyaltyEligible: true,
+			searchRank: 0
 		}
 	];
 	const ids = await t.run(async (ctx) => {
@@ -1588,27 +1592,30 @@ test('recommendation, price and guest rating order filtered results before curso
 	const scopes = [
 		{
 			criteria: { location: { country: 'Serbia' } },
-			recommended: [5, 2, 0, 7, 1],
+			recommended: [7, 5, 2, 0, 1],
 			guestRating: [5, 2, 0, 1, 7],
-			ascending: [1, 2, 7, 0, 5]
+			ascending: [7, 1, 2, 0, 5],
+			descending: [7, 5, 0, 2, 1]
 		},
 		{
 			criteria: { location: { country: 'Serbia', city: 'Belgrade' } },
-			recommended: [5, 2, 0, 7],
+			recommended: [7, 5, 2, 0],
 			guestRating: [5, 2, 0, 7],
-			ascending: [2, 7, 0, 5]
+			ascending: [7, 2, 0, 5],
+			descending: [7, 5, 0, 2]
 		},
 		{
 			criteria: {
 				location: { country: 'Serbia', city: 'Belgrade' },
 				bounds: { south: 44.8, north: 44.9, west: 20.4, east: 20.5 }
 			},
-			recommended: [2, 0, 4, 7, 1],
+			recommended: [7, 2, 0, 4, 1],
 			guestRating: [4, 2, 0, 1, 7],
-			ascending: [1, 4, 2, 7, 0]
+			ascending: [7, 1, 4, 2, 0],
+			descending: [7, 0, 2, 4, 1]
 		}
 	];
-	for (const { criteria, recommended, ascending, guestRating } of scopes) {
+	for (const { criteria, recommended, ascending, descending, guestRating } of scopes) {
 		for (const sort of ['recommended', 'price-asc', 'price-desc', 'guest-rating'] as const) {
 			let cursor: string | null = null;
 			const received: string[] = [];
@@ -1637,7 +1644,7 @@ test('recommendation, price and guest rating order filtered results before curso
 						? recommended
 						: sort === 'price-asc'
 							? ascending
-							: [...ascending].reverse();
+							: descending;
 			expect(received).toEqual(expected.map((index) => ids[index]));
 		}
 	}
@@ -1647,7 +1654,7 @@ test('recommendation, price and guest rating order filtered results before curso
 		paginationOpts: { cursor: null, numItems: 10 }
 	});
 	expect(defaultPage.items.map((item) => item._id)).toEqual(
-		[5, 2, 0, 7, 1].map((index) => ids[index])
+		[7, 5, 2, 0, 1].map((index) => ids[index])
 	);
 });
 
@@ -2802,6 +2809,9 @@ test('only admins can opt accommodations into loyalty and deleted listings canno
 		await admin.mutation(update, { id, loyaltyEligible });
 		expect((await t.run((ctx) => ctx.db.get('accommodations', id)))!.loyaltyEligible).toBe(
 			loyaltyEligible
+		);
+		expect((await t.run((ctx) => ctx.db.get('accommodations', id)))!.searchRank).toBe(
+			loyaltyEligible ? 0 : 1
 		);
 		expect((await t.run((ctx) => ctx.db.get('accommodations', id)))!.loyaltyServices).toEqual(
 			loyaltyServices

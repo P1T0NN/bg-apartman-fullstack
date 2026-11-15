@@ -56,6 +56,7 @@ export const createAccommodation = authenticatedUploadMutation({
 
 		const id = await ctx.db.insert('accommodations', {
 			loyaltyEligible: false,
+			searchRank: 1,
 			...data,
 			...pricing,
 			recommendationSortKey: -ACCOMMODATION_CONFIG.recommendationBaselineAverage,

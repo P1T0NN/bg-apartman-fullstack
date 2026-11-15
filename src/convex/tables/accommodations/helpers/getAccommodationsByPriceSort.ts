@@ -1,7 +1,10 @@
 // TYPES
 import type { QueryCtx } from '../../../_generated/server.js';
 
-/** Database ordering before pagination; geographic scope comes from the validated search. */
+/**
+ * Loyalty listings first, then price in the requested direction. Convex indexes scan one
+ * direction, so ascending uses searchRank (0 = loyalty) and descending uses loyaltyEligible.
+ */
 export function getAccommodationsByPriceSort(
 	ctx: QueryCtx,
 	direction: 'asc' | 'desc',
@@ -9,18 +12,33 @@ export function getAccommodationsByPriceSort(
 	city?: string
 ) {
 	const query = ctx.db.query('accommodations');
+	const asc = direction === 'asc';
 
-	if (!country) return query.withIndex('by_price').order(direction);
-
-	if (city) {
-		return query
-			.withIndex('by_address_country_city_price', (q) =>
-				q.eq('address.country', country).eq('address.city', city)
-			)
-			.order(direction);
+	if (!country) {
+		return (
+			asc ? query.withIndex('by_search_rank_price') : query.withIndex('by_loyalty_eligible_price')
+		).order(direction);
 	}
 
-	return query
-		.withIndex('by_address_country_price', (q) => q.eq('address.country', country))
-		.order(direction);
+	if (city) {
+		return (
+			asc
+				? query.withIndex('by_address_country_city_search_rank_price', (q) =>
+						q.eq('address.country', country).eq('address.city', city)
+					)
+				: query.withIndex('by_address_country_city_loyalty_eligible_price', (q) =>
+						q.eq('address.country', country).eq('address.city', city)
+					)
+		).order(direction);
+	}
+
+	return (
+		asc
+			? query.withIndex('by_address_country_search_rank_price', (q) =>
+					q.eq('address.country', country)
+				)
+			: query.withIndex('by_address_country_loyalty_eligible_price', (q) =>
+					q.eq('address.country', country)
+				)
+	).order(direction);
 }
