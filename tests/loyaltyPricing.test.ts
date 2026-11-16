@@ -7,11 +7,11 @@ const services = { parking: true, breakfast: true, spa: true };
 
 test('stacking applies loyalty to the property-discounted rate, rather than adding percentages', () => {
 	const quote = calculateLoyaltyQuote(pricing, '2026-10-01', '2026-10-04', 3, services, 4, 'stack');
-	expect(quote.pricing.effectivePricePerNightMinor).toBe(7200);
-	expect(quote.stayPricing.totalMinor).toBe(21600);
+	expect(quote.pricing.effectivePricePerNightMinor).toBe(6300);
+	expect(quote.stayPricing.totalMinor).toBe(18900);
 	expect(quote.benefits).toMatchObject({
 		propertySavingsMinor: 3000,
-		loyaltySavingsMinor: 5400,
+		loyaltySavingsMinor: 8100,
 		breakfast: 'all',
 		breakfastGuests: 4,
 		parking: true,
@@ -45,13 +45,13 @@ test('the best offer chooses one discount and keeps the actual loyalty services'
 		4,
 		'best'
 	);
-	expect(loyaltyWins.stayPricing.totalMinor).toBe(24000);
+	expect(loyaltyWins.stayPricing.totalMinor).toBe(21000);
 	expect(loyaltyWins.benefits).toMatchObject({
 		propertySavingsMinor: 0,
-		loyaltySavingsMinor: 6000
+		loyaltySavingsMinor: 9000
 	});
 	const propertyWins = calculateLoyaltyQuote(
-		{ ...pricing, discountBps: 3000 },
+		{ ...pricing, discountBps: 4000 },
 		'2026-10-01',
 		'2026-10-04',
 		3,
@@ -59,9 +59,9 @@ test('the best offer chooses one discount and keeps the actual loyalty services'
 		4,
 		'best'
 	);
-	expect(propertyWins.stayPricing.totalMinor).toBe(21000);
+	expect(propertyWins.stayPricing.totalMinor).toBe(18000);
 	expect(propertyWins.benefits).toMatchObject({
-		propertySavingsMinor: 9000,
+		propertySavingsMinor: 12000,
 		loyaltySavingsMinor: 0,
 		loyaltyDiscountBps: 0,
 		parking: true,
@@ -80,12 +80,12 @@ test('rounds each discount per regular and weekend night and reconciles savings 
 		4,
 		'stack'
 	);
-	expect(quote.pricing.effectivePricePerNightMinor).toBe(7204);
+	expect(quote.pricing.effectivePricePerNightMinor).toBe(6304);
 	expect(quote.stayPricing).toMatchObject({
 		regularNights: 1,
 		weekendNights: 2,
-		weekendPricePerNightMinor: 8640,
-		totalMinor: 24484
+		weekendPricePerNightMinor: 7560,
+		totalMinor: 21424
 	});
 	expect(
 		quote.benefits!.propertySavingsMinor +
@@ -182,7 +182,7 @@ test('card quotes use the earned tier and better single discount without requiri
 		[0, 9000, 0],
 		[1, 9000, 1000],
 		[2, 8500, 1500],
-		[3, 8000, 2000]
+		[3, 7000, 3000]
 	] as const) {
 		const quote = calculateLoyaltyQuote(pricing, '', '', level, services, 1, 'best');
 		expect(quote.pricing.effectivePricePerNightMinor).toBe(expectedPrice);
@@ -190,7 +190,7 @@ test('card quotes use the earned tier and better single discount without requiri
 		expect(quote.stayPricing.totalMinor).toBe(0);
 	}
 	const largerPropertyOffer = calculateLoyaltyQuote(
-		{ ...pricing, discountBps: 3000 },
+		{ ...pricing, discountBps: 4000 },
 		'',
 		'',
 		3,
@@ -198,7 +198,7 @@ test('card quotes use the earned tier and better single discount without requiri
 		1,
 		'best'
 	);
-	expect(largerPropertyOffer.pricing.effectivePricePerNightMinor).toBe(7000);
+	expect(largerPropertyOffer.pricing.effectivePricePerNightMinor).toBe(6000);
 	expect(largerPropertyOffer.benefits?.loyaltyDiscountBps).toBe(0);
 	const notParticipating = calculateLoyaltyQuote(pricing, '', '', 3, null, 1, 'best');
 	expect(notParticipating.pricing.effectivePricePerNightMinor).toBe(9000);
