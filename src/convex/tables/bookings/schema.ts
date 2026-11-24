@@ -9,7 +9,7 @@ import { ACCOMMODATION_CONFIG } from '../../../shared/features/accommodations/co
 import { BOOKING_STATUSES } from '../../../shared/features/bookings/data/bookingsData.js';
 
 // SCHEMAS
-import { accommodations } from '../accommodations/schema.js';
+import { accommodations, monthlyRentalValidator } from '../accommodations/schema.js';
 import { loyaltyBookingBenefitsValidator } from '../loyaltyMemberships/validators/loyaltyBenefitsValidators.js';
 
 /** Server-owned terms frozen when the request is submitted, never reconstructed from a listing. */
@@ -27,6 +27,7 @@ export const bookingCancellationTerms = v.object({
 	discountBps: v.number(),
 	loyaltyBenefits: v.optional(loyaltyBookingBenefitsValidator),
 	stayPricing: v.object({
+		monthlyRental: v.optional(monthlyRentalValidator.extend({ months: v.number() })),
 		regularNights: v.number(),
 		weekendNights: v.number(),
 		weekendBasePricePerNightMinor: v.union(v.number(), v.null()),

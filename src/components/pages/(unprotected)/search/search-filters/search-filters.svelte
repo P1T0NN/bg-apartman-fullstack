@@ -8,6 +8,7 @@
 	import SearchFiltersApplyButton from './search-filters-apply-button.svelte';
 	import { Button } from '@/components/ui/button/index.js';
 	import NativeDialog from '@/components/ui/native-components/native-dialog/native-dialog.svelte';
+	import NativeSelect from '@/components/ui/native-components/native-select/native-select.svelte';
 
 	// HOOKS
 	import { getSearchContext } from '@/features/search/context/searchContext.js';
@@ -66,7 +67,29 @@
 
 		<form onsubmit={(event) => event.preventDefault()}>
 			<div class="flex flex-col gap-8 p-5 sm:p-8">
-				<SearchFiltersPrice bind:minPrice={draft.minPrice} bind:maxPrice={draft.maxPrice} />
+				<div class="flex flex-col gap-3">
+					<label class="font-semibold" for={`${uid}-rental-type`}>
+						{m['AddAccommodationPage.MidTermRental.rentalType']()}
+					</label>
+					<NativeSelect
+						id={`${uid}-rental-type`}
+						value={draft.rentalType}
+						options={[
+							{ value: '', label: m['AddAccommodationPage.MidTermRental.shortTerm']() },
+							{ value: 'mid_term', label: m['AddAccommodationPage.MidTermRental.midTerm']() }
+						]}
+						onchange={(value) => {
+							draft.rentalType = value === 'mid_term' ? 'mid_term' : '';
+							draft.minPrice = 0;
+							draft.maxPrice = 0;
+						}}
+					/>
+				</div>
+				<SearchFiltersPrice
+					bind:minPrice={draft.minPrice}
+					bind:maxPrice={draft.maxPrice}
+					monthly={draft.rentalType === 'mid_term'}
+				/>
 
 				<SearchFiltersType bind:value={draft.type} />
 

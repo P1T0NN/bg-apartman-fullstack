@@ -8,8 +8,10 @@ export async function getBookingBenefitsContext(
 	accommodation: Doc<'accommodations'>,
 	ownerId: string | undefined
 ) {
-	const membership = ownerId ? await getLoyaltyMembership(ctx, ownerId) : null;
-	const participates = LOYALTY_CONFIG.BOOKING_ENABLED && accommodation.loyaltyEligible === true;
+	const membership =
+		ownerId && !accommodation.monthlyRental ? await getLoyaltyMembership(ctx, ownerId) : null;
+	const participates =
+		LOYALTY_CONFIG.BOOKING_ENABLED && accommodation.loyaltyEligible && !accommodation.monthlyRental;
 	return {
 		level: membership?.level ?? 0,
 		services: participates

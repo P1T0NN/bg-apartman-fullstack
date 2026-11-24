@@ -9,6 +9,7 @@
 	import FormInput from '@/components/ui/custom-components/form/form-input.svelte';
 	import * as Field from '@/components/ui/field/index.js';
 	import { Button } from '@/components/ui/button/index.js';
+	import { Switch } from '@/components/ui/switch/index.js';
 
 	// CONFIG
 	import { ACCOMMODATION_BILLING_PLANS } from '@/shared/features/accommodations/config.js';
@@ -21,7 +22,10 @@
 	import { calculateAccommodationPricing } from '@/shared/features/accommodations/utils/calculateAccommodationPricing.js';
 
 	// SCHEMAS
-	import { accommodationPricingSchema } from '@/shared/features/accommodations/schemas/accommodationSchemas.js';
+	import {
+		accommodationPricingSchema,
+		MONTHLY_CONTRACT_OPTIONS
+	} from '@/shared/features/accommodations/schemas/accommodationSchemas.js';
 
 	// TYPES
 	import type {
@@ -34,8 +38,22 @@
 	let { context }: { context: FormFieldContext<FormValue> } = $props();
 
 	const form = getAccommodationFormContext();
-	const billingId = $props.id();
+	const fieldId = $props.id();
+	const isMidTerm = $derived(form.state.rentalType === 'mid_term');
 	const pricing = $derived(accommodationPricingSchema.safeParse(context.values));
+	const rentalTypes = ['short_term', 'mid_term'] as const;
+	const monthlyPriceField = $derived<InputField>({
+		kind: 'input',
+		name: 'monthlyPrice',
+		type: 'number',
+		label: m['AddAccommodationPage.MidTermRental.monthlyPrice'](),
+		description: m['AddAccommodationPage.MidTermRental.minimumStay'](),
+		min: 0.01,
+		max: 100000,
+		step: 0.01,
+		required: true,
+		class: 'max-w-64'
+	});
 	const discountField = $derived<InputField>({
 		kind: 'input',
 		type: 'number',
@@ -105,16 +123,40 @@
 </script>
 
 <Field.Group>
+	<Field.Set disabled={context.disabled} class="gap-2">
+		<Field.Legend>{m['AddAccommodationPage.MidTermRental.rentalType']()}</Field.Legend>
+		<div class="grid gap-2 sm:grid-cols-2">
+			{#each rentalTypes as type (type)}
+				<label
+					class="flex cursor-pointer items-center gap-3 rounded-lg border p-3 has-checked:border-primary has-checked:bg-muted/40"
+				>
+					<input
+						type="radio"
+						name="rentalType"
+						value={type}
+						bind:group={form.state.rentalType}
+						class="size-4 shrink-0 accent-primary"
+					/>
+					<span class="text-sm font-medium">
+						{type === 'mid_term'
+							? m['AddAccommodationPage.MidTermRental.midTerm']()
+							: m['AddAccommodationPage.MidTermRental.shortTerm']()}
+					</span>
+				</label>
+			{/each}
+		</div>
+	</Field.Set>
+
 	{#if PAYMENTS_CONFIG.onlinePaymentsEnabled}
 		<Field.Set
 			disabled={context.disabled}
-			aria-describedby={`${billingId}-hint`}
+			aria-describedby={`${fieldId}-billing-hint`}
 			data-invalid={Boolean(context.errors.billingPlanId)}
 		>
 			<Field.Legend>
 				{m['AddAccommodationPage.AddAccommodationFormPricing.billingTitle']()}
 			</Field.Legend>
-			<p id={`${billingId}-hint`} class="text-sm text-muted-foreground">
+			<p id={`${fieldId}-billing-hint`} class="text-sm text-muted-foreground">
 				{m['AddAccommodationPage.AddAccommodationFormPricing.billingHint']()}
 			</p>
 			<label
@@ -126,7 +168,7 @@
 					value="flat_fee"
 					required
 					checked={context.inputValue('billingPlanId') === 'flat_fee'}
-					aria-describedby={context.errors.billingPlanId ? `${billingId}-error` : undefined}
+					aria-describedby={context.errors.billingPlanId ? `${fieldId}-billing-error` : undefined}
 					onchange={() => context.setValue('billingPlanId', 'flat_fee')}
 					class="mt-1 size-4 shrink-0 accent-primary"
 				/>
@@ -151,7 +193,7 @@
 					value="booking_fee"
 					required
 					checked={context.inputValue('billingPlanId') === 'booking_fee'}
-					aria-describedby={context.errors.billingPlanId ? `${billingId}-error` : undefined}
+					aria-describedby={context.errors.billingPlanId ? `${fieldId}-billing-error` : undefined}
 					onchange={() => context.setValue('billingPlanId', 'booking_fee')}
 					class="mt-1 size-4 shrink-0 accent-primary"
 				/>
@@ -169,68 +211,130 @@
 			</label>
 
 			{#if context.errors.billingPlanId}
-				<p id={`${billingId}-error`} class="text-sm text-destructive" role="alert">
+				<p id={`${fieldId}-billing-error`} class="text-sm text-destructive" role="alert">
 					{context.errors.billingPlanId}
 				</p>
 			{/if}
 		</Field.Set>
 	{/if}
 
-	<FormInput
-		field={nightlyPriceField}
-		value={context.inputValue(nightlyPriceField.name)}
-		error={context.errors[nightlyPriceField.name]}
-		disabled={context.disabled}
-		onValueChange={(value) => context.setValue(nightlyPriceField.name, value)}
-	/>
-
-	<FormInput
-		field={discountField}
-		value={context.inputValue(discountField.name)}
-		error={context.errors[discountField.name]}
-		disabled={context.disabled}
-		onValueChange={(value) => context.setValue(discountField.name, value)}
-	/>
-
-	<FormInput
-		field={weekendField}
-		value={context.inputValue(weekendField.name)}
-		error={context.errors[weekendField.name]}
-		disabled={context.disabled}
-		onValueChange={(value) => context.setValue(weekendField.name, value)}
-	/>
-
-	<div class="flex flex-col gap-2">
+	{#if isMidTerm}
 		<FormInput
-			field={minimumStayField}
-			value={context.inputValue(minimumStayField.name)}
-			error={context.errors[minimumStayField.name]}
+			field={monthlyPriceField}
+			value={context.inputValue('monthlyPrice')}
+			error={context.errors.monthlyPrice
+				? m['AddAccommodationPage.MidTermRental.monthlyPriceError']()
+				: undefined}
 			disabled={context.disabled}
-			onValueChange={(value) => context.setValue(minimumStayField.name, value)}
+			onValueChange={(value) => context.setValue('monthlyPrice', value)}
+		/>
+		<div class="flex flex-col gap-4 rounded-lg border p-4">
+			<h3 class="font-medium">{m['AddAccommodationPage.MidTermRental.rentalTerms']()}</h3>
+			<Field.Field orientation="horizontal">
+				<Field.Label for={`${fieldId}-white-card`}>
+					{m['AddAccommodationPage.MidTermRental.whiteCard']()}
+				</Field.Label>
+				<Switch
+					id={`${fieldId}-white-card`}
+					checked={context.checkboxValue('whiteCardProvided')}
+					disabled={context.disabled}
+					onCheckedChange={(value) => context.setValue('whiteCardProvided', value)}
+				/>
+			</Field.Field>
+			<Field.Set
+				disabled={context.disabled}
+				data-invalid={Boolean(context.errors.contractRequirement)}
+				class="gap-1"
+			>
+				<Field.Legend>{m['AddAccommodationPage.MidTermRental.contract']()}</Field.Legend>
+				{#each MONTHLY_CONTRACT_OPTIONS as option (option)}
+					<label class="flex min-h-9 cursor-pointer items-center gap-3 text-sm">
+						<input
+							type="radio"
+							name="contractRequirement"
+							value={option}
+							required
+							checked={context.inputValue('contractRequirement') === option}
+							aria-describedby={context.errors.contractRequirement
+								? `${fieldId}-contract-error`
+								: undefined}
+							onchange={() => context.setValue('contractRequirement', option)}
+							class="size-4 shrink-0 accent-primary"
+						/>
+						<span>
+							{m[`AddAccommodationPage.MidTermRental.contractOptions.${option}`]()}
+							{#if option === 'optional'}
+								<span class="text-muted-foreground">
+									({m['AddAccommodationPage.MidTermRental.optionalHint']()})
+								</span>
+							{/if}
+						</span>
+					</label>
+				{/each}
+				{#if context.errors.contractRequirement}
+					<Field.Error id={`${fieldId}-contract-error`}>
+						{m['AddAccommodationPage.MidTermRental.contractRequired']()}
+					</Field.Error>
+				{/if}
+			</Field.Set>
+		</div>
+	{:else}
+		<FormInput
+			field={nightlyPriceField}
+			value={context.inputValue(nightlyPriceField.name)}
+			error={context.errors[nightlyPriceField.name]}
+			disabled={context.disabled}
+			onValueChange={(value) => context.setValue(nightlyPriceField.name, value)}
 		/>
 
-		<div class="flex flex-wrap gap-2">
-			{#each stayPresets as preset (preset.days)}
-				<Button
-					type="button"
-					variant="outline"
-					size="sm"
-					disabled={context.disabled}
-					onclick={() => context.setValue('minimumStay', preset.days)}
-				>
-					{preset.label}
-				</Button>
-			{/each}
-		</div>
-	</div>
+		<FormInput
+			field={discountField}
+			value={context.inputValue(discountField.name)}
+			error={context.errors[discountField.name]}
+			disabled={context.disabled}
+			onValueChange={(value) => context.setValue(discountField.name, value)}
+		/>
 
-	<FormInput
-		field={maximumStayField}
-		value={context.inputValue(maximumStayField.name)}
-		error={context.errors[maximumStayField.name]}
-		disabled={context.disabled}
-		onValueChange={(value) => context.setValue(maximumStayField.name, value)}
-	/>
+		<FormInput
+			field={weekendField}
+			value={context.inputValue(weekendField.name)}
+			error={context.errors[weekendField.name]}
+			disabled={context.disabled}
+			onValueChange={(value) => context.setValue(weekendField.name, value)}
+		/>
+
+		<div class="flex flex-col gap-2">
+			<FormInput
+				field={minimumStayField}
+				value={context.inputValue(minimumStayField.name)}
+				error={context.errors[minimumStayField.name]}
+				disabled={context.disabled}
+				onValueChange={(value) => context.setValue(minimumStayField.name, value)}
+			/>
+
+			<div class="flex flex-wrap gap-2">
+				{#each stayPresets as preset (preset.days)}
+					<Button
+						type="button"
+						variant="outline"
+						size="sm"
+						disabled={context.disabled}
+						onclick={() => context.setValue('minimumStay', preset.days)}
+					>
+						{preset.label}
+					</Button>
+				{/each}
+			</div>
+		</div>
+
+		<FormInput
+			field={maximumStayField}
+			value={context.inputValue(maximumStayField.name)}
+			error={context.errors[maximumStayField.name]}
+			disabled={context.disabled}
+			onValueChange={(value) => context.setValue(maximumStayField.name, value)}
+		/>
+	{/if}
 
 	<FormSelect
 		field={paymentField}
@@ -240,7 +344,7 @@
 		onValueChange={(value) => context.setValue(paymentField.name, value)}
 	/>
 
-	{#if pricing.success}
+	{#if !isMidTerm && pricing.success}
 		<div class="rounded-lg bg-muted p-4">
 			<p class="mb-2 text-sm text-muted-foreground">
 				{m['AccommodationsFeature.Pricing.preview']()}

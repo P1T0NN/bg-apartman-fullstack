@@ -11,15 +11,15 @@ import { accommodationOwnerAggregate } from '../aggregates/accommodationOwnerAgg
 import { getOwnerId } from '../../../betterAuth/helpers/requireIdentity.js';
 
 // SCHEMAS
-import { storedAccommodationSchema } from '../../../../shared/features/accommodations/schemas/accommodationSchemas.js';
+import {
+	resolveAccommodationWriteFields,
+	storedAccommodationSchema
+} from '../../../../shared/features/accommodations/schemas/accommodationSchemas.js';
 import { cancellationPolicySchema } from '../../../../shared/features/accommodations/schemas/cancellationPolicySchemas.js';
 import { timeZoneSchema } from '../../../../shared/features/timezone/schemas/timezoneSchemas.js';
 
 // VALIDATORS
 import { updateAccommodationValidator } from '../validators/accommodationValidators.js';
-
-// UTILS
-import { calculateAccommodationPricing } from '../../../../shared/features/accommodations/utils/calculateAccommodationPricing.js';
 
 // TYPES
 import type { BackendErrorData } from '../../../../shared/types/types.js';
@@ -78,6 +78,10 @@ export const updateAccommodation = authenticatedUploadMutation({
 		const parsed = storedAccommodationSchema.safeParse({
 			...existing,
 			...args,
+			rentalType: existing.monthlyRental ? 'mid_term' : 'short_term',
+			monthlyPrice: args.monthlyPrice ?? (existing.monthlyRental?.pricePerMonthMinor ?? 0) / 100,
+			whiteCardProvided: args.whiteCardProvided ?? existing.monthlyRental?.whiteCardProvided,
+			contractRequirement: args.contractRequirement ?? existing.monthlyRental?.contractRequirement,
 			timeZone: changesPosition ? args.timeZone : existing.timeZone,
 			imageKeys: args.imageKeys ?? existing.imageKeys,
 			nightlyPrice: args.nightlyPrice ?? existing.pricePerNightMinor / 100,
@@ -91,11 +95,8 @@ export const updateAccommodation = authenticatedUploadMutation({
 		});
 		if (!parsed.success) throw new ConvexError<BackendErrorData>({ code: 'INVALID_ACCOMMODATION' });
 
-		const { nightlyPrice, discountPercent, weekendPrice, ...data } = parsed.data;
-		const pricing = calculateAccommodationPricing(nightlyPrice, discountPercent, weekendPrice);
 		await ctx.db.patch('accommodations', args.id, {
-			...data,
-			...pricing,
+			...resolveAccommodationWriteFields(parsed.data),
 			updatedAt: Date.now()
 		});
 

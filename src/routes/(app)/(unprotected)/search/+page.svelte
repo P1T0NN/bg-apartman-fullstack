@@ -80,6 +80,7 @@
 			stayFilters: {
 				minPrice: search.criteria.minPrice,
 				maxPrice: search.criteria.maxPrice,
+				rentalType: search.criteria.rentalType || undefined,
 				type: ACCOMMODATION_TYPES.find((type) => type === search.criteria.type),
 				bedrooms: search.criteria.bedrooms,
 				beds: search.criteria.beds,

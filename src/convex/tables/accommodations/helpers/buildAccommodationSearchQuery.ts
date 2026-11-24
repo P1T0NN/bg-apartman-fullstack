@@ -44,6 +44,8 @@ export function buildAccommodationSearchQuery(ctx: QueryCtx, args: Accommodation
 	const bedrooms = Math.max(args.rooms ?? 0, filters.bedrooms ?? 0);
 	const bounds = args.bounds;
 	const { type, minPrice = 0, maxPrice = 0, beds = 0, bathrooms = 0 } = filters;
+	const monthly = filters.rentalType === 'mid_term';
+	const priceField = monthly ? 'monthlyRental.pricePerMonthMinor' : 'effectivePricePerNightMinor';
 
 	if (!country && !bounds) return null;
 
@@ -63,7 +65,8 @@ export function buildAccommodationSearchQuery(ctx: QueryCtx, args: Accommodation
 			ctx,
 			args.sort === 'price-asc' ? 'asc' : 'desc',
 			sortCountry,
-			sortCity
+			sortCity,
+			monthly
 		);
 	} else if (bounds) {
 		// Map pins need geographic membership, independently of list ordering.
@@ -89,6 +92,9 @@ export function buildAccommodationSearchQuery(ctx: QueryCtx, args: Accommodation
 	accommodationsQuery = accommodationsQuery.filter((q) =>
 		q.and(
 			q.eq(q.field('status'), 'published'),
+			monthly
+				? q.neq(q.field('monthlyRental'), undefined)
+				: q.eq(q.field('monthlyRental'), undefined),
 			q.eq(q.field('billingStatus'), 'active'),
 			q.or(
 				q.eq(q.field('billingPlanId'), 'booking_fee'),
@@ -125,12 +131,12 @@ export function buildAccommodationSearchQuery(ctx: QueryCtx, args: Accommodation
 
 	if (minPrice)
 		accommodationsQuery = accommodationsQuery.filter((q) =>
-			q.gte(q.field('effectivePricePerNightMinor'), Math.round(minPrice * 100))
+			q.gte(q.field(priceField), Math.round(minPrice * 100))
 		);
 
 	if (maxPrice)
 		accommodationsQuery = accommodationsQuery.filter((q) =>
-			q.lte(q.field('effectivePricePerNightMinor'), Math.round(maxPrice * 100))
+			q.lte(q.field(priceField), Math.round(maxPrice * 100))
 		);
 
 	if (beds) accommodationsQuery = accommodationsQuery.filter((q) => q.gte(q.field('beds'), beds));

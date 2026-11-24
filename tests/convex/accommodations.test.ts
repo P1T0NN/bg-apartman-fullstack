@@ -225,7 +225,10 @@ test('previously recorded schedules remain valid without changing accepted terms
 	});
 });
 
-const emptyListing: AccommodationDetails = {
+const emptyListing: Omit<
+	Extract<AccommodationDetails, { rentalType: 'short_term' }>,
+	'rentalType'
+> = {
 	weekendPrice: null,
 	discountPercent: 0,
 	supportedPaymentMethods: 'cash',
@@ -2056,6 +2059,74 @@ test('owner policy saves preserve other sections and stored full-refund defaults
 	);
 });
 
+test('monthly rentals publish, appear in monthly search and keep edited terms', async () => {
+	const t = setup();
+	const owner = t.withIdentity({ subject: 'host', tokenIdentifier: 'issuer|host' });
+	await t.run(async (ctx) => {
+		for (const key of imageKeys)
+			await ctx.db.insert('storageUploads', {
+				ownerId: 'host',
+				key,
+				status: 'uploaded',
+				createdAt: Date.now()
+			});
+	});
+	const {
+		nightlyPrice: _nightlyPrice,
+		weekendPrice: _weekendPrice,
+		discountPercent: _discountPercent,
+		minimumStay: _minimumStay,
+		...details
+	} = listing;
+	const id = await owner.mutation(
+		api.tables.accommodations.mutations.createAccommodation.createAccommodation,
+		{
+			...details,
+			rentalType: 'mid_term',
+			monthlyPrice: 850.5,
+			whiteCardProvided: true,
+			contractRequirement: 'optional',
+			uploadedFiles: imageKeys
+		}
+	);
+	const monthlyRental = {
+		pricePerMonthMinor: 85050,
+		whiteCardProvided: true,
+		contractRequirement: 'optional'
+	};
+	const stored = await t.run((ctx) => ctx.db.get('accommodations', id));
+	expect(stored).toMatchObject({ status: 'published', monthlyRental, pricePerNightMinor: 0 });
+
+	const search =
+		api.tables.accommodations.queries.fetchAccommodationsSearch.fetchAccommodationsSearch;
+	const args = {
+		location: { country: listing.address.country, city: listing.address.city },
+		paginationOpts: { cursor: null, numItems: 10 },
+		sort: 'price-asc' as const
+	};
+	expect((await t.query(search, args)).items).toHaveLength(0);
+	expect(
+		(
+			await t.query(search, {
+				...args,
+				stayFilters: { rentalType: 'mid_term', minPrice: 850, maxPrice: 851 }
+			})
+		).items
+	).toMatchObject([{ _id: id, monthlyRental }]);
+
+	await owner.mutation(
+		api.tables.accommodations.mutations.updateAccommodation.updateAccommodation,
+		{
+			id,
+			monthlyPrice: 900,
+			contractRequirement: 'required'
+		}
+	);
+	expect(await t.run((ctx) => ctx.db.get('accommodations', id))).toMatchObject({
+		monthlyRental: { ...monthlyRental, pricePerMonthMinor: 90000, contractRequirement: 'required' }
+	});
+});
+
 test('publishing creates one complete accommodation and claims ordered photos atomically', async () => {
 	const t = setup();
 	const owner = t.withIdentity({ subject: 'host', tokenIdentifier: 'issuer|host' });
@@ -2321,7 +2392,7 @@ test('save schema preserves every step validation and returns normalized values'
 		address: { ...listing.address, country: '  Serbia  ' }
 	});
 	expect(saved.name).toBe('Central apartment');
-	expect(saved.nightlyPrice).toBe(80.25);
+	expect(saved).toMatchObject({ rentalType: 'short_term', nightlyPrice: 80.25 });
 	expect(saved.address.country).toBe('Serbia');
 });
 

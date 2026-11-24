@@ -6,6 +6,13 @@ import { loyaltyServicesValidator } from '../loyaltyMemberships/validators/loyal
 
 // CONFIG
 import { ACCOMMODATION_TYPES } from '../../../shared/features/accommodations/data/accommodationsData.js';
+import { MONTHLY_CONTRACT_OPTIONS } from '../../../shared/features/accommodations/schemas/accommodationSchemas.js';
+
+export const monthlyRentalValidator = v.object({
+	pricePerMonthMinor: v.number(),
+	whiteCardProvided: v.boolean(),
+	contractRequirement: literals(...MONTHLY_CONTRACT_OPTIONS)
+});
 
 export const accommodations = defineTable({
 	// Set server-side from the authenticated user when creating a listing.
@@ -29,6 +36,7 @@ export const accommodations = defineTable({
 	bathrooms: v.number(),
 	// Integer minor units in the platform currency, e.g. 7500 = 75.00.
 	pricePerNightMinor: v.number(),
+	monthlyRental: v.optional(monthlyRentalValidator),
 	discountBps: v.number(),
 	weekendPricePerNightMinor: v.union(v.number(), v.null()),
 	effectivePricePerNightMinor: v.number(),
@@ -107,6 +115,16 @@ export const accommodations = defineTable({
 	// eslint-disable-next-line @convex-dev/no-duplicate-indexes
 	.index('by_address_country_city', ['address.country', 'address.city'])
 	.index('by_latitude', ['latitude'])
+	.index('by_monthly_price', ['monthlyRental.pricePerMonthMinor'])
+	.index('by_address_country_monthly_price', [
+		'address.country',
+		'monthlyRental.pricePerMonthMinor'
+	])
+	.index('by_address_country_city_monthly_price', [
+		'address.country',
+		'address.city',
+		'monthlyRental.pricePerMonthMinor'
+	])
 	// Search sorts put loyalty listings first: searchRank for ascending, loyaltyEligible for descending.
 	.index('by_search_rank_price', ['searchRank', 'effectivePricePerNightMinor'])
 	.index('by_loyalty_eligible_price', ['loyaltyEligible', 'effectivePricePerNightMinor'])

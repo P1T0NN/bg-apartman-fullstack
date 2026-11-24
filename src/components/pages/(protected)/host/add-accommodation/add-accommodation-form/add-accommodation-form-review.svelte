@@ -9,6 +9,8 @@
 	import AddAccommodationSaveButton from './add-accommodation-save-button.svelte';
 	import * as Field from '@/components/ui/field/index.js';
 	import AccommodationPrice from '@/features/accommodations/components/accommodation-price/accommodation-price.svelte';
+	import MonthlyRentalTerms from '@/features/accommodations/components/monthly-rental-terms.svelte';
+	import Price from '@/components/ui/custom-components/price/price.svelte';
 	import AccommodationCancellationPolicyPreview from '@/features/accommodations/components/accommodation-cancellation-policy/accommodation-cancellation-policy-preview/accommodation-cancellation-policy-preview.svelte';
 
 	// UTILS
@@ -33,13 +35,23 @@
 	} from '@/components/ui/custom-components/form/formTypes.js';
 	let { context }: { context: FormFieldContext<FormValue> } = $props();
 	const form = getAccommodationFormContext();
+	const isMidTerm = $derived(form.state.rentalType === 'mid_term');
 	const address = $derived(accommodationLocationSchema.safeParse(context.values));
 	const validation = $derived(
 		createAccommodationSchema.safeParse({
 			...context.values,
+			rentalType: form.state.rentalType,
 			imageKeys: form.state.files.map((file) => file.id)
 		})
 	);
+	const midTermPricing = $derived(
+		validation.data?.rentalType === 'mid_term' ? validation.data : undefined
+	);
+	const nightlyPricing = $derived(
+		validation.data?.rentalType === 'short_term' ? validation.data : undefined
+	);
+	const basicInfo = $derived(validation.data);
+	const paymentMethod = $derived(validation.data?.supportedPaymentMethods);
 	const validationErrors = $derived(
 		validation.success
 			? []
@@ -71,14 +83,16 @@
 	<h3 class="text-xl font-semibold">
 		{String(context.values.name) || m['AddAccommodationPage.untitled']()}
 	</h3>
-	{#if validation.success}
+	{#if paymentMethod}
 		<p class="text-sm">
 			<span class="text-muted-foreground">{m['PaymentsFeature.supported']()}:</span>
-			{m[`PaymentsFeature.supportedOptions.${validation.data.supportedPaymentMethods}`]()}
+			{m[`PaymentsFeature.supportedOptions.${paymentMethod}`]()}
 		</p>
+	{/if}
+	{#if basicInfo}
 		<p>
-			{m[`AddAccommodationPage.AddAccommodationFormReview.${validation.data.type}`]()}:
-			{m[`AddAccommodationPage.AddAccommodationFormReview.${validation.data.spaceType}`]()}
+			{m[`AddAccommodationPage.AddAccommodationFormReview.${basicInfo.type}`]()}:
+			{m[`AddAccommodationPage.AddAccommodationFormReview.${basicInfo.spaceType}`]()}
 		</p>
 	{/if}
 	<p class="text-muted-foreground">
@@ -105,28 +119,42 @@
 		})}
 	</p>
 	<p class="whitespace-pre-wrap">{String(context.values.description)}</p>
-	<p class="text-lg font-semibold">
-		{#if validation.success}<AccommodationPrice
-				pricing={calculateAccommodationPricing(
-					validation.data.nightlyPrice,
-					validation.data.discountPercent,
-					validation.data.weekendPrice
-				)}
-			/>{/if}
-		<span class="text-sm font-normal text-muted-foreground">
-			{m['AddAccommodationPage.AddAccommodationFormReview.night']()}
-		</span>
-	</p>
-	{#if validation.success && validation.data.weekendPrice !== null}
-		<p class="flex flex-wrap items-center gap-2 text-sm">
-			<span>{m['AccommodationsFeature.Pricing.weekend']()}</span>
-			<AccommodationPrice
-				pricing={calculateAccommodationPricing(
-					validation.data.weekendPrice,
-					validation.data.discountPercent
-				)}
-			/>
+	{#if midTermPricing}
+		<p class="text-lg font-semibold">
+			<Price value={Math.round(midTermPricing.monthlyPrice * 100)} />
+			<span class="text-sm font-normal text-muted-foreground">
+				{m['AddAccommodationPage.MidTermRental.perMonth']()}
+			</span>
 		</p>
+		<div class="flex flex-col gap-2 rounded-lg border p-4 text-sm">
+			<h4 class="font-medium">{m['AddAccommodationPage.MidTermRental.rentalTerms']()}</h4>
+			<p>{m['AddAccommodationPage.MidTermRental.minimumStay']()}</p>
+			<MonthlyRentalTerms terms={midTermPricing} />
+		</div>
+	{:else if !isMidTerm}
+		<p class="text-lg font-semibold">
+			{#if nightlyPricing}<AccommodationPrice
+					pricing={calculateAccommodationPricing(
+						nightlyPricing.nightlyPrice,
+						nightlyPricing.discountPercent,
+						nightlyPricing.weekendPrice
+					)}
+				/>{/if}
+			<span class="text-sm font-normal text-muted-foreground">
+				{m['AddAccommodationPage.AddAccommodationFormReview.night']()}
+			</span>
+		</p>
+		{#if nightlyPricing && nightlyPricing.weekendPrice !== null}
+			<p class="flex flex-wrap items-center gap-2 text-sm">
+				<span>{m['AccommodationsFeature.Pricing.weekend']()}</span>
+				<AccommodationPrice
+					pricing={calculateAccommodationPricing(
+						nightlyPricing.weekendPrice,
+						nightlyPricing.discountPercent
+					)}
+				/>
+			</p>
+		{/if}
 	{/if}
 
 	<p>
@@ -172,16 +200,18 @@
 		</p>
 	{/if}
 </div>
-<p>
-	{m['AddAccommodationPage.AddAccommodationFormReview.minimumStay']()}: {context.inputValue(
-		'minimumStay'
-	)}
-</p>
-<p>
-	{m['AddAccommodationPage.AddAccommodationFormReview.maximumStay']()}: {context.inputValue(
-		'maximumStay'
-	) || m['AddAccommodationPage.AddAccommodationFormReview.unlimited']()}
-</p>
+{#if !isMidTerm}
+	<p>
+		{m['AddAccommodationPage.AddAccommodationFormReview.minimumStay']()}: {context.inputValue(
+			'minimumStay'
+		)}
+	</p>
+	<p>
+		{m['AddAccommodationPage.AddAccommodationFormReview.maximumStay']()}: {context.inputValue(
+			'maximumStay'
+		) || m['AddAccommodationPage.AddAccommodationFormReview.unlimited']()}
+	</p>
+{/if}
 <p>
 	{m['AddAccommodationPage.AddAccommodationFormReview.checkInStart']()}: {context.inputValue(
 		'checkInStart'

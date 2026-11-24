@@ -50,6 +50,10 @@
 					count: Array.isArray(values.imageKeys) ? values.imageKeys.length : 0
 				});
 			case 'pricing':
+				if (values.monthlyPrice !== undefined) {
+					const price = formatCurrency(Math.round(Number(values.monthlyPrice) * 100), getLocale());
+					return `${price} ${m['AddAccommodationPage.MidTermRental.perMonth']()}`;
+				}
 				return m['MyAccommodationPage.MyAccommodationTabListingSection.pricingSummary']({
 					price: formatCurrency(
 						calculateAccommodationPricing(

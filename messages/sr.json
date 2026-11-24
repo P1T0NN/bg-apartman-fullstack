@@ -2245,6 +2245,33 @@
 			"bookingFee": "Naknada po rezervaciji: bez plačanja oglasa unapred",
 			"bookingFeeHint": "Povežite nalog za isplatu pre nego što smeštaj postane vidljiv. Platforma uzima {percent}% od svake rezervacije."
 		},
+		"MidTermRental": {
+			"rentalType": "Vrsta iznajmljivanja",
+			"shortTerm": "Short-term",
+			"midTerm": "Long-term",
+			"monthlyPrice": "Mesecna cena (€)",
+			"monthlyPriceError": "Unesite mesečnu cenu između 0,01 € i 100.000 €, sa najviše dve decimale.",
+			"perMonth": "po mesecu",
+			"minimumStay": "Minimalni boravak: 1 mesec",
+			"rentalTerms": "Uslovi iznajmljivanja",
+			"whiteCard": "Obezbeđen je beli karton",
+			"whiteCardReview": "Beli karton",
+			"provided": "Obezbeđen",
+			"notProvided": "Nije obezbeđen",
+			"contract": "Ugovor o zakupu",
+			"contractRequired": "Izaberite opciju za ugovor o zakupu.",
+			"contractOptions": {
+				"required": "Obavezan",
+				"optional": "Opcioni",
+				"not_required": "Nije potreban"
+			},
+			"optionalHint": "Dostupan na zahtev",
+			"wholeMonths": "Izaberite boravak od jednog ili više punih kalendarskih meseci.",
+			"months": "Meseci",
+			"monthlyRate": "Mesecna cena",
+			"oneMonth": "1 mesec",
+			"nightlyRate": "Cena po noći"
+		},
 		"AddAccommodationFormReview": {
 			"preview": "Pregled oglasa",
 			"noPhotos": "Dodajte naslovnu fotografiju",
@@ -2341,7 +2368,7 @@
 			"accommodation": "Smeštaj",
 			"visibility": "Vidljivost",
 			"feePlan": "Plan naknada",
-			"nightlyPrice": "Cena po noći",
+			"rate": "Cena",
 			"paidUntil": "Plaćeno do",
 			"actions": "Radnje"
 		},

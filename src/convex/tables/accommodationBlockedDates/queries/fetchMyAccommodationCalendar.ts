@@ -21,11 +21,13 @@ export const fetchMyAccommodationCalendar = authenticatedQuery({
 		accommodationId: v.id('accommodations')
 	},
 	returns: calendarResult.extend({
-		pricing: v.object({
-			pricePerNightMinor: v.number(),
-			discountBps: v.number(),
-			weekendPricePerNightMinor: v.union(v.number(), v.null())
-		})
+		pricing: v.optional(
+			v.object({
+				pricePerNightMinor: v.number(),
+				discountBps: v.number(),
+				weekendPricePerNightMinor: v.union(v.number(), v.null())
+			})
+		)
 	}),
 	handler: async (ctx, { accommodationId }) => {
 		const accommodation = await ctx.db.get('accommodations', accommodationId);
@@ -38,11 +40,13 @@ export const fetchMyAccommodationCalendar = authenticatedQuery({
 
 		return {
 			...(await getAccommodationCalendar(ctx, accommodation)),
-			pricing: {
-				pricePerNightMinor: accommodation.pricePerNightMinor,
-				discountBps: accommodation.discountBps,
-				weekendPricePerNightMinor: accommodation.weekendPricePerNightMinor ?? null
-			}
+			pricing: accommodation.monthlyRental
+				? undefined
+				: {
+						pricePerNightMinor: accommodation.pricePerNightMinor,
+						discountBps: accommodation.discountBps,
+						weekendPricePerNightMinor: accommodation.weekendPricePerNightMinor ?? null
+					}
 		};
 	}
 });

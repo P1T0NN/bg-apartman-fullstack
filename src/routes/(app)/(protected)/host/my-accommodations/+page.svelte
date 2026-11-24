@@ -135,7 +135,7 @@
 				</TableHead>
 				<TableHead style="width: 14%">{m['MyAccommodationsPage.columns.visibility']()}</TableHead>
 				<TableHead style="width: 15%">{m['MyAccommodationsPage.columns.feePlan']()}</TableHead>
-				<TableHead style="width: 14%">{m['MyAccommodationsPage.columns.nightlyPrice']()}</TableHead>
+				<TableHead style="width: 14%">{m['MyAccommodationsPage.columns.rate']()}</TableHead>
 				<TableHead style="width: 11%">{m['MyAccommodationsPage.columns.paidUntil']()}</TableHead>
 				<TableHead style="width: 21%" class="text-right">
 					{m['MyAccommodationsPage.columns.actions']()}

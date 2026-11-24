@@ -131,7 +131,7 @@
 					)}
 				>
 					<span>{day.day}</span>
-					{#if !isNightUnavailable(day)}<span
+					{#if !pricing.monthlyRental && !isNightUnavailable(day)}<span
 							class="hidden max-w-full truncate text-[9px]! font-normal tabular-nums opacity-100! md:inline"
 							title={formatCurrency(
 								getNightlyPricing(pricing, day.toString()).effectivePricePerNightMinor,

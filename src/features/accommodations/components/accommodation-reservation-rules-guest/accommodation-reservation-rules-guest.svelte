@@ -4,6 +4,7 @@
 	import Plural from '@/components/ui/custom-components/plural/plural.svelte';
 	import * as Alert from '@/components/ui/alert/index.js';
 	import ClockIcon from '@lucide/svelte/icons/clock';
+	import MonthlyRentalTerms from '../monthly-rental-terms.svelte';
 	import type { PublicAccommodation } from '@/shared/features/accommodations/types/accommodationTypes.js';
 
 	let { accommodation }: { accommodation: PublicAccommodation } = $props();
@@ -15,7 +16,9 @@
 		{m['AccommodationsFeature.ReservationRulesGuest.title']()}
 	</h3>
 	<p class="mt-2 max-w-prose text-sm leading-6 text-muted-foreground">
-		{m['AccommodationsFeature.ReservationRulesGuest.overnightRequired']()}
+		{accommodation.monthlyRental
+			? m['AddAccommodationPage.MidTermRental.wholeMonths']()
+			: m['AccommodationsFeature.ReservationRulesGuest.overnightRequired']()}
 	</p>
 
 	<dl class="my-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
@@ -24,14 +27,18 @@
 				{m['AccommodationsFeature.ReservationRulesGuest.minimumStay']()}
 			</dt>
 			<dd class="font-medium">
-				<Plural
-					count={accommodation.minimumStay}
-					locale={getLocale()}
-					forms={{
-						one: m['AccommodationsFeature.ReservationRulesGuest.night'](),
-						other: m['AccommodationsFeature.ReservationRulesGuest.nights']()
-					}}
-				/>
+				{#if accommodation.monthlyRental}
+					{m['AddAccommodationPage.MidTermRental.oneMonth']()}
+				{:else}
+					<Plural
+						count={accommodation.minimumStay}
+						locale={getLocale()}
+						forms={{
+							one: m['AccommodationsFeature.ReservationRulesGuest.night'](),
+							other: m['AccommodationsFeature.ReservationRulesGuest.nights']()
+						}}
+					/>
+				{/if}
 			</dd>
 		</div>
 		{#if accommodation.maximumStay}
@@ -64,6 +71,12 @@
 			<dd class="font-medium wrap-anywhere">{accommodation.timeZone}</dd>
 		</div>
 	</dl>
+
+	{#if accommodation.monthlyRental}
+		<div class="mb-6">
+			<MonthlyRentalTerms terms={accommodation.monthlyRental} />
+		</div>
+	{/if}
 
 	<Alert.Root role="note">
 		<ClockIcon />

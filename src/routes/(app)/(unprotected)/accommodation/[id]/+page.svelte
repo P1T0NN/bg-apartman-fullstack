@@ -73,14 +73,19 @@
 			>
 				<div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
 					<p class="min-w-0 text-sm">
-						<span class="text-xs text-muted-foreground">
-							{m['AccommodationsFeature.Pricing.from']()}
-						</span>
+						{#if !accommodation.monthlyRental}<span class="text-xs text-muted-foreground">
+								{m['AccommodationsFeature.Pricing.from']()}
+							</span>{/if}
 						<span class="block text-lg font-semibold wrap-anywhere tabular-nums">
-							<Price value={accommodation.effectivePricePerNightMinor} />
+							<Price
+								value={accommodation.monthlyRental?.pricePerMonthMinor ??
+									accommodation.effectivePricePerNightMinor}
+							/>
 						</span>
 						<span class="text-xs text-muted-foreground">
-							{m['AccommodationsFeature.AccommodationCard.night']()}
+							{accommodation.monthlyRental
+								? m['AddAccommodationPage.MidTermRental.perMonth']()
+								: m['AccommodationsFeature.AccommodationCard.night']()}
 						</span>
 					</p>
 					<Button

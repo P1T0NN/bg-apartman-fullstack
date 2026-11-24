@@ -62,7 +62,10 @@ export const DEFAULT_CANCELLATION_POLICY_DRAFT = {
 	...ACCOMMODATION_CONFIG.CANCELLATION_DEFAULT_POLICY
 };
 
-export const EMPTY_ACCOMMODATION: Omit<AccommodationDetails, 'latitude' | 'longitude'> = {
+export const EMPTY_ACCOMMODATION: Omit<
+	Extract<AccommodationDetails, { rentalType: 'short_term' }>,
+	'latitude' | 'longitude' | 'rentalType'
+> = {
 	imageKeys: [],
 	name: '',
 	description: '',

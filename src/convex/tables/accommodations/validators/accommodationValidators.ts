@@ -35,6 +35,7 @@ export const searchCriteriaArgs = {
 		v.object({
 			minPrice: v.optional(v.number()),
 			maxPrice: v.optional(v.number()),
+			rentalType: v.optional(v.literal('mid_term')),
 			type: v.optional(literals(...ACCOMMODATION_TYPES)),
 			bedrooms: v.optional(v.number()),
 			beds: v.optional(v.number()),
@@ -122,6 +123,8 @@ export const createAccommodationValidator = accommodations.validator
 		'deletedBy',
 		'updatedAt',
 		'pricePerNightMinor',
+		'monthlyRental',
+		'minimumStay',
 		'discountBps',
 		'weekendPricePerNightMinor',
 		'effectivePricePerNightMinor',
@@ -131,9 +134,18 @@ export const createAccommodationValidator = accommodations.validator
 	)
 	.extend({
 		billingPlanId: accommodations.validator.fields.billingPlanId,
-		nightlyPrice: v.number(),
+		rentalType: v.optional(literals('short_term', 'mid_term')),
+		monthlyPrice: v.optional(v.number()),
+		whiteCardProvided: v.optional(
+			accommodations.validator.fields.monthlyRental.fields.whiteCardProvided
+		),
+		contractRequirement: v.optional(
+			accommodations.validator.fields.monthlyRental.fields.contractRequirement
+		),
+		minimumStay: v.optional(v.number()),
+		nightlyPrice: v.optional(v.number()),
 		weekendPrice: v.optional(v.union(v.number(), v.null())),
-		discountPercent: v.number()
+		discountPercent: v.optional(v.number())
 	});
 
 /** Section-agnostic update payload: any subset of the editable listing fields plus the target id. */
@@ -152,6 +164,7 @@ export const updateAccommodationValidator = accommodations.validator
 		'deletedBy',
 		'updatedAt',
 		'pricePerNightMinor',
+		'monthlyRental',
 		'discountBps',
 		'weekendPricePerNightMinor',
 		'effectivePricePerNightMinor',
@@ -162,6 +175,9 @@ export const updateAccommodationValidator = accommodations.validator
 	.partial()
 	.extend({
 		id: v.id('accommodations'),
+		monthlyPrice: createAccommodationValidator.fields.monthlyPrice,
+		whiteCardProvided: createAccommodationValidator.fields.whiteCardProvided,
+		contractRequirement: createAccommodationValidator.fields.contractRequirement,
 		nightlyPrice: v.optional(v.number()),
 		weekendPrice: v.optional(v.union(v.number(), v.null())),
 		discountPercent: v.optional(v.number())
@@ -183,7 +199,8 @@ export const accommodationMapMarker = accommodationDoc.pick(
 	'name',
 	'latitude',
 	'longitude',
-	'effectivePricePerNightMinor'
+	'effectivePricePerNightMinor',
+	'monthlyRental'
 );
 
 export const accommodationMapPage = v.object({

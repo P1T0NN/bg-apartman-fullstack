@@ -20,7 +20,9 @@ import {
 	accommodationAmenitiesStepSchema,
 	accommodationPhotosSchema,
 	accommodationPricingSchema,
-	accommodationRulesSchema
+	accommodationRulesSchema,
+	monthlyAccommodationPricingSchema,
+	MONTHLY_CONTRACT_OPTIONS
 } from '@/shared/features/accommodations/schemas/accommodationSchemas.js';
 import { accommodationCancellationPolicySchema } from '@/shared/features/accommodations/schemas/cancellationPolicySchemas.js';
 
@@ -28,6 +30,7 @@ import { accommodationCancellationPolicySchema } from '@/shared/features/accommo
 import { ACCOMMODATION_TYPES } from '@/shared/features/accommodations/data/accommodationsData.js';
 
 // TYPES
+import type { FieldConfig } from '@/components/ui/custom-components/form/formTypes.js';
 import type {
 	EditAccommodationListingSection,
 	MyAccommodationListing
@@ -36,6 +39,7 @@ import type {
 export function createMyAccommodationTabListingForm(
 	accommodation: MyAccommodationListing
 ): EditAccommodationListingSection[] {
+	const monthlyRental = accommodation.monthlyRental;
 	return [
 		{
 			id: 'basics',
@@ -209,19 +213,29 @@ export function createMyAccommodationTabListingForm(
 			description: m['MyAccommodationPage.MyAccommodationTabListingSections.pricingHint'](),
 			icon: 'icon-[lucide--banknote]',
 			group: 'booking',
-			schema: accommodationPricingSchema.safeExtend({ id: z.string() }),
+			schema: monthlyRental
+				? monthlyAccommodationPricingSchema.omit({ rentalType: true }).extend({ id: z.string() })
+				: accommodationPricingSchema.safeExtend({ id: z.string() }),
 			values: {
-				nightlyPrice: accommodation.pricePerNightMinor / 100,
-				discountPercent: accommodation.discountBps / 100,
-				weekendPrice:
-					accommodation.weekendPricePerNightMinor == null
-						? null
-						: accommodation.weekendPricePerNightMinor / 100,
+				...(monthlyRental
+					? {
+							monthlyPrice: monthlyRental.pricePerMonthMinor / 100,
+							whiteCardProvided: monthlyRental.whiteCardProvided,
+							contractRequirement: monthlyRental.contractRequirement
+						}
+					: {
+							nightlyPrice: accommodation.pricePerNightMinor / 100,
+							discountPercent: accommodation.discountBps / 100,
+							weekendPrice:
+								accommodation.weekendPricePerNightMinor == null
+									? null
+									: accommodation.weekendPricePerNightMinor / 100,
+							minimumStay: accommodation.minimumStay,
+							maximumStay: accommodation.maximumStay
+						}),
 				supportedPaymentMethods: PAYMENTS_CONFIG.onlinePaymentsEnabled
 					? (accommodation.supportedPaymentMethods ?? 'cash')
-					: 'cash',
-				minimumStay: accommodation.minimumStay,
-				maximumStay: accommodation.maximumStay
+					: 'cash'
 			},
 			fields: [
 				{
@@ -237,60 +251,91 @@ export function createMyAccommodationTabListingForm(
 						label: m[`PaymentsFeature.supportedOptions.${value}`]()
 					}))
 				},
-				{
-					kind: 'input',
-					type: 'number',
-					name: 'discountPercent',
-					label: m['AccommodationsFeature.Pricing.discount'](),
-					description: m['AccommodationsFeature.Pricing.discountHint'](),
-					min: 0,
-					max: 99.99,
-					step: 0.01,
-					required: true
-				},
-				{
-					kind: 'input',
-					type: 'number',
-					name: 'weekendPrice',
-					label: m['AccommodationsFeature.Pricing.weekend'](),
-					description: m['AccommodationsFeature.Pricing.weekendHint'](),
-					min: 0.01,
-					max: 100000,
-					step: 0.01
-				},
-				{
-					kind: 'input',
-					name: 'nightlyPrice',
-					type: 'number',
-					label: m['AddAccommodationPage.AddAccommodationFormPricing.nightlyPrice'](),
-					placeholder:
-						m['AddAccommodationPage.AddAccommodationFormPricing.nightlyPricePlaceholder'](),
-					min: 0.01,
-					max: 100000,
-					step: 0.01,
-					required: true
-				},
-				{
-					kind: 'input',
-					name: 'minimumStay',
-					type: 'number',
-					label: m['AddAccommodationPage.AddAccommodationFormPricing.minimumStay'](),
-					placeholder:
-						m['AddAccommodationPage.AddAccommodationFormPricing.minimumStayPlaceholder'](),
-					min: 1,
-					max: 365,
-					required: true
-				},
-				{
-					kind: 'input',
-					name: 'maximumStay',
-					type: 'number',
-					label: m['AddAccommodationPage.AddAccommodationFormPricing.maximumStay'](),
-					placeholder:
-						m['AddAccommodationPage.AddAccommodationFormPricing.maximumStayPlaceholder'](),
-					min: 1,
-					max: 365
-				}
+				...(monthlyRental
+					? ([
+							{
+								kind: 'input',
+								type: 'number',
+								name: 'monthlyPrice',
+								label: m['AddAccommodationPage.MidTermRental.monthlyPrice'](),
+								description: m['AddAccommodationPage.MidTermRental.minimumStay'](),
+								min: 0.01,
+								max: 100000,
+								step: 0.01,
+								required: true
+							},
+							{
+								kind: 'checkbox',
+								name: 'whiteCardProvided',
+								label: m['AddAccommodationPage.MidTermRental.whiteCard']()
+							},
+							{
+								kind: 'select',
+								name: 'contractRequirement',
+								label: m['AddAccommodationPage.MidTermRental.contract'](),
+								required: true,
+								options: MONTHLY_CONTRACT_OPTIONS.map((value) => ({
+									value,
+									label: m[`AddAccommodationPage.MidTermRental.contractOptions.${value}`]()
+								}))
+							}
+						] satisfies FieldConfig[])
+					: ([
+							{
+								kind: 'input',
+								type: 'number',
+								name: 'discountPercent',
+								label: m['AccommodationsFeature.Pricing.discount'](),
+								description: m['AccommodationsFeature.Pricing.discountHint'](),
+								min: 0,
+								max: 99.99,
+								step: 0.01,
+								required: true
+							},
+							{
+								kind: 'input',
+								type: 'number',
+								name: 'weekendPrice',
+								label: m['AccommodationsFeature.Pricing.weekend'](),
+								description: m['AccommodationsFeature.Pricing.weekendHint'](),
+								min: 0.01,
+								max: 100000,
+								step: 0.01
+							},
+							{
+								kind: 'input',
+								name: 'nightlyPrice',
+								type: 'number',
+								label: m['AddAccommodationPage.AddAccommodationFormPricing.nightlyPrice'](),
+								placeholder:
+									m['AddAccommodationPage.AddAccommodationFormPricing.nightlyPricePlaceholder'](),
+								min: 0.01,
+								max: 100000,
+								step: 0.01,
+								required: true
+							},
+							{
+								kind: 'input',
+								name: 'minimumStay',
+								type: 'number',
+								label: m['AddAccommodationPage.AddAccommodationFormPricing.minimumStay'](),
+								placeholder:
+									m['AddAccommodationPage.AddAccommodationFormPricing.minimumStayPlaceholder'](),
+								min: 1,
+								max: 365,
+								required: true
+							},
+							{
+								kind: 'input',
+								name: 'maximumStay',
+								type: 'number',
+								label: m['AddAccommodationPage.AddAccommodationFormPricing.maximumStay'](),
+								placeholder:
+									m['AddAccommodationPage.AddAccommodationFormPricing.maximumStayPlaceholder'](),
+								min: 1,
+								max: 365
+							}
+						] satisfies FieldConfig[]))
 			]
 		},
 		{

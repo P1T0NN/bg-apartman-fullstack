@@ -164,7 +164,9 @@
 	<div class="flex flex-col gap-1">
 		<AccommodationPrice pricing={accommodation} />
 		<span class="text-xs text-muted-foreground">
-			{m['MyAccommodationsPage.MyAccommodationItem.perNight']()}
+			{accommodation.monthlyRental
+				? m['AddAccommodationPage.MidTermRental.perMonth']()
+				: m['MyAccommodationsPage.MyAccommodationItem.perNight']()}
 		</span>
 	</div>
 {/snippet}
@@ -229,7 +231,7 @@
 			</div>
 			<div class="flex flex-col gap-1">
 				<dt class="text-xs text-muted-foreground">
-					{m['MyAccommodationsPage.columns.nightlyPrice']()}
+					{m['MyAccommodationsPage.columns.rate']()}
 				</dt>
 				<dd>{@render nightlyPrice()}</dd>
 			</div>

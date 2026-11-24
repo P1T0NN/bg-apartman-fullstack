@@ -9,10 +9,27 @@ export function getAccommodationsByPriceSort(
 	ctx: QueryCtx,
 	direction: 'asc' | 'desc',
 	country?: string,
-	city?: string
+	city?: string,
+	monthly = false
 ) {
 	const query = ctx.db.query('accommodations');
 	const asc = direction === 'asc';
+
+	if (monthly) {
+		const monthlyQuery = country
+			? city
+				? query.withIndex('by_address_country_city_monthly_price', (q) =>
+						q
+							.eq('address.country', country)
+							.eq('address.city', city)
+							.gt('monthlyRental.pricePerMonthMinor', 0)
+					)
+				: query.withIndex('by_address_country_monthly_price', (q) =>
+						q.eq('address.country', country).gt('monthlyRental.pricePerMonthMinor', 0)
+					)
+			: query.withIndex('by_monthly_price', (q) => q.gt('monthlyRental.pricePerMonthMinor', 0));
+		return monthlyQuery.order(direction);
+	}
 
 	if (!country) {
 		return (

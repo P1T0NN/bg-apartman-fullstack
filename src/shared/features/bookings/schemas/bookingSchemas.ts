@@ -8,6 +8,8 @@ import { ACCOMMODATION_CONFIG } from '../../accommodations/config.js';
 // UTILS
 import { DAY_IN_MS, parseIsoDate } from '../../../utils/date.js';
 import { getZonedTimestamp } from '../../timezone/utils/getZonedTimestamp.js';
+import { countWholeRentalMonths } from '../utils/calculateStayPricing.js';
+import { monthlyRentalSchema } from '../../accommodations/schemas/accommodationSchemas.js';
 
 /** Booking and recovery lookup share this normalization; preserve dots and plus tags. */
 export const bookingEmailSchema = z.string().trim().toLowerCase().pipe(z.email().max(254));
@@ -35,6 +37,7 @@ type BookingStayLimits = {
 	today: string;
 	minimumStay: number;
 	maximumStay?: number;
+	monthlyRental?: z.infer<typeof monthlyRentalSchema>;
 	maxGuests: number;
 	sameDayReservation?: boolean;
 	checkInStart?: string;
@@ -50,7 +53,8 @@ export function createBookingSchema(limits: BookingStayLimits) {
 				accommodationId: z.string().min(1),
 				expectedBookingMode: z.enum(['request', 'instant']).optional(),
 				expectedTotalMinor: z.number().int().positive().max(Number.MAX_SAFE_INTEGER),
-				expectedPricePerNightMinor: z.number().int().min(1).max(10_000_000),
+				expectedPricePerNightMinor: z.number().int().min(1).max(10_000_000).optional(),
+				expectedMonthlyRental: monthlyRentalSchema.optional(),
 				checkInDate: z.iso.date(),
 				checkOutDate: z.iso.date(),
 				adults: z.coerce.number().int().min(1).max(100),
@@ -84,9 +88,14 @@ export function createBookingSchema(limits: BookingStayLimits) {
 					const nights = (Date.parse(end.toString()) - Date.parse(start.toString())) / DAY_IN_MS;
 
 					if (nights <= 0) stayIssue('STAY_DATE_ORDER');
-					else if (nights < limits.minimumStay) stayIssue('STAY_BELOW_MINIMUM', limits.minimumStay);
-					else if (limits.maximumStay && nights > limits.maximumStay)
+					else if (limits.monthlyRental) {
+						if (!countWholeRentalMonths(booking.checkInDate, booking.checkOutDate))
+							stayIssue('STAY_WHOLE_MONTHS');
+					} else if (nights < limits.minimumStay) {
+						stayIssue('STAY_BELOW_MINIMUM', limits.minimumStay);
+					} else if (limits.maximumStay && nights > limits.maximumStay) {
 						stayIssue('STAY_ABOVE_MAXIMUM', limits.maximumStay);
+					}
 					if (booking.checkInDate === limits.today && !limits.sameDayReservation)
 						stayIssue('SAME_DAY_RESERVATION_DISABLED');
 					const arrivalTime = limits.checkInStart;

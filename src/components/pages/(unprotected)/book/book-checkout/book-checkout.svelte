@@ -79,7 +79,7 @@
 	});
 	const stayPricing = $derived(loyalty.quote.stayPricing);
 	const quoteUnavailable = $derived(loyalty.result.isLoading || Boolean(loyalty.result.error));
-	const nights = $derived(stayPricing.regularNights + stayPricing.weekendNights);
+	const hasPricedStay = $derived(stayPricing.totalMinor > 0);
 	const timeZone = $derived(timeZoneSchema.safeParse(accommodation.timeZone));
 
 	async function handleBookAccommodation(): Promise<void> {
@@ -97,6 +97,7 @@
 					today: getIsoDateInTimeZone(now, timeZone.data),
 					minimumStay: accommodation.minimumStay,
 					maximumStay: accommodation.maximumStay,
+					monthlyRental: accommodation.monthlyRental,
 					maxGuests: accommodation.maxGuests,
 					sameDayReservation: accommodation.sameDayReservation,
 					checkInStart: accommodation.checkInStart,
@@ -112,7 +113,10 @@
 							: (accommodation.supportedPaymentMethods ?? 'cash')
 						: 'cash',
 					accommodationId: accommodation._id,
-					expectedPricePerNightMinor: loyalty.quote.pricing.effectivePricePerNightMinor,
+					expectedPricePerNightMinor: accommodation.monthlyRental
+						? undefined
+						: loyalty.quote.pricing.effectivePricePerNightMinor,
+					expectedMonthlyRental: accommodation.monthlyRental,
 					expectedTotalMinor: loyalty.quote.stayPricing.totalMinor,
 					expectedBookingMode: accommodation.bookingMode ?? 'request'
 				});
@@ -193,15 +197,18 @@
 		<div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
 			<div class="min-w-0" aria-live="polite" aria-atomic="true">
 				<p class="text-xs text-muted-foreground">
-					{nights > 0
+					{hasPricedStay
 						? m['BookingPage.BookSummary.estimate']()
-						: m['BookingPage.BookSummary.nightlyRate']()}
+						: accommodation.monthlyRental
+							? m['AddAccommodationPage.MidTermRental.monthlyRate']()
+							: m['BookingPage.BookSummary.nightlyRate']()}
 				</p>
 				<p class="text-lg font-semibold wrap-anywhere tabular-nums">
 					<Price
-						value={nights > 0
+						value={hasPricedStay
 							? stayPricing.totalMinor
-							: loyalty.quote.pricing.effectivePricePerNightMinor}
+							: (accommodation.monthlyRental?.pricePerMonthMinor ??
+								loyalty.quote.pricing.effectivePricePerNightMinor)}
 					/>
 				</p>
 				<Button

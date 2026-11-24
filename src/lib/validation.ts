@@ -68,6 +68,8 @@ z.config({
 						return m['ValidationMessages.minimumStay']({ count: issue.params.count });
 					case 'STAY_ABOVE_MAXIMUM':
 						return m['ValidationMessages.maximumStay']({ count: issue.params.count });
+					case 'STAY_WHOLE_MONTHS':
+						return m['AddAccommodationPage.MidTermRental.wholeMonths']();
 					case 'STAY_GUEST_LIMIT':
 						return m['ValidationMessages.guestLimit']({ count: issue.params.count });
 				}

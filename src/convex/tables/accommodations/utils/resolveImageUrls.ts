@@ -29,6 +29,7 @@ export async function resolveImageUrls(
 		bathrooms: item.bathrooms,
 		loyaltyEligible: item.loyaltyEligible,
 		pricePerNightMinor: item.pricePerNightMinor,
+		monthlyRental: item.monthlyRental,
 		discountBps: item.discountBps,
 		weekendPricePerNightMinor: item.weekendPricePerNightMinor,
 		effectivePricePerNightMinor: item.effectivePricePerNightMinor,

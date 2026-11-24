@@ -34,7 +34,11 @@
 	<div class="mt-6 rounded-xl border p-5">
 		<dl class="flex flex-col divide-y text-sm">
 			<div class="flex flex-wrap items-baseline justify-between gap-3 pb-4">
-				<dt class="text-muted-foreground">{m['BookingPage.BookSummary.nightlyRate']()}</dt>
+				<dt class="text-muted-foreground">
+					{accommodation.monthlyRental
+						? m['AddAccommodationPage.MidTermRental.monthlyRate']()
+						: m['BookingPage.BookSummary.nightlyRate']()}
+				</dt>
 				<dd class="text-base font-semibold"><AccommodationPrice pricing={accommodation} /></dd>
 			</div>
 
@@ -62,7 +66,9 @@
 		</dl>
 
 		<p class="mt-4 border-t pt-4 text-xs leading-5 text-muted-foreground">
-			{m['AccommodationPage.AccommodationDetailsPricing.hint']()}
+			{accommodation.monthlyRental
+				? m['AddAccommodationPage.MidTermRental.wholeMonths']()
+				: m['AccommodationPage.AccommodationDetailsPricing.hint']()}
 		</p>
 	</div>
 

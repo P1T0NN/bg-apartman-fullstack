@@ -17,6 +17,7 @@
 	const labels = $derived({
 		minPrice: m['SearchPage.SearchFiltersPrice.minPrice']({ currency: 'EUR' }),
 		maxPrice: m['SearchPage.SearchFiltersPrice.maxPrice']({ currency: 'EUR' }),
+		rentalType: m['AddAccommodationPage.MidTermRental.rentalType'](),
 		type: m['SearchPage.SearchFiltersType.type'](),
 		bedrooms: m['SearchPage.SearchFiltersRoomCount.bedrooms'](),
 		beds: m['SearchPage.SearchFiltersRoomCount.beds'](),
@@ -35,14 +36,17 @@
 				onclick={() =>
 					search.setCriteria({
 						...search.criteria,
+						...(key === 'rentalType' && { minPrice: 0, maxPrice: 0 }),
 						[key]: clearSearchFilters(search.criteria)[key]
 					})}
 			>
-				{labels[key]}: {Array.isArray(search.criteria[key])
-					? search.criteria[key]
-							.map((value) => amenities.find((item) => item.key === value)?.label ?? value)
-							.join(', ')
-					: search.criteria[key]}
+				{labels[key]}: {key === 'rentalType'
+					? m['AddAccommodationPage.MidTermRental.midTerm']()
+					: Array.isArray(search.criteria[key])
+						? search.criteria[key]
+								.map((value) => amenities.find((item) => item.key === value)?.label ?? value)
+								.join(', ')
+						: search.criteria[key]}
 				<span class="icon-[lucide--x]" aria-hidden="true"></span>
 			</Button>
 		{/each}

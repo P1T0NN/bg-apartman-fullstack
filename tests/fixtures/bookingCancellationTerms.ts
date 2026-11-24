@@ -32,7 +32,7 @@ export function bookingCancellationTerms(
 }
 
 export function withExpectedTotal<
-	T extends {
+	const T extends {
 		checkInDate: string;
 		checkOutDate: string;
 		expectedPricePerNightMinor: number;

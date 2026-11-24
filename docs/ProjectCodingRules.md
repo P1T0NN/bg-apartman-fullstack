@@ -847,6 +847,14 @@ Current app-facing functions are:
 - Forms collect a decimal `nightlyPrice` and Convex stores
   `pricePerNightMinor` as integer minor units. Check-in/out times use `HH:mm`
   30-minute slots, and photos require at least five keys.
+- Monthly listings store `monthlyRental` with the integer monthly rate,
+  White Card availability, and the contract requirement. Its absence means a
+  nightly listing. Hosts select the rate unit at creation and edit the rate and
+  terms for that unit. Search filters and sorts prices within the selected unit.
+  A monthly booking requires at least one whole calendar month. Checkout dates
+  use anniversaries of the original arrival date, clamped to the target month's
+  last day. The booking freezes the reviewed monthly terms and total. Nightly
+  and loyalty discounts apply to nightly listings.
 - `/api/geocode` requires authentication and the add flow only stores
   coordinates after it succeeds; editing the address clears stale coordinates.
   It also returns the English city name guest search resolves to ("Belgrade",

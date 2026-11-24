@@ -59,6 +59,7 @@
 					event.stopImmediatePropagation();
 				}}
 				resolveExtraFields={({ uploadedFiles }) => ({
+					rentalType: state.rentalType,
 					imageKeys: state.files.map((file, index) => uploadedFiles[index] ?? file.id)
 				})}
 				onSuccess={() => {

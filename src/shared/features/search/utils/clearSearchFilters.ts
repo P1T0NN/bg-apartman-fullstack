@@ -6,6 +6,7 @@ export function clearSearchFilters(criteria: StaySearch): StaySearch {
 		...criteria,
 		minPrice: 0,
 		maxPrice: 0,
+		rentalType: '',
 		type: '' as const,
 		bedrooms: 0,
 		beds: 0,

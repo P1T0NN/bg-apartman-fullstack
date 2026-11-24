@@ -12,14 +12,15 @@
 
 	let {
 		minPrice = $bindable(),
-		maxPrice = $bindable()
-	}: { minPrice: number | undefined; maxPrice: number } = $props();
+		maxPrice = $bindable(),
+		monthly
+	}: { minPrice: number | undefined; maxPrice: number; monthly: boolean } = $props();
 
 	const uid = $props.id();
 	const minimumLabel = $derived(m['SearchPage.SearchFiltersPrice.minPrice']({ currency: 'EUR' }));
 	const maximumLabel = $derived(m['SearchPage.SearchFiltersPrice.maxPrice']({ currency: 'EUR' }));
 	const priceSliderMaximum = $derived(
-		Math.max(500, Math.ceil(Math.max(minPrice || 0, maxPrice || 0) / 500) * 500)
+		Math.max(monthly ? 5000 : 500, Math.ceil(Math.max(minPrice || 0, maxPrice || 0) / 500) * 500)
 	);
 	const priceSliderStep = $derived(Math.max(1, Math.round(priceSliderMaximum / 500)));
 	const priceSliderEnd = $derived(priceSliderMaximum + priceSliderStep);
@@ -34,7 +35,11 @@
 </script>
 
 <fieldset id={`${uid}-price`} class="scroll-mt-24">
-	<legend class="mb-4 font-semibold">{m['SearchPage.SearchFiltersPrice.price']()}</legend>
+	<legend class="mb-4 font-semibold">
+		{monthly
+			? m['AddAccommodationPage.MidTermRental.monthlyRate']()
+			: m['AddAccommodationPage.MidTermRental.nightlyRate']()}
+	</legend>
 	<output
 		id={`${uid}-price-values`}
 		for={`${uid}-price-slider ${uid}-min ${uid}-max`}

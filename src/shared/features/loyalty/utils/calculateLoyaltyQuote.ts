@@ -24,7 +24,8 @@ export function calculateLoyaltyQuote(
 	discountMode: LoyaltyDiscountMode | null
 ) {
 	const reward = LOYALTY_LEVELS.find((tier) => tier.level === level);
-	const eligible = reward !== undefined && services !== null && discountMode !== null;
+	const eligible =
+		!pricing.monthlyRental && reward !== undefined && services !== null && discountMode !== null;
 	const loyaltyBps = reward ? reward.discount * 100 : 0;
 	const loyaltyWins = eligible && loyaltyBps >= pricing.discountBps;
 

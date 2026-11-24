@@ -1,5 +1,7 @@
 // DATA
 import type { LOYALTY_LEVELS } from '../data/loyaltyData.js';
+import type { z } from 'zod';
+import type { monthlyRentalSchema } from '../../accommodations/schemas/accommodationSchemas.js';
 
 export type LoyaltyLevel = 0 | 1 | 2 | 3;
 export type LoyaltyDiscountMode = 'best' | 'stack';
@@ -10,6 +12,7 @@ export type LoyaltyTier = (typeof LOYALTY_LEVELS)[number];
 
 /** Nightly rates and discounts quoted by the pricing helpers. */
 export type NightlyPricing = {
+	monthlyRental?: z.infer<typeof monthlyRentalSchema>;
 	pricePerNightMinor: number;
 	discountBps: number;
 	loyaltyDiscountBps?: number;

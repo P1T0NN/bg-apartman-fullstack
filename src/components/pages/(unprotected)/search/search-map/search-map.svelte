@@ -99,15 +99,21 @@
 			const pin = document.createElement('div');
 			pin.className = 'flex flex-col items-center';
 			pin.title = marker.name;
+			const rate = formatCompactCurrency(
+				marker.monthlyRental?.pricePerMonthMinor ?? marker.effectivePricePerNightMinor,
+				getLocale()
+			);
 			pin.setAttribute(
 				'aria-label',
-				`${marker.name}: ${formatCompactCurrency(marker.effectivePricePerNightMinor, getLocale())}`
+				marker.monthlyRental
+					? `${marker.name}: ${rate} ${m['AddAccommodationPage.MidTermRental.perMonth']()}`
+					: `${marker.name}: ${rate}`
 			);
 
 			const price = document.createElement('span');
 			price.className =
 				'flex min-w-11 items-center justify-center rounded-full border border-border bg-background px-2.5 py-1 text-xs font-semibold whitespace-nowrap text-foreground shadow-md';
-			price.textContent = formatCompactCurrency(marker.effectivePricePerNightMinor, getLocale());
+			price.textContent = rate;
 
 			const pointer = document.createElement('span');
 			pointer.className =

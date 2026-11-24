@@ -1,5 +1,6 @@
 import {
 	calculateStayPricing,
+	countWholeRentalMonths,
 	getNightlyPricing
 } from '../src/shared/features/bookings/utils/calculateStayPricing.js';
 import { expect, test } from 'vitest';
@@ -7,7 +8,46 @@ import {
 	calculateAccommodationPricing,
 	calculateDiscountedPrice
 } from '../src/shared/features/accommodations/utils/calculateAccommodationPricing.js';
-import { accommodationPricingSchema } from '../src/shared/features/accommodations/schemas/accommodationSchemas.js';
+import {
+	accommodationPricingSchema,
+	monthlyAccommodationPricingSchema
+} from '../src/shared/features/accommodations/schemas/accommodationSchemas.js';
+
+test('monthly pricing requires a positive rate and an explicit contract option', () => {
+	const values = {
+		rentalType: 'mid_term',
+		monthlyPrice: '850.50',
+		supportedPaymentMethods: 'cash',
+		billingPlanId: 'booking_fee'
+	};
+
+	expect(monthlyAccommodationPricingSchema.safeParse(values).success).toBe(false);
+	for (const contractRequirement of ['required', 'optional', 'not_required']) {
+		expect(
+			monthlyAccommodationPricingSchema.parse({ ...values, contractRequirement })
+		).toMatchObject({
+			monthlyPrice: 850.5,
+			whiteCardProvided: false,
+			contractRequirement
+		});
+	}
+	for (const monthlyPrice of ['', '0', '850.555']) {
+		expect(
+			monthlyAccommodationPricingSchema.safeParse({
+				...values,
+				monthlyPrice,
+				contractRequirement: 'optional'
+			}).success
+		).toBe(false);
+	}
+});
+
+test('whole calendar months clamp month ends from the original arrival date', () => {
+	expect(countWholeRentalMonths('2028-01-31', '2028-02-29')).toBe(1);
+	expect(countWholeRentalMonths('2028-01-31', '2028-03-31')).toBe(2);
+	expect(countWholeRentalMonths('2028-01-31', '2028-03-29')).toBe(0);
+	expect(countWholeRentalMonths('2028-02-01', '2028-02-29')).toBe(0);
+});
 
 test('discounts round once per night using integer cents and reject free stays', () => {
 	expect(calculateAccommodationPricing(80.25, 15)).toEqual({

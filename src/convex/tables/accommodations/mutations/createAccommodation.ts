@@ -17,13 +17,13 @@ import {
 } from '../../../../shared/features/accommodations/config.js';
 
 // SCHEMAS
-import { createAccommodationSchema } from '../../../../shared/features/accommodations/schemas/accommodationSchemas.js';
+import {
+	createAccommodationSchema,
+	resolveAccommodationWriteFields
+} from '../../../../shared/features/accommodations/schemas/accommodationSchemas.js';
 
 // VALIDATORS
 import { createAccommodationValidator } from '../validators/accommodationValidators.js';
-
-// UTILS
-import { calculateAccommodationPricing } from '../../../../shared/features/accommodations/utils/calculateAccommodationPricing.js';
 
 // TYPES
 import type { BackendErrorData } from '../../../../shared/types/types.js';
@@ -36,9 +36,9 @@ export const createAccommodation = authenticatedUploadMutation({
 		const parsed = createAccommodationSchema.safeParse(args);
 		if (!parsed.success) throw new ConvexError<BackendErrorData>({ code: 'INVALID_ACCOMMODATION' });
 
-		const { nightlyPrice, discountPercent, weekendPrice, ...data } = parsed.data;
-		const pricing = calculateAccommodationPricing(nightlyPrice, discountPercent, weekendPrice);
-		const billingTerms = ACCOMMODATION_BILLING_PLANS[data.billingPlanId];
+		const { billingPlanId, ...details } = parsed.data;
+		const data = resolveAccommodationWriteFields(details);
+		const billingTerms = ACCOMMODATION_BILLING_PLANS[billingPlanId];
 		const requiresPayment = billingTerms.model === 'flat_fee';
 
 		const uploaded = new Set(args.uploadedFiles ?? []);
@@ -58,11 +58,11 @@ export const createAccommodation = authenticatedUploadMutation({
 			loyaltyEligible: false,
 			searchRank: 1,
 			...data,
-			...pricing,
 			recommendationSortKey: -ACCOMMODATION_CONFIG.recommendationBaselineAverage,
 			guestRatingAverage: 0,
 			guestReviewCount: 0,
 			ownerId: getOwnerId(ctx.identity),
+			billingPlanId,
 			billingTerms,
 			billingStatus: requiresPayment ? 'pending_payment' : 'active',
 			billingPeriodEndsAt: null,

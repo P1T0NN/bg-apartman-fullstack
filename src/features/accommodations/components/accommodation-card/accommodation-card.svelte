@@ -53,7 +53,7 @@
 	});
 
 	const hasLoyaltyRewards = $derived(
-		LOYALTY_CONFIG.BOOKING_ENABLED && accommodation.loyaltyEligible
+		LOYALTY_CONFIG.BOOKING_ENABLED && accommodation.loyaltyEligible && !accommodation.monthlyRental
 	);
 </script>
 
@@ -155,7 +155,9 @@
 					loyaltyDiscountBps={loyalty.quote.benefits?.loyaltyDiscountBps ?? 0}
 				/>
 				<span class="text-sm font-normal">
-					{m['AccommodationsFeature.AccommodationCard.night']()}
+					{accommodation.monthlyRental
+						? m['AddAccommodationPage.MidTermRental.perMonth']()
+						: m['AccommodationsFeature.AccommodationCard.night']()}
 				</span>
 			</p>
 

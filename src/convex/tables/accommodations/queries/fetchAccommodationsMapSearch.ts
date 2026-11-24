@@ -44,13 +44,16 @@ export const fetchAccommodationsMap = query({
 
 		return {
 			...page,
-			items: page.items.map(({ _id, name, latitude, longitude, effectivePricePerNightMinor }) => ({
-				_id,
-				name,
-				latitude,
-				longitude,
-				effectivePricePerNightMinor
-			}))
+			items: page.items.map(
+				({ _id, name, latitude, longitude, effectivePricePerNightMinor, monthlyRental }) => ({
+					_id,
+					name,
+					latitude,
+					longitude,
+					effectivePricePerNightMinor,
+					monthlyRental
+				})
+			)
 		};
 	}
 });

@@ -92,7 +92,9 @@
 		<Alert.Root role="note">
 			<InfoIcon aria-hidden="true" />
 			<Alert.Description>
-				{m['BookingPage.BookCheckoutForm.minimumStay']({ count: accommodation.minimumStay })}
+				{accommodation.monthlyRental
+					? m['AddAccommodationPage.MidTermRental.wholeMonths']()
+					: m['BookingPage.BookCheckoutForm.minimumStay']({ count: accommodation.minimumStay })}
 			</Alert.Description>
 		</Alert.Root>
 		{#if accommodation.maximumStay !== undefined}

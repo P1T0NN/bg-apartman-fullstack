@@ -1329,6 +1329,61 @@ test('discounted bookings reject stale prices and preserve the accepted nightly 
 	});
 });
 
+test('monthly bookings require whole months and freeze the reviewed rent and terms', async () => {
+	const { t, hostId } = await setup();
+	const monthlyRental = {
+		pricePerMonthMinor: 85050,
+		whiteCardProvided: true,
+		contractRequirement: 'optional' as const
+	};
+	const accommodationId = await t.run((ctx) =>
+		ctx.db.insert('accommodations', {
+			...bookingFeeBilling,
+			...accommodation,
+			ownerId: hostId,
+			supportedPaymentMethods: 'cash',
+			monthlyRental,
+			pricePerNightMinor: 0,
+			effectivePricePerNightMinor: 0
+		})
+	);
+	const request = {
+		...guest,
+		accommodationId,
+		checkInDate: '2999-01-31',
+		checkOutDate: '2999-03-31',
+		adults: 1,
+		children: 0,
+		expectedMonthlyRental: monthlyRental,
+		expectedTotalMinor: 170100,
+		expectedCancellationPolicy: ACCOMMODATION_CONFIG.CANCELLATION_DEFAULT_POLICY
+	};
+	await expect(
+		t.mutation(createBooking, { ...request, checkOutDate: '2999-02-27' })
+	).rejects.toThrow('INVALID_BOOKING');
+	await expect(
+		t.mutation(createBooking, { ...request, checkOutDate: '2999-03-01' })
+	).rejects.toThrow('INVALID_BOOKING');
+	await expect(
+		t.mutation(createBooking, { ...request, expectedTotalMinor: 85050 })
+	).rejects.toThrow('BOOKING_PRICE_CHANGED');
+	await expect(
+		t.mutation(createBooking, {
+			...request,
+			expectedMonthlyRental: { ...monthlyRental, whiteCardProvided: false }
+		})
+	).rejects.toThrow('BOOKING_TERMS_UNAVAILABLE');
+	const id = await t.mutation(createBooking, request);
+	await t.run((ctx) =>
+		ctx.db.patch('accommodations', accommodationId, {
+			monthlyRental: { ...monthlyRental, pricePerMonthMinor: 95000 }
+		})
+	);
+	expect(
+		(await t.run((ctx) => ctx.db.get('bookings', id)))?.cancellationTerms.stayPricing
+	).toMatchObject({ monthlyRental: { ...monthlyRental, months: 2 }, totalMinor: 170100 });
+});
+
 test('weekend bookings reject stale totals and freeze the discounted mixed-night quote', async () => {
 	const { t, hostId } = await setup();
 	const accommodationId = await t.run((ctx) =>

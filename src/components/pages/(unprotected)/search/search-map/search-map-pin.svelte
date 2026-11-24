@@ -55,7 +55,10 @@
 				: 'border-border bg-background text-foreground'
 		)}
 	>
-		{formatCompactCurrency(accommodation.effectivePricePerNightMinor, getLocale())}
+		{formatCompactCurrency(
+			accommodation.monthlyRental?.pricePerMonthMinor ?? accommodation.effectivePricePerNightMinor,
+			getLocale()
+		)}
 	</span>
 	<span
 		class={cn(

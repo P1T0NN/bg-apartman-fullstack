@@ -22,7 +22,7 @@ import { syncHostBookingAggregate } from '../helpers/syncHostBookingAggregate.js
 import { bookingAdminAggregate } from '../aggregates/bookingAdminAggregate.js';
 import { getBookingBenefitsContext } from '../../loyaltyMemberships/helpers/getBookingBenefitsContext.js';
 import { loyaltyBookingBenefitsValidator } from '../../loyaltyMemberships/validators/loyaltyBenefitsValidators.js';
-import { accommodations } from '../../accommodations/schema.js';
+import { accommodations, monthlyRentalValidator } from '../../accommodations/schema.js';
 
 // SCHEMAS
 import { createBookingSchema } from '../../../../shared/features/bookings/schemas/bookingSchemas.js';
@@ -57,7 +57,8 @@ export const createBooking = mutation({
 		paymentMethod: v.union(v.literal('cash'), v.literal('online')),
 		accommodationId: v.id('accommodations'),
 		expectedBookingMode: v.optional(v.union(v.literal('request'), v.literal('instant'))),
-		expectedPricePerNightMinor: v.number(),
+		expectedPricePerNightMinor: v.optional(v.number()),
+		expectedMonthlyRental: v.optional(monthlyRentalValidator),
 		expectedTotalMinor: v.number(),
 		expectedCancellationPolicy: accommodations.validator.fields.cancellationPolicy,
 		expectedLoyaltyBenefits: v.optional(v.union(loyaltyBookingBenefitsValidator, v.null())),
@@ -114,6 +115,7 @@ export const createBooking = mutation({
 			today: getIsoDateInTimeZone(now, timeZone.data),
 			minimumStay: accommodation.minimumStay,
 			maximumStay: accommodation.maximumStay,
+			monthlyRental: accommodation.monthlyRental,
 			maxGuests: accommodation.maxGuests,
 			sameDayReservation: accommodation.sameDayReservation
 		}).safeParse({ ...args, paymentMethod });
@@ -141,9 +143,20 @@ export const createBooking = mutation({
 		);
 		const effectivePrice = quote.pricing.effectivePricePerNightMinor;
 		const stayPricing = quote.stayPricing;
-		if (args.expectedPricePerNightMinor !== effectivePrice) {
+		const monthly = accommodation.monthlyRental;
+		const reviewedMonthly = parsed.data.expectedMonthlyRental;
+		const priceChanged = monthly
+			? reviewedMonthly?.pricePerMonthMinor !== monthly.pricePerMonthMinor
+			: reviewedMonthly !== undefined || args.expectedPricePerNightMinor !== effectivePrice;
+		if (priceChanged) {
 			throw new ConvexError<BackendErrorData>({ code: 'BOOKING_PRICE_CHANGED' });
 		}
+		const rentalTermsChanged =
+			monthly &&
+			(reviewedMonthly?.whiteCardProvided !== monthly.whiteCardProvided ||
+				reviewedMonthly?.contractRequirement !== monthly.contractRequirement);
+		if (rentalTermsChanged)
+			throw new ConvexError<BackendErrorData>({ code: 'BOOKING_TERMS_UNAVAILABLE' });
 		if (!areLoyaltyBenefitsEqual(args.expectedLoyaltyBenefits, quote.benefits)) {
 			throw new ConvexError<BackendErrorData>({ code: 'BOOKING_BENEFITS_CHANGED' });
 		}
@@ -173,12 +186,14 @@ export const createBooking = mutation({
 		const {
 			expectedBookingMode: _expectedBookingMode,
 			expectedPricePerNightMinor: _expectedPrice,
+			expectedMonthlyRental: _expectedMonthlyRental,
 			expectedTotalMinor: _expectedTotal,
 			...bookingDetails
 		} = parsed.data;
 
 		const booking = {
-			loyaltyStatus: accommodation.loyaltyEligible ? ('pending' as const) : ('ineligible' as const),
+			loyaltyStatus:
+				accommodation.loyaltyEligible && !monthly ? ('pending' as const) : ('ineligible' as const),
 			...bookingDetails,
 			platformFeeTerms: calculateBookingPlatformFee(
 				accommodation,

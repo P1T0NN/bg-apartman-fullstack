@@ -6,6 +6,8 @@ import type { AccommodationSort } from '@/shared/features/accommodations/types/a
 export const DEFAULT_SEARCH = {
 	minPrice: 0,
 	maxPrice: 0,
+	// SAFETY: No selection defaults to nightly listings; the filter can select monthly listings.
+	rentalType: '' as '' | 'mid_term',
 	type: '',
 	bedrooms: 0,
 	beds: 0,
@@ -18,6 +20,7 @@ export const DEFAULT_SEARCH = {
 export const OPTIONAL_FILTER_KEYS = [
 	'minPrice',
 	'maxPrice',
+	'rentalType',
 	'type',
 	'bedrooms',
 	'beds',

@@ -70,7 +70,7 @@ export type AccommodationCard = Omit<
 /** Lightweight location and price data used to cluster every map search result. */
 export type AccommodationMapMarker = Pick<
 	Doc<'accommodations'>,
-	'_id' | 'name' | 'latitude' | 'longitude' | 'effectivePricePerNightMinor'
+	'_id' | 'name' | 'latitude' | 'longitude' | 'effectivePricePerNightMinor' | 'monthlyRental'
 >;
 
 export type MyAccommodationCard = AccommodationCard &

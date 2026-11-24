@@ -86,6 +86,7 @@ export const accommodationSearchFiltersSchema = z
 	.object({
 		minPrice: z.number().finite().min(0).max(1000000).multipleOf(0.01).optional(),
 		maxPrice: z.number().finite().min(0).max(1000000).multipleOf(0.01).optional(),
+		rentalType: z.literal('mid_term').optional(),
 		type: z.enum(ACCOMMODATION_TYPES).optional(),
 		bedrooms: z.number().int().min(0).max(100).optional(),
 		beds: z.number().int().min(0).max(100).optional(),
@@ -162,6 +163,30 @@ export const accommodationPricingSchema = z
 		{ path: ['weekendPrice'], params: { code: 'DISCOUNT_PRICE_TOO_LOW' } }
 	);
 
+export const MONTHLY_CONTRACT_OPTIONS = ['required', 'optional', 'not_required'] as const;
+const monthlyContractSchema = z.enum(MONTHLY_CONTRACT_OPTIONS);
+
+export const monthlyRentalSchema = z.object({
+	pricePerMonthMinor: z.number().int().min(1).max(10_000_000),
+	whiteCardProvided: z.boolean(),
+	contractRequirement: monthlyContractSchema
+});
+
+export const monthlyAccommodationPricingSchema = z.object({
+	rentalType: z.literal('mid_term'),
+	monthlyPrice: z.coerce.number().positive().max(100000).multipleOf(0.01),
+	whiteCardProvided: z.boolean().default(false),
+	contractRequirement: monthlyContractSchema,
+	supportedPaymentMethods: supportedPaymentMethodsSchema
+});
+
+export const accommodationRentalPricingSchema = z.discriminatedUnion('rentalType', [
+	accommodationPricingSchema.safeExtend({
+		rentalType: z.literal('short_term').default('short_term')
+	}),
+	monthlyAccommodationPricingSchema
+]);
+
 const TIME_SLOT_PATTERN = /^([01]\d|2[0-3]):(00|30)$/;
 
 export const accommodationRulesSchema = z.object({
@@ -182,7 +207,7 @@ export const accommodationSectionSchemas = [
 	accommodationLocationSchema,
 	accommodationAmenitiesStepSchema,
 	accommodationPhotosSchema,
-	accommodationPricingSchema.and(accommodationBillingPlanSchema),
+	accommodationRentalPricingSchema.and(accommodationBillingPlanSchema),
 	accommodationRulesSchema,
 	accommodationCancellationPolicySchema
 ];
@@ -191,7 +216,7 @@ const accommodationDetailsSchema = accommodationBasicInfoSchema
 	.and(accommodationLocationSchema)
 	.and(accommodationAmenitiesStepSchema)
 	.and(accommodationPhotosSchema)
-	.and(accommodationPricingSchema)
+	.and(accommodationRentalPricingSchema)
 	.and(accommodationRulesSchema);
 
 export const saveAccommodationSchema = accommodationDetailsSchema.and(
@@ -211,3 +236,33 @@ export type AccommodationDetails = z.infer<typeof saveAccommodationSchema>;
 export const createAccommodationSchema = saveAccommodationSchema.and(
 	accommodationBillingPlanSchema
 );
+
+/** Convert host prices to minor units and retain nightly columns for existing readers. */
+export function resolveAccommodationWriteFields(values: z.infer<typeof storedAccommodationSchema>) {
+	if (values.rentalType === 'mid_term') {
+		const {
+			rentalType: _rentalType,
+			monthlyPrice,
+			whiteCardProvided,
+			contractRequirement,
+			...data
+		} = values;
+		return {
+			...data,
+			...calculateAccommodationPricing(0, 0),
+			minimumStay: 1,
+			maximumStay: undefined,
+			monthlyRental: {
+				pricePerMonthMinor: Math.round(monthlyPrice * 100),
+				whiteCardProvided,
+				contractRequirement
+			}
+		};
+	}
+
+	const { rentalType: _rentalType, nightlyPrice, discountPercent, weekendPrice, ...data } = values;
+	return {
+		...data,
+		...calculateAccommodationPricing(nightlyPrice, discountPercent, weekendPrice)
+	};
+}

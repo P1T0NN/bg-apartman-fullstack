@@ -51,15 +51,22 @@
 
 		<Card.Content>
 			<div>
-				<p class="mb-1 text-sm text-muted-foreground">
-					{m['AccommodationsFeature.Pricing.from']()}
-				</p>
+				{#if !accommodation.monthlyRental}
+					<p class="mb-1 text-sm text-muted-foreground">
+						{m['AccommodationsFeature.Pricing.from']()}
+					</p>
+				{/if}
 				<p class="flex flex-wrap items-baseline gap-x-2 gap-y-1">
 					<span class="text-3xl font-semibold tracking-tight tabular-nums">
-						<Price value={accommodation.effectivePricePerNightMinor} />
+						<Price
+							value={accommodation.monthlyRental?.pricePerMonthMinor ??
+								accommodation.effectivePricePerNightMinor}
+						/>
 					</span>
 					<span class="text-sm text-muted-foreground">
-						{m['AccommodationsFeature.AccommodationCard.night']()}
+						{accommodation.monthlyRental
+							? m['AddAccommodationPage.MidTermRental.perMonth']()
+							: m['AccommodationsFeature.AccommodationCard.night']()}
 					</span>
 				</p>
 				{#if hasDiscount}
@@ -98,13 +105,17 @@
 					</dt>
 
 					<dd>
-						<Plural
-							count={accommodation.minimumStay}
-							forms={{
-								one: m['AccommodationPage.AccommodationSummary.night'](),
-								other: m['AccommodationPage.AccommodationSummary.nights']()
-							}}
-						/>
+						{#if accommodation.monthlyRental}
+							{m['AddAccommodationPage.MidTermRental.oneMonth']()}
+						{:else}
+							<Plural
+								count={accommodation.minimumStay}
+								forms={{
+									one: m['AccommodationPage.AccommodationSummary.night'](),
+									other: m['AccommodationPage.AccommodationSummary.nights']()
+								}}
+							/>
+						{/if}
 					</dd>
 				</div>
 

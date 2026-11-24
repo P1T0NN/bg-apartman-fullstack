@@ -19,7 +19,9 @@ export function useLoyaltyQuote(input: {
 	guests: () => number;
 }) {
 	const canUseLoyalty = $derived(
-		LOYALTY_CONFIG.BOOKING_ENABLED && input.accommodation().loyaltyEligible
+		LOYALTY_CONFIG.BOOKING_ENABLED &&
+			input.accommodation().loyaltyEligible &&
+			!input.accommodation().monthlyRental
 	);
 
 	const result = useQuery(

@@ -14,6 +14,7 @@ import type { PreviewFile } from '@/features/uploadFile/types/uploadFileTypes.js
 
 type AccommodationFormState = {
 	values: FormValues;
+	rentalType: 'short_term' | 'mid_term';
 	pinAddress: string;
 	files: PreviewFile[];
 	step: number;
@@ -24,6 +25,7 @@ type AccommodationFormState = {
 export function createAccommodationForm() {
 	const state = $state<AccommodationFormState>({
 		values: $state.snapshot(EMPTY_ACCOMMODATION),
+		rentalType: 'short_term',
 		pinAddress: '',
 		files: [],
 		step: 0,
@@ -44,6 +46,7 @@ export function createAccommodationForm() {
 
 		const result = schema.safeParse({
 			...state.values,
+			rentalType: state.rentalType,
 			imageKeys: state.files.map((file) => file.id)
 		});
 

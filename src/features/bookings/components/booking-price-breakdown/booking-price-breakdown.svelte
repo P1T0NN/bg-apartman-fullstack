@@ -7,6 +7,7 @@
 	import Price from '@/components/ui/custom-components/price/price.svelte';
 	import { Badge } from '@/components/ui/badge/index.js';
 	import LoyaltyBookingBenefits from '@/features/loyalty/components/loyalty-booking-benefits/loyalty-booking-benefits.svelte';
+	import MonthlyRentalTerms from '@/features/accommodations/components/monthly-rental-terms.svelte';
 	import type { LoyaltyBookingBenefits as LoyaltyBenefits } from '@/shared/features/loyalty/types/loyaltyTypes.js';
 	// UTILS
 	import { formatCurrency } from '@/shared/utils/currency.js';
@@ -47,7 +48,19 @@
 </script>
 
 <dl class="flex min-w-0 flex-col gap-4 text-sm">
-	{#if stayPricing.regularNights > 0}
+	{#if stayPricing.monthlyRental}
+		<div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1">
+			<dt>{m['AddAccommodationPage.MidTermRental.monthlyRate']()}</dt>
+			<dd class="col-start-1 row-start-2 text-xs text-muted-foreground tabular-nums">
+				{stayPricing.monthlyRental.months} × <Price
+					value={stayPricing.monthlyRental.pricePerMonthMinor}
+				/>
+			</dd>
+			<dd class="col-start-2 row-span-2 row-start-1 text-right font-medium tabular-nums">
+				<Price value={stayPricing.totalMinor} />
+			</dd>
+		</div>
+	{:else if stayPricing.regularNights > 0}
 		<div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1">
 			<dt>
 				{m['AccommodationsFeature.Pricing.regularNights']()}
@@ -105,7 +118,11 @@
 	{/if}
 </dl>
 
-{#if loyaltyBenefits}
+{#if stayPricing.monthlyRental}
+	<div class="mt-5 border-t pt-4">
+		<MonthlyRentalTerms terms={stayPricing.monthlyRental} />
+	</div>
+{:else if loyaltyBenefits}
 	<div class="mt-5 border-t pt-4">
 		<LoyaltyBookingBenefits benefits={loyaltyBenefits} />
 	</div>

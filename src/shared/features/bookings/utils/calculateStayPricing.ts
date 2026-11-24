@@ -5,6 +5,16 @@ import { calculateDiscountedPrice } from '../../accommodations/utils/calculateAc
 // TYPES
 import type { NightlyPricing } from '../../loyalty/types/loyaltyTypes.js';
 
+/** Each checkout anniversary is calculated from the original arrival date. */
+export function countWholeRentalMonths(checkInDate: string, checkOutDate: string): number {
+	const start = parseIsoDate(checkInDate);
+	const end = parseIsoDate(checkOutDate);
+	if (!start || !end) return 0;
+
+	const months = (end.year - start.year) * 12 + end.month - start.month;
+	return months > 0 && start.add({ months }).compare(end) === 0 ? months : 0;
+}
+
 function discountedNightlyPrice(price: number, pricing: NightlyPricing): number {
 	return calculateDiscountedPrice(
 		calculateDiscountedPrice(price, pricing.discountBps),
@@ -52,13 +62,19 @@ export function calculateStayPricing(
 		weekendBasePricePerNightMinor === null
 			? null
 			: discountedNightlyPrice(weekendBasePricePerNightMinor, pricing);
+	const monthlyRental = pricing.monthlyRental && {
+		...pricing.monthlyRental,
+		months: countWholeRentalMonths(checkInDate, checkOutDate)
+	};
 	return {
+		...(monthlyRental && { monthlyRental }),
 		regularNights,
 		weekendNights,
 		weekendBasePricePerNightMinor,
 		weekendPricePerNightMinor,
-		totalMinor:
-			regularNights * discountedNightlyPrice(pricing.pricePerNightMinor, pricing) +
-			weekendNights * (weekendPricePerNightMinor ?? 0)
+		totalMinor: monthlyRental
+			? monthlyRental.months * monthlyRental.pricePerMonthMinor
+			: regularNights * discountedNightlyPrice(pricing.pricePerNightMinor, pricing) +
+				weekendNights * (weekendPricePerNightMinor ?? 0)
 	};
 }

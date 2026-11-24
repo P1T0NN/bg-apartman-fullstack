@@ -2245,6 +2245,33 @@
 			"bookingFee": "Booking fee: no upfront listing payment",
 			"bookingFeeHint": "Connect your payout account before your accommodation goes live. The platform takes {percent}% of each booking."
 		},
+		"MidTermRental": {
+			"rentalType": "Rental type",
+			"shortTerm": "Short-term (per night)",
+			"midTerm": "Mid-term (per month)",
+			"monthlyPrice": "Price per month (€)",
+			"monthlyPriceError": "Enter a monthly price between €0.01 and €100,000, with up to two decimal places.",
+			"perMonth": "per month",
+			"minimumStay": "Minimum stay: 1 month",
+			"rentalTerms": "Rental terms",
+			"whiteCard": "White Card provided",
+			"whiteCardReview": "White Card",
+			"provided": "Provided",
+			"notProvided": "Not provided",
+			"contract": "Rental contract",
+			"contractRequired": "Choose a rental contract option.",
+			"contractOptions": {
+				"required": "Required",
+				"optional": "Optional",
+				"not_required": "Not required"
+			},
+			"optionalHint": "Available on request",
+			"wholeMonths": "Choose a stay of one or more whole calendar months.",
+			"months": "Months",
+			"monthlyRate": "Monthly rate",
+			"oneMonth": "1 month",
+			"nightlyRate": "Nightly rate"
+		},
 		"AddAccommodationFormReview": {
 			"preview": "Listing preview",
 			"noPhotos": "Add your cover photo",
@@ -2341,7 +2368,7 @@
 			"accommodation": "Accommodation",
 			"visibility": "Visibility",
 			"feePlan": "Fee plan",
-			"nightlyPrice": "Nightly price",
+			"rate": "Rate",
 			"paidUntil": "Paid until",
 			"actions": "Actions"
 		},
