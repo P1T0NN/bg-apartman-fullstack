@@ -3,7 +3,7 @@
 	import { api } from '@convex/_generated/api.js';
 	import { m } from '@/lib/paraglide/messages.js';
 
-	// COMPONENTS
+	// COMPONENTS /
 	import DataTable from '@/components/ui/custom-components/data-table/data-table.svelte';
 	import EmptyData from '@/components/ui/custom-components/empty-data/empty-data.svelte';
 	import ErrorComponent from '@/components/ui/custom-components/error-component/error-component.svelte';
