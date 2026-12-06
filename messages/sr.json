@@ -131,6 +131,15 @@
 			"payment": "Dostupno uz plaćanje gotovinom ili karticom. Pregled pre plaćanja potvrđuje konačnu cenu i uključene usluge."
 		}
 	},
+	"HostCollection": {
+		"title": "Apartmani i smeštaj",
+		"description": "Pogledajte ponudu smeštaja ovog domaćina. Uporedite lokacije, kapacitet i cene, pa otvorite oglas da proverite dostupnost.",
+		"belgradeTitle": "Apartmani i smeštaj u Beogradu",
+		"belgradeDescription": "Pogledajte apartmane i drugi smeštaj ovog domaćina u Beogradu. Uporedite fotografije, kapacitet i cene, pa otvorite oglas da proverite dostupnost.",
+		"belgrade": "Beograd",
+		"empty": "Ovaj domaćin trenutno nema javno dostupnih oglasa.",
+		"link": "Pogledajte ponudu apartmana"
+	},
 	"HomePage": {
 		"title": "Apartmani i smeštaj u Srbiji",
 		"description": "Pronađite apartmane, kuće za odmor i sobe širom Srbije i Balkana, stvarne recenzije gostiju i jasne uslove otkazivanja.",

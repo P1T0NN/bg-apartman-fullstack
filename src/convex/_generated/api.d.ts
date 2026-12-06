@@ -151,6 +151,7 @@ import type * as tables_accommodations_queries_fetchAccommodationsAdmin from "..
 import type * as tables_accommodations_queries_fetchAccommodationsMapSearch from "../tables/accommodations/queries/fetchAccommodationsMapSearch.js";
 import type * as tables_accommodations_queries_fetchAccommodationsSearch from "../tables/accommodations/queries/fetchAccommodationsSearch.js";
 import type * as tables_accommodations_queries_fetchFeaturedAccommodations from "../tables/accommodations/queries/fetchFeaturedAccommodations.js";
+import type * as tables_accommodations_queries_fetchHostCollection from "../tables/accommodations/queries/fetchHostCollection.js";
 import type * as tables_accommodations_queries_fetchMyAccommodation from "../tables/accommodations/queries/fetchMyAccommodation.js";
 import type * as tables_accommodations_queries_fetchMyAccommodationListing from "../tables/accommodations/queries/fetchMyAccommodationListing.js";
 import type * as tables_accommodations_queries_fetchMyAccommodationSettings from "../tables/accommodations/queries/fetchMyAccommodationSettings.js";
@@ -405,6 +406,7 @@ declare const fullApi: ApiFromModules<{
   "tables/accommodations/queries/fetchAccommodationsMapSearch": typeof tables_accommodations_queries_fetchAccommodationsMapSearch;
   "tables/accommodations/queries/fetchAccommodationsSearch": typeof tables_accommodations_queries_fetchAccommodationsSearch;
   "tables/accommodations/queries/fetchFeaturedAccommodations": typeof tables_accommodations_queries_fetchFeaturedAccommodations;
+  "tables/accommodations/queries/fetchHostCollection": typeof tables_accommodations_queries_fetchHostCollection;
   "tables/accommodations/queries/fetchMyAccommodation": typeof tables_accommodations_queries_fetchMyAccommodation;
   "tables/accommodations/queries/fetchMyAccommodationListing": typeof tables_accommodations_queries_fetchMyAccommodationListing;
   "tables/accommodations/queries/fetchMyAccommodationSettings": typeof tables_accommodations_queries_fetchMyAccommodationSettings;

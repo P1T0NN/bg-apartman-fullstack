@@ -131,6 +131,15 @@
 			"payment": "Available with cash or card payment. Your checkout summary confirms the final price and included services."
 		}
 	},
+	"HostCollection": {
+		"title": "Apartments and accommodation",
+		"description": "Browse this host’s accommodation collection. Compare locations, guest capacity and rates, then open a listing to check availability.",
+		"belgradeTitle": "Apartments and accommodation in Belgrade",
+		"belgradeDescription": "Browse this host’s apartments and other stays in Belgrade. Compare photos, guest capacity and rates, then open a listing to check availability.",
+		"belgrade": "Belgrade",
+		"empty": "This host has no public listings at the moment.",
+		"link": "Browse the apartment collection"
+	},
 	"HomePage": {
 		"title": "Apartments and stays in Serbia",
 		"description": "Find apartments, holiday homes and rooms across Serbia and the Balkans, real guest reviews and clear cancellation terms.",

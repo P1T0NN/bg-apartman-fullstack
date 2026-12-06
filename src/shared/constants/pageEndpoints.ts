@@ -20,6 +20,7 @@ export const PROTECTED_PAGE_ENDPOINTS = {
 
 export const UNPROTECTED_PAGE_ENDPOINTS = {
 	ROOT: resolve('/'),
+	APARTMENTS: resolve('/apartments'),
 	SEARCH: resolve('/search'),
 	ACCOMMODATION: (id: string) => resolve(`/accommodation/${id}`),
 	BOOK_ACCOMMODATION: (id: string) => resolve(`/accommodation/${id}/book`),

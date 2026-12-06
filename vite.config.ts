@@ -36,6 +36,7 @@ export default defineConfig(({ mode }) => {
 					{ match: '/host/:path(.*)?', strategy: ['cookie', 'baseLocale'] },
 					{ match: '/guest/:path(.*)?', strategy: ['cookie', 'baseLocale'] },
 					{ match: '/tests/data-:path(.*)?', strategy: ['cookie', 'baseLocale'] },
+					{ match: '/sitemap.xml', exclude: true },
 					{ match: '/api/:path(.*)?', exclude: true }
 				],
 				urlPatterns: [
