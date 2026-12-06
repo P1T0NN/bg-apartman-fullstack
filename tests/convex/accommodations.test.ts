@@ -1309,56 +1309,6 @@ function setup() {
 	return t;
 }
 
-test('the public host collection exposes only the selected host’s eligible listings', async () => {
-	setOnlinePayments(true);
-	const t = setup();
-	const query = api.tables.accommodations.queries.fetchHostCollection.fetchHostCollection;
-	const { nightlyPrice, discountPercent: _discount, weekendPrice: _weekend, ...details } = listing;
-	const base = {
-		...details,
-		...bookingFeeBilling,
-		ownerId: 'jh75588jgmqh2bf8kywdpwfyf58gweh5',
-		status: 'published' as const,
-		pricePerNightMinor: nightlyPrice * 100,
-		effectivePricePerNightMinor: nightlyPrice * 100,
-		discountBps: 0,
-		weekendPricePerNightMinor: null,
-		recommendationSortKey: 0,
-		guestRatingAverage: 0,
-		guestReviewCount: 0,
-		imageKeys: ['https://example.com/cover.jpg', 'https://example.com/second.jpg'],
-		updatedAt: 1
-	};
-	const [nightlyId, monthlyId] = await t.run((ctx) =>
-		Promise.all([
-			ctx.db.insert('accommodations', base),
-			ctx.db.insert('accommodations', {
-				...base,
-				imageKeys: [],
-				monthlyRental: {
-					pricePerMonthMinor: 60000,
-					whiteCardProvided: false,
-					contractRequirement: 'not_required'
-				}
-			}),
-			ctx.db.insert('accommodations', { ...base, status: 'unpublished' }),
-			ctx.db.insert('accommodations', { ...base, status: 'deleted' }),
-			ctx.db.insert('accommodations', { ...base, billingStatus: 'pending_payment' }),
-			ctx.db.insert('accommodations', { ...base, ownerId: 'another-host' })
-		])
-	);
-
-	const results = await t.query(query, {});
-	expect(results.map((item) => item._id)).toEqual([monthlyId, nightlyId]);
-	expect(results[0]).toMatchObject({ isMonthly: true, priceMinor: 60000 });
-	expect(results[0]).not.toHaveProperty('coverUrl');
-	expect(results[1]).toMatchObject({ isMonthly: false, coverUrl: base.imageKeys[0] });
-	expect(results[1]).not.toHaveProperty('ownerId');
-	expect(results[1]).not.toHaveProperty('billingTerms');
-	vi.mocked(hostPayouts.getHostPayoutsEnabled).mockResolvedValue(false);
-	expect(await t.query(query, {})).toEqual([]);
-});
-
 test('list rows and map pins apply the same discounted stay filters through paginated geographic searches', async () => {
 	const t = setup();
 	const listQuery =

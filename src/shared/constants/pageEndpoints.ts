@@ -20,7 +20,6 @@ export const PROTECTED_PAGE_ENDPOINTS = {
 
 export const UNPROTECTED_PAGE_ENDPOINTS = {
 	ROOT: resolve('/'),
-	APARTMENTS: resolve('/apartments'),
 	SEARCH: resolve('/search'),
 	ACCOMMODATION: (id: string) => resolve(`/accommodation/${id}`),
 	BOOK_ACCOMMODATION: (id: string) => resolve(`/accommodation/${id}/book`),
@@ -39,6 +38,7 @@ export const UNPROTECTED_PAGE_ENDPOINTS = {
 	DONATE: resolve('/donate'),
 	FEEDBACK: resolve('/feedback'),
 	LOYALTY_PROGRAM: resolve('/loyalty-program'),
+	LONG_STAY: resolve('/long-stay'),
 	SIGN_IN: resolve('/sign-in'),
 	LOGIN: resolve('/login'),
 	SIGN_UP: resolve('/sign-up'),

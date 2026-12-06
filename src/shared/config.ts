@@ -12,7 +12,7 @@
  * `static/logo/`) · DESCRIPTION · CURRENCY · WHATSAPP_NUMBER · ADDRESS · HOURS · INSTAGRAM_URL ·
  * PHONE · OG_IMAGE (replace the asset in `static/assets/`).
  */
-const WHATSAPP_NUMBER = 'To be added soon';
+const WHATSAPP_NUMBER = '+381 60 0488735';
 
 export const COMPANY_DATA = {
 	NAME: 'BGApartman',
@@ -29,7 +29,8 @@ export const COMPANY_DATA = {
 	/** IANA store timezone: admin dashboard day boundaries and buckets are computed in this zone. */
 	TIMEZONE: 'UTC',
 	WHATSAPP_NUMBER,
-	WHATSAPP_CONTACT_URL: `https://wa.me/${WHATSAPP_NUMBER}`,
+	// wa.me accepts digits only.
+	WHATSAPP_CONTACT_URL: `https://wa.me/${WHATSAPP_NUMBER.replace(/\D/g, '')}`,
 	INSTAGRAM_URL: 'https://www.instagram.com/bgapartman/',
 	/** Display phone, INCLUDING the country code — structured data strips the spaces to build
 	 *  the E.164 `telephone`, so the country must live here rather than in code. */
