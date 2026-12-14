@@ -32,6 +32,10 @@ export const bookingCancellationTerms = v.object({
 		weekendNights: v.number(),
 		weekendBasePricePerNightMinor: v.union(v.number(), v.null()),
 		weekendPricePerNightMinor: v.union(v.number(), v.null()),
+		// Host-set date prices; absent on bookings made before custom date pricing.
+		customNights: v.optional(v.number()),
+		customBaseTotalMinor: v.optional(v.number()),
+		customTotalMinor: v.optional(v.number()),
 		totalMinor: v.number()
 	}),
 	// Backfilled overnight stays have no day-use fee; daytime bookings freeze their own fee.

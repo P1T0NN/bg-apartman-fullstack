@@ -26,6 +26,8 @@ export type PublicAccommodation = Omit<
 		blockedDates: string[];
 		bookings: { checkInDate: string; checkOutDate: string }[];
 	};
+	/** Host-set base rates from the property's today, keyed by ISO date. */
+	customPrices: Record<string, number>;
 };
 
 /** Accommodation row returned by the list queries: only list fields, with resolved image urls. */

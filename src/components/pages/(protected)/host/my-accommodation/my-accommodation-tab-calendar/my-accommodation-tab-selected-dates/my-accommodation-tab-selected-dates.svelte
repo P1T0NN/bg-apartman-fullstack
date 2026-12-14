@@ -10,6 +10,7 @@
 	// COMPONENTS
 	import { Button } from '@/components/ui/button/index.js';
 	import { Spinner } from '@/components/ui/spinner/index.js';
+	import MyAccommodationTabSelectedDatesPrice from './my-accommodation-tab-selected-dates-price.svelte';
 
 	// CONFIG
 	import { ACCOMMODATION_CONFIG } from '@/shared/features/accommodations/config.js';
@@ -27,12 +28,15 @@
 		accommodationId,
 		timeZone,
 		disabled = false,
+		pricingEnabled = false,
 		pending = $bindable(false)
 	}: {
 		value: DateRange;
 		accommodationId: Id<'accommodations'>;
 		timeZone: string;
 		disabled?: boolean;
+		/** Monthly listings have no nightly rates to override. */
+		pricingEnabled?: boolean;
 		pending?: boolean;
 	} = $props();
 	const blockDates = useMutation(
@@ -136,4 +140,16 @@
 	<p class="text-xs leading-5 text-muted-foreground">
 		{m['MyAccommodationPage.MyAccommodationTabSelectedDates.pendingHint']()}
 	</p>
+	{#if pricingEnabled}
+		<MyAccommodationTabSelectedDatesPrice
+			{accommodationId}
+			startDate={value.start?.toString()}
+			lastDate={last?.toString()}
+			disabled={disabled || count < 1 || tooLong}
+			bind:pending
+			onSaved={() => {
+				value = { start: undefined, end: undefined };
+			}}
+		/>
+	{/if}
 </aside>

@@ -104,6 +104,13 @@
 					></span>
 					{m['MyAccommodationPage.MyAccommodationTabCalendar.blocked']()}
 				</span>
+
+				{#if calendar.data?.pricing}
+					<span class="flex items-center gap-2">
+						<span class="size-2.5 rounded-full bg-primary" aria-hidden="true"></span>
+						{m['MyAccommodationPage.MyAccommodationTabCalendar.customPrice']()}
+					</span>
+				{/if}
 			</div>
 		</div>
 
@@ -112,6 +119,7 @@
 			accommodationId={accommodation._id}
 			timeZone={accommodation.timeZone}
 			disabled={unavailable}
+			pricingEnabled={Boolean(calendar.data?.pricing)}
 			bind:pending
 		/>
 	</div>

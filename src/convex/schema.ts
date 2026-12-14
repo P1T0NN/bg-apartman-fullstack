@@ -7,6 +7,7 @@ import { literals } from 'convex-helpers/validators';
 import { accommodations } from './tables/accommodations/schema.js';
 import { bookings } from './tables/bookings/schema.js';
 import { accommodationBlockedDates } from './tables/accommodationBlockedDates/schema.js';
+import { accommodationDatePrices } from './tables/accommodationDatePrices/schema.js';
 import { bookingRecoveryTokens } from './tables/bookingRecoveryTokens/schema.js';
 import { bookingRecoverySessions } from './tables/bookingRecoverySessions/schema.js';
 import { favorites } from './tables/favorites/schema.js';
@@ -21,6 +22,7 @@ export const tables = {
 	accommodations,
 	bookings,
 	accommodationBlockedDates,
+	accommodationDatePrices,
 	bookingRecoveryTokens,
 	bookingRecoverySessions,
 	favorites,

@@ -12,7 +12,7 @@
 	// UTILS
 	import { formatCurrency } from '@/shared/utils/currency.js';
 	// TYPES
-	import type { calculateStayPricing } from '@/shared/features/bookings/utils/calculateStayPricing.js';
+	import type { StayPricing } from '@/shared/features/bookings/utils/calculateStayPricing.js';
 	import type { NightlyPricing } from '@/shared/features/loyalty/types/loyaltyTypes.js';
 	let {
 		pricing,
@@ -21,7 +21,7 @@
 		showTotal = true
 	}: {
 		pricing: NightlyPricing & { effectivePricePerNightMinor: number };
-		stayPricing: ReturnType<typeof calculateStayPricing>;
+		stayPricing: StayPricing;
 		loyaltyBenefits?: LoyaltyBenefits;
 		showTotal?: boolean;
 	} = $props();
@@ -36,10 +36,16 @@
 	);
 	const regularTotalMinor = $derived(stayPricing.regularNights * regularRate);
 	const weekendTotalMinor = $derived(stayPricing.weekendNights * (weekendRate ?? 0));
+	const customNights = $derived(stayPricing.customNights ?? 0);
+	const customBaseTotalMinor = $derived(stayPricing.customBaseTotalMinor ?? 0);
+	const customTotalMinor = $derived(
+		loyaltyBenefits ? customBaseTotalMinor : (stayPricing.customTotalMinor ?? 0)
+	);
 	// Compare original and accepted nightly totals, preserving per-night rounding and frozen receipts.
 	const savingsMinor = $derived(
 		stayPricing.regularNights * pricing.pricePerNightMinor +
-			stayPricing.weekendNights * (stayPricing.weekendBasePricePerNightMinor ?? 0) -
+			stayPricing.weekendNights * (stayPricing.weekendBasePricePerNightMinor ?? 0) +
+			customBaseTotalMinor -
 			stayPricing.totalMinor
 	);
 	const hasWeekendNights = $derived(
@@ -83,6 +89,19 @@
 			</dd>
 			<dd class="col-start-2 row-span-2 row-start-1 text-right font-medium tabular-nums">
 				<Price value={weekendTotalMinor} />
+			</dd>
+		</div>
+	{/if}
+	{#if !stayPricing.monthlyRental && customNights > 0}
+		<div class="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-1">
+			<dt>
+				{m['AccommodationsFeature.Pricing.customNights']()}
+			</dt>
+			<dd class="col-start-1 row-start-2 text-xs text-muted-foreground tabular-nums">
+				{m['AccommodationsFeature.Pricing.customNightsCount']({ count: customNights })}
+			</dd>
+			<dd class="col-start-2 row-span-2 row-start-1 text-right font-medium tabular-nums">
+				<Price value={customTotalMinor} />
 			</dd>
 		</div>
 	{/if}

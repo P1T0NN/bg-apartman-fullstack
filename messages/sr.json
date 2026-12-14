@@ -1400,7 +1400,9 @@
 			"weekendNights": "Noći za vikend",
 			"total": "Ukupno za boravak",
 			"savingsIncluded": "Uštedite {amount}",
-			"discountIncluded": "Popust je uključen u procenu."
+			"discountIncluded": "Popust je uključen u procenu.",
+			"customNights": "Noći sa posebnom cenom",
+			"customNightsCount": "{count} noći po ceni domaćina za taj datum"
 		},
 		"AccommodationBillingStatusBadge": {
 			"active": "Aktivno",
@@ -2141,7 +2143,8 @@
 		"feeCheckoutExpired": "Ovo plaćanje je isteklo. Započnite novo plaćanje.",
 		"feeCheckoutPending": "Ovaj pokušaj plaćanja se još proverava. Pokušajte ponovo kasnije.",
 		"feeRefundUnavailable": "Ovo plaćanje više ne ispunjava uslove za pregledani povraćaj. Osvežite i pregledajte ga ponovo.",
-		"feeRefundNotSupported": "Povraćaji još nisu dostupni za ovo plaćanje."
+		"feeRefundNotSupported": "Povraćaji još nisu dostupni za ovo plaćanje.",
+		"invalidDatePrice": "Unesite cenu po noći između 0,01 i 100.000 EUR koja ostaje veća od nule nakon popusta. Mesečni oglasi ne mogu koristiti cene po datumu."
 	},
 	"AddAccommodationPage": {
 		"title": "Dodajte smeštaj",
@@ -2459,7 +2462,8 @@
 			"blocked": "Blokirano",
 			"exampleRange": "26-28. oktobar",
 			"loading": "Učitavanje dostupnosti...",
-			"loadError": "Dostupnost nije mogla da se učita. Datumi se ne mogu bezbedno izabrati. Probajte drugi mesec ili osvežite stranicu."
+			"loadError": "Dostupnost nije mogla da se učita. Datumi se ne mogu bezbedno izabrati. Probajte drugi mesec ili osvežite stranicu.",
+			"customPrice": "Posebna cena"
 		},
 		"MyAccommodationCalendarDayItem": {
 			"available": "Dostupno",
@@ -2553,7 +2557,7 @@
 			"sampleNote": "Osvežite boju pre sledećeg dolaska.",
 			"noteHint": "Vidljivo samo Vama.",
 			"nightlyRate": "Cena po noći (EUR)",
-			"rateHint": "Opciona izmena cene za ove noći.",
+			"rateHint": "Zamenjuje redovnu i vikend cenu za svaku izabranu noć. Popust oglasa i popusti programa lojalnosti i dalje važe. Postojeće rezervacije zadržavaju svoju cenu.",
 			"save": "Sačuvaj datume",
 			"timeZone": "Datumi koriste vremensku zonu smeštaja: {timeZone}.",
 			"nights": "Izabrano noći: {count}",
@@ -2561,7 +2565,11 @@
 			"blockedSuccess": "Izabrane noći su blokirane.",
 			"unblockedSuccess": "Ručne blokade su uklonjene. Postojeće rezervacije su nepromenjene.",
 			"pendingWarning": "Zahtevi na čekanju koji su pogođeni: {count}. Njihove noći moraju biti odblokirane pre potvrde.",
-			"pendingHint": "Zahtevi na čekanju ne drže datume. Blokiranje ne otkazuje zahteve; oni ne mogu biti odobreni dok su njihove noći blokirane. Odblokiranje uklanja samo ručne blokade i nikada ne otkazuje rezervaciju."
+			"pendingHint": "Zahtevi na čekanju ne drže datume. Blokiranje ne otkazuje zahteve; oni ne mogu biti odobreni dok su njihove noći blokirane. Odblokiranje uklanja samo ručne blokade i nikada ne otkazuje rezervaciju.",
+			"setPrice": "Postavi cenu",
+			"resetPrice": "Vrati standardnu cenu",
+			"priceSetSuccess": "Cena je ažurirana za izabrane noći.",
+			"priceResetSuccess": "Izabrane noći ponovo koriste standardnu cenu."
 		},
 		"MyAccommodationTabCalendarAvailability": {
 			"rules": "Pravila dostupnosti",

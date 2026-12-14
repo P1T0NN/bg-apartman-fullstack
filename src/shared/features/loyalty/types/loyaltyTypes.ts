@@ -17,6 +17,8 @@ export type NightlyPricing = {
 	discountBps: number;
 	loyaltyDiscountBps?: number;
 	weekendPricePerNightMinor?: number | null;
+	/** Host-set base rates keyed by property-local ISO date; they replace regular and weekend rates. */
+	customPrices?: Record<string, number>;
 };
 
 /** Accepted booking terms, never reconstructed from the current member or property. */

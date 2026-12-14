@@ -1,5 +1,5 @@
 // UTILS
-import { DAY_IN_MS, parseIsoDate } from '../../../utils/date.js';
+import { parseIsoDate } from '../../../utils/date.js';
 import { calculateDiscountedPrice } from '../../accommodations/utils/calculateAccommodationPricing.js';
 
 // TYPES
@@ -23,20 +23,34 @@ function discountedNightlyPrice(price: number, pricing: NightlyPricing): number 
 }
 
 /** ISO dates are property-local calendar labels. UTC arithmetic avoids browser timezone and DST shifts. */
-export function getNightlyPricing(pricing: NightlyPricing, date: string) {
+function isWeekendDate(date: string): boolean {
 	const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
-	const weekend = weekday === 5 || weekday === 6;
-	const pricePerNightMinor = weekend
-		? (pricing.weekendPricePerNightMinor ?? pricing.pricePerNightMinor)
-		: pricing.pricePerNightMinor;
+	return weekday === 5 || weekday === 6;
+}
+
+/** A host's custom date price replaces the regular or weekend base rate; discounts still apply. */
+function getCustomPrice(pricing: NightlyPricing, date: string): number | undefined {
+	if (pricing.monthlyRental || !pricing.customPrices) return undefined;
+	return Object.hasOwn(pricing.customPrices, date) ? pricing.customPrices[date] : undefined;
+}
+
+export function getNightlyPricing(pricing: NightlyPricing, date: string) {
+	const customPricePerNightMinor = getCustomPrice(pricing, date);
+	const custom = customPricePerNightMinor !== undefined;
+	const pricePerNightMinor = custom
+		? customPricePerNightMinor
+		: isWeekendDate(date)
+			? (pricing.weekendPricePerNightMinor ?? pricing.pricePerNightMinor)
+			: pricing.pricePerNightMinor;
 	return {
+		custom,
 		pricePerNightMinor,
 		discountBps: pricing.discountBps,
 		effectivePricePerNightMinor: discountedNightlyPrice(pricePerNightMinor, pricing)
 	};
 }
 
-/** Counts full weeks plus at most six remaining nights; checkout is excluded. */
+/** Prices each night, checkout excluded. Custom date prices win over weekend and regular rates. */
 export function calculateStayPricing(
 	pricing: NightlyPricing,
 	checkInDate: string,
@@ -44,19 +58,24 @@ export function calculateStayPricing(
 ) {
 	const start = parseIsoDate(checkInDate);
 	const end = parseIsoDate(checkOutDate);
-	const nights =
-		start && end ? (Date.parse(end.toString()) - Date.parse(start.toString())) / DAY_IN_MS : 0;
-	const validNights = Math.max(0, nights);
+	const hasWeekendRate = pricing.weekendPricePerNightMinor != null;
+	let regularNights = 0;
 	let weekendNights = 0;
-	if (pricing.weekendPricePerNightMinor != null && start) {
-		weekendNights = Math.floor(validNights / 7) * 2;
-		const firstWeekday = new Date(`${start.toString()}T00:00:00Z`).getUTCDay();
-		for (let offset = 0; offset < validNights % 7; offset++) {
-			const weekday = (firstWeekday + offset) % 7;
-			if (weekday === 5 || weekday === 6) weekendNights++;
+	let customNights = 0;
+	let customBaseTotalMinor = 0;
+	let customTotalMinor = 0;
+	if (start && end) {
+		for (let date = start; date.compare(end) < 0; date = date.add({ days: 1 })) {
+			const iso = date.toString();
+			const customPrice = getCustomPrice(pricing, iso);
+			if (customPrice !== undefined) {
+				customNights++;
+				customBaseTotalMinor += customPrice;
+				customTotalMinor += discountedNightlyPrice(customPrice, pricing);
+			} else if (hasWeekendRate && isWeekendDate(iso)) weekendNights++;
+			else regularNights++;
 		}
 	}
-	const regularNights = validNights - weekendNights;
 	const weekendBasePricePerNightMinor = pricing.weekendPricePerNightMinor ?? null;
 	const weekendPricePerNightMinor =
 		weekendBasePricePerNightMinor === null
@@ -72,9 +91,19 @@ export function calculateStayPricing(
 		weekendNights,
 		weekendBasePricePerNightMinor,
 		weekendPricePerNightMinor,
+		customNights,
+		customBaseTotalMinor,
+		customTotalMinor,
 		totalMinor: monthlyRental
 			? monthlyRental.months * monthlyRental.pricePerMonthMinor
 			: regularNights * discountedNightlyPrice(pricing.pricePerNightMinor, pricing) +
-				weekendNights * (weekendPricePerNightMinor ?? 0)
+				weekendNights * (weekendPricePerNightMinor ?? 0) +
+				customTotalMinor
 	};
 }
+
+type CustomStayPricingFields = 'customNights' | 'customBaseTotalMinor' | 'customTotalMinor';
+
+/** Booking snapshots frozen before custom date prices existed omit the custom fields. */
+export type StayPricing = Omit<ReturnType<typeof calculateStayPricing>, CustomStayPricingFields> &
+	Partial<Pick<ReturnType<typeof calculateStayPricing>, CustomStayPricingFields>>;

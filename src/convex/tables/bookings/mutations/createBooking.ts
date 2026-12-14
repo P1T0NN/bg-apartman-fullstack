@@ -20,6 +20,7 @@ import { sendBookingConfirmationEmail } from '../emails/sendBookingConfirmationE
 import { checkBookingAvailability } from '../helpers/checkBookingAvailability.js';
 import { syncHostBookingAggregate } from '../helpers/syncHostBookingAggregate.js';
 import { bookingAdminAggregate } from '../aggregates/bookingAdminAggregate.js';
+import { getAccommodationDatePrices } from '../../accommodationDatePrices/helpers/getAccommodationDatePrices.js';
 import { getBookingBenefitsContext } from '../../loyaltyMemberships/helpers/getBookingBenefitsContext.js';
 import { loyaltyBookingBenefitsValidator } from '../../loyaltyMemberships/validators/loyaltyBenefitsValidators.js';
 import { accommodations, monthlyRentalValidator } from '../../accommodations/schema.js';
@@ -132,8 +133,14 @@ export const createBooking = mutation({
 		const identity = await ctx.auth.getUserIdentity();
 		const ownerId = identity ? getOwnerId(identity) : undefined;
 		const loyalty = await getBookingBenefitsContext(ctx, accommodation, ownerId);
-		const quote = calculateLoyaltyQuote(
+		const customPrices = await getAccommodationDatePrices(
+			ctx,
 			accommodation,
+			parsed.data.checkInDate,
+			parsed.data.checkOutDate
+		);
+		const quote = calculateLoyaltyQuote(
+			{ ...accommodation, customPrices },
 			parsed.data.checkInDate,
 			parsed.data.checkOutDate,
 			loyalty.level,

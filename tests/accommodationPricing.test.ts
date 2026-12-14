@@ -79,6 +79,9 @@ test('weekend rates discount each night in cents and exclude checkout across DST
 		weekendNights: 2,
 		weekendBasePricePerNightMinor: 10025,
 		weekendPricePerNightMinor: 8521,
+		customNights: 0,
+		customBaseTotalMinor: 0,
+		customTotalMinor: 0,
 		totalMinor: 23863
 	});
 	for (const [start, end, total] of [
@@ -113,4 +116,49 @@ test('weekend rates discount each night in cents and exclude checkout across DST
 	expect(accommodationPricingSchema.safeParse({ ...values, weekendPrice: 100.25 }).success).toBe(
 		true
 	);
+});
+
+test('date prices replace weekend and regular rates while discounts still apply per night', () => {
+	// 2026-10-09 and 2026-10-10 are Friday and Saturday.
+	const pricing = {
+		pricePerNightMinor: 8025,
+		discountBps: 1500,
+		weekendPricePerNightMinor: 10025,
+		customPrices: { '2026-10-08': 5000, '2026-10-09': 7000 }
+	};
+	expect(getNightlyPricing(pricing, '2026-10-09')).toEqual({
+		custom: true,
+		pricePerNightMinor: 7000,
+		discountBps: 1500,
+		effectivePricePerNightMinor: 5950
+	});
+	expect(getNightlyPricing(pricing, '2026-10-10')).toMatchObject({
+		custom: false,
+		effectivePricePerNightMinor: 8521
+	});
+	expect(calculateStayPricing(pricing, '2026-10-08', '2026-10-12')).toEqual({
+		regularNights: 1,
+		weekendNights: 1,
+		weekendBasePricePerNightMinor: 10025,
+		weekendPricePerNightMinor: 8521,
+		customNights: 2,
+		customBaseTotalMinor: 12000,
+		customTotalMinor: 4250 + 5950,
+		totalMinor: 6821 + 8521 + 4250 + 5950
+	});
+	// Loyalty stacks on the discounted date price, rounded once per discount.
+	expect(
+		calculateStayPricing({ ...pricing, loyaltyDiscountBps: 1000 }, '2026-10-09', '2026-10-10')
+			.totalMinor
+	).toBe(5355);
+	// Monthly listings ignore date prices entirely.
+	const monthlyRental = {
+		pricePerMonthMinor: 85050,
+		whiteCardProvided: true,
+		contractRequirement: 'optional' as const
+	};
+	expect(
+		calculateStayPricing({ ...pricing, monthlyRental }, '2026-10-08', '2026-11-08')
+	).toMatchObject({ customNights: 0, totalMinor: 85050 });
+	expect(getNightlyPricing({ ...pricing, monthlyRental }, '2026-10-08').custom).toBe(false);
 });

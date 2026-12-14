@@ -1,18 +1,11 @@
 // LIBRARIES
-import { ConvexError, v } from 'convex/values';
-
-// AUTH
-import { getOwnerId } from '../../../betterAuth/helpers/requireIdentity.js';
+import { ConvexError } from 'convex/values';
 
 // HELPERS
 import { getBookingAvailabilityCandidates } from '../../bookings/helpers/getBookingAvailabilityCandidates.js';
-
-// CONFIG
-import { ACCOMMODATION_CONFIG } from '../../../../shared/features/accommodations/config.js';
+import { getOwnedCalendarRange } from './getOwnedCalendarRange.js';
 
 // UTILS
-import { DAY_IN_MS, parseIsoDate } from '../../../../shared/utils/date.js';
-import { getIsoDateInTimeZone } from '../../../../shared/features/timezone/utils/getIsoDateInTimeZone.js';
 import { getZonedTimestamp } from '../../../../shared/features/timezone/utils/getZonedTimestamp.js';
 import { calculateBookingRequestExpiry } from '../../../../shared/features/bookings/utils/calculateBookingRequestExpiry.js';
 
@@ -22,37 +15,13 @@ import type { Id } from '../../../_generated/dataModel.js';
 import type { UserIdentity } from 'convex/server';
 import type { BackendErrorData } from '../../../../shared/types/types.js';
 
-export const blockedDateRangeArgs = {
-	accommodationId: v.id('accommodations'),
-	startDate: v.string(),
-	lastDate: v.string()
-};
-
 /** Inclusive host dates. Authorize, validate, check reservations and write atomically. */
 export async function updateBlockedDates(
 	ctx: MutationCtx & { identity: UserIdentity },
 	args: { accommodationId: Id<'accommodations'>; startDate: string; lastDate: string },
 	blocked: boolean
 ) {
-	const accommodation = await ctx.db.get('accommodations', args.accommodationId);
-	if (!accommodation || accommodation.ownerId !== getOwnerId(ctx.identity))
-		throw new ConvexError<BackendErrorData>({ code: 'FORBIDDEN' });
-	if (accommodation.status === 'deleted')
-		throw new ConvexError<BackendErrorData>({ code: 'ACCOMMODATION_NOT_FOUND' });
-	const start = parseIsoDate(args.startDate);
-	const last = parseIsoDate(args.lastDate);
-	const count =
-		start && last
-			? (Date.parse(last.toString()) - Date.parse(start.toString())) / DAY_IN_MS + 1
-			: 0;
-	const invalid =
-		!start ||
-		!last ||
-		count < 1 ||
-		count > ACCOMMODATION_CONFIG.MAX_BLOCKED_DATES_PER_OPERATION ||
-		args.startDate < getIsoDateInTimeZone(Date.now(), accommodation.timeZone);
-	if (invalid || !start || !last)
-		throw new ConvexError<BackendErrorData>({ code: 'INVALID_BLOCKED_DATE_RANGE' });
+	const { accommodation, start, last } = await getOwnedCalendarRange(ctx, args);
 	const endDate = last.add({ days: 1 }).toString();
 	let pendingRequests = 0;
 	if (blocked) {

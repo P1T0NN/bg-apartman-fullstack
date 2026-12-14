@@ -9,6 +9,10 @@ import { getOwnerId } from '../../../betterAuth/helpers/requireIdentity.js';
 
 // HELPERS
 import { getAccommodationCalendar } from '../helpers/getAccommodationCalendar.js';
+import { getAccommodationDatePrices } from '../../accommodationDatePrices/helpers/getAccommodationDatePrices.js';
+
+// UTILS
+import { getIsoDateInTimeZone } from '../../../../shared/features/timezone/utils/getIsoDateInTimeZone.js';
 
 // VALIDATORS
 import { calendarResult } from '../validators/accommodationBlockedDatesValidators.js';
@@ -25,7 +29,8 @@ export const fetchMyAccommodationCalendar = authenticatedQuery({
 			v.object({
 				pricePerNightMinor: v.number(),
 				discountBps: v.number(),
-				weekendPricePerNightMinor: v.union(v.number(), v.null())
+				weekendPricePerNightMinor: v.union(v.number(), v.null()),
+				customPrices: v.record(v.string(), v.number())
 			})
 		)
 	}),
@@ -38,14 +43,21 @@ export const fetchMyAccommodationCalendar = authenticatedQuery({
 		if (accommodation.status === 'deleted')
 			throw new ConvexError<BackendErrorData>({ code: 'ACCOMMODATION_NOT_FOUND' });
 
+		const today = getIsoDateInTimeZone(Date.now(), accommodation.timeZone);
+		const [calendar, customPrices] = await Promise.all([
+			getAccommodationCalendar(ctx, accommodation),
+			getAccommodationDatePrices(ctx, accommodation, today)
+		]);
+
 		return {
-			...(await getAccommodationCalendar(ctx, accommodation)),
+			...calendar,
 			pricing: accommodation.monthlyRental
 				? undefined
 				: {
 						pricePerNightMinor: accommodation.pricePerNightMinor,
 						discountBps: accommodation.discountBps,
-						weekendPricePerNightMinor: accommodation.weekendPricePerNightMinor ?? null
+						weekendPricePerNightMinor: accommodation.weekendPricePerNightMinor ?? null,
+						customPrices
 					}
 		};
 	}

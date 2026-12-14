@@ -534,7 +534,8 @@ Current app-facing functions are:
   aggregate total when no search), `fetchMyAccommodation` (header summary),
   `fetchMyAccommodationListing` (full owner listing), `createAccommodation`
   (authenticated upload mutation), and `updateAccommodation` (owner-scoped upload mutation with merged section validation);
-- calendar: owner-scoped `blockDates`, `unblockDates` and
+- calendar: owner-scoped `blockDates`, `unblockDates`, `setDatePrices`,
+  `resetDatePrices` and
   `fetchMyAccommodationCalendar`; public `fetchPublicAccommodation` includes
   `availability` (published listings only, date ranges without guest details);
 - bookings: public `createBooking`, `fetchBookingConfirmation` (the booking id
@@ -930,7 +931,27 @@ Current app-facing functions are:
   Host forms accept euros with two decimals. Discounts apply to both rates, rounded
   separately per night in integer cents. Shared `calculateStayPricing` counts local
   ISO calendar dates (checkout excluded), using complete weeks plus remaining nights.
-  Calendar prices use `getNightlyPricing`; no per-date price records or DB reads.
+  Calendar prices use `getNightlyPricing`.
+- Date prices live in `accommodationDatePrices` (one row per property-local ISO
+  night, `pricePerNightMinor` base rate, `by_accommodation_id_date` index; absence
+  means the listing rates apply). A date price replaces both the regular and the
+  weekend rate for that night; property and loyalty discounts still apply per night.
+  `NightlyPricing.customPrices` (ISO date → base minor units) carries them into
+  `getNightlyPricing`/`calculateStayPricing`, which price night by night and count
+  `customNights`, `customBaseTotalMinor` and `customTotalMinor` separately from
+  regular/weekend nights. Monthly listings ignore and reject date prices.
+  `setDatePrices`/`resetDatePrices` reuse `getOwnedCalendarRange` (owner, live
+  listing, 1–30 inclusive dates from property-local today), validate integer
+  cents up to `MAX_NIGHTLY_PRICE_MINOR` that stay at least one cent after the
+  property discount (`INVALID_DATE_PRICE`), and upsert or delete atomically.
+  `fetchMyAccommodationCalendar` returns them in `pricing.customPrices` and
+  `fetchPublicAccommodation` as top-level `customPrices`, both from today with the
+  bounded no-truncation read. `createBooking` reads only the stay's nights and
+  freezes the custom counts in `stayPricing`; those fields are optional on older
+  bookings (`StayPricing` type). Date price edits never change existing bookings.
+  The host Selected dates panel sets or resets the price for the selected range;
+  custom-priced days are marked on the calendar and receipts show a
+  Special-price nights line.
   Search/index filters retain the discounted starting rate and prices are labelled From.
   `createBooking` requires the reviewed `expectedTotalMinor` and rejects stale totals.
   Required `cancellationTerms.stayPricing` freezes regular/weekend night counts,

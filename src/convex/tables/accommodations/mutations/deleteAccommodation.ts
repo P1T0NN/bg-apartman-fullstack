@@ -66,8 +66,16 @@ async function deleteAccommodationReferences(
 	for (const blockedDate of blockedDates)
 		await ctx.db.delete('accommodationBlockedDates', blockedDate._id);
 
+	const datePrices = await ctx.db
+		.query('accommodationDatePrices')
+		.withIndex('by_accommodation_id_date', (q) => q.eq('accommodationId', accommodationId))
+		.take(REFERENCE_CLEANUP_BATCH);
+	for (const datePrice of datePrices) await ctx.db.delete('accommodationDatePrices', datePrice._id);
+
 	const hasMore =
-		favorites.length === REFERENCE_CLEANUP_BATCH || blockedDates.length === REFERENCE_CLEANUP_BATCH;
+		favorites.length === REFERENCE_CLEANUP_BATCH ||
+		blockedDates.length === REFERENCE_CLEANUP_BATCH ||
+		datePrices.length === REFERENCE_CLEANUP_BATCH;
 	if (hasMore) {
 		await ctx.scheduler.runAfter(
 			0,

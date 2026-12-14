@@ -63,6 +63,8 @@ export function getBackendErrorMessage(error: Error): string | undefined {
 			return m['BackendMessages.invalidBooking']();
 		case 'INVALID_BLOCKED_DATE_RANGE':
 			return m['BackendMessages.invalidBlockedDateRange']();
+		case 'INVALID_DATE_PRICE':
+			return m['BackendMessages.invalidDatePrice']();
 		case 'BLOCKED_DATES_BOOKING_CONFLICT':
 			return m['BackendMessages.blockedDatesBookingConflict']();
 		case 'BOOKING_TERMS_UNAVAILABLE':

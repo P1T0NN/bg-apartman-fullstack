@@ -20,6 +20,7 @@ export const backendErrorDataSchema = z.discriminatedUnion('code', [
 	z.object({ code: z.literal('INVALID_BOOKING') }),
 	z.object({ code: z.literal('INVALID_BLOCKED_DATE_RANGE') }),
 	z.object({ code: z.literal('BLOCKED_DATES_BOOKING_CONFLICT') }),
+	z.object({ code: z.literal('INVALID_DATE_PRICE') }),
 	z.object({ code: z.literal('SAME_DAY_RESERVATION_DISABLED') }),
 	z.object({ code: z.literal('BOOKING_START_PASSED') }),
 	z.object({ code: z.literal('BOOKING_TERMS_UNAVAILABLE') }),

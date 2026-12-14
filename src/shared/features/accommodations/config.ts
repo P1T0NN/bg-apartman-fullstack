@@ -5,6 +5,8 @@ export const ACCOMMODATION_CONFIG = {
 	uploadNamespace: 'accommodations/images',
 	mapSearchPageSize: 500,
 	MAX_BLOCKED_DATES_PER_OPERATION: 30,
+	/** Matches the host form's 100,000 EUR nightly price ceiling. */
+	MAX_NIGHTLY_PRICE_MINOR: 10_000_000,
 	searchMaximumRowsRead: 1000,
 	/** Homepage loyalty carousel: rows shown and the bounded candidate scan before visibility filtering. */
 	featuredLimit: 3,

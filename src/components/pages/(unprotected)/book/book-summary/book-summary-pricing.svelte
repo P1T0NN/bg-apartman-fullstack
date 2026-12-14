@@ -30,7 +30,9 @@
 	} = $props();
 
 	const stayPricing = $derived(quote.stayPricing);
-	const nights = $derived(stayPricing.regularNights + stayPricing.weekendNights);
+	const nights = $derived(
+		stayPricing.regularNights + stayPricing.weekendNights + stayPricing.customNights
+	);
 	const monthly = $derived(stayPricing.monthlyRental);
 	const hasPricedStay = $derived(monthly ? monthly.months > 0 : nights > 0);
 	const hasDiscount = $derived(

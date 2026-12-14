@@ -455,6 +455,9 @@ test('requests freeze server-owned terms and confirmation preserves them after l
 			weekendNights: 0,
 			weekendBasePricePerNightMinor: null,
 			weekendPricePerNightMinor: null,
+			customNights: 0,
+			customBaseTotalMinor: 0,
+			customTotalMinor: 0,
 			totalMinor: 24075
 		},
 		currency: 'EUR'
@@ -520,6 +523,9 @@ test('requests freeze server-owned terms and confirmation preserves them after l
 			weekendNights: 0,
 			weekendBasePricePerNightMinor: null,
 			weekendPricePerNightMinor: null,
+			customNights: 0,
+			customBaseTotalMinor: 0,
+			customTotalMinor: 0,
 			totalMinor: 29997
 		},
 		currency: 'EUR'
@@ -1418,6 +1424,9 @@ test('weekend bookings reject stale totals and freeze the discounted mixed-night
 		weekendNights: 2,
 		weekendBasePricePerNightMinor: 10025,
 		weekendPricePerNightMinor: 8521,
+		customNights: 0,
+		customBaseTotalMinor: 0,
+		customTotalMinor: 0,
 		totalMinor: 23863
 	});
 	await t.run((ctx) =>

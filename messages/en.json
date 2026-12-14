@@ -1400,7 +1400,9 @@
 			"weekendNights": "Weekend nights",
 			"total": "Stay total",
 			"savingsIncluded": "You save {amount}",
-			"discountIncluded": "Discount included in the estimate."
+			"discountIncluded": "Discount included in the estimate.",
+			"customNights": "Special-price nights",
+			"customNightsCount": "{count} nights at the host's date price"
 		},
 		"AccommodationBillingStatusBadge": {
 			"active": "Active",
@@ -2141,7 +2143,8 @@
 		"feeCheckoutExpired": "This checkout has expired. Please start a new payment.",
 		"feeCheckoutPending": "This payment attempt is still being checked. Please try again later.",
 		"feeRefundUnavailable": "This payment is no longer eligible for the reviewed refund. Refresh and review it again.",
-		"feeRefundNotSupported": "Refunds are not available for this payment yet."
+		"feeRefundNotSupported": "Refunds are not available for this payment yet.",
+		"invalidDatePrice": "Enter a nightly price between 0.01 and 100,000 EUR that stays above zero after your discount. Monthly listings cannot use date prices."
 	},
 	"AddAccommodationPage": {
 		"title": "Add an accommodation",
@@ -2459,7 +2462,8 @@
 			"blocked": "Blocked",
 			"exampleRange": "26-28 October",
 			"loading": "Loading availability...",
-			"loadError": "Availability could not be loaded. Dates cannot be selected safely. Try another month or reload the page."
+			"loadError": "Availability could not be loaded. Dates cannot be selected safely. Try another month or reload the page.",
+			"customPrice": "Custom price"
 		},
 		"MyAccommodationCalendarDayItem": {
 			"available": "Available",
@@ -2553,7 +2557,7 @@
 			"sampleNote": "Refresh paint before the next arrival.",
 			"noteHint": "Only visible to you.",
 			"nightlyRate": "Nightly rate (EUR)",
-			"rateHint": "Optional rate override for these nights.",
+			"rateHint": "Replaces the regular and weekend price for each selected night. Your listing discount and guest loyalty discounts still apply. Existing bookings keep their price.",
 			"save": "Save dates",
 			"timeZone": "Dates use the accommodation's timezone: {timeZone}.",
 			"nights": "Nights selected: {count}",
@@ -2561,7 +2565,11 @@
 			"blockedSuccess": "Selected nights blocked.",
 			"unblockedSuccess": "Manual blocks removed. Existing reservations are unchanged.",
 			"pendingWarning": "Pending requests affected: {count}. Their nights must be unblocked before confirmation.",
-			"pendingHint": "Pending requests do not hold dates. Blocking does not cancel requests; they cannot be approved while their nights are blocked. Unblocking removes only manual blocks and never cancels a booking."
+			"pendingHint": "Pending requests do not hold dates. Blocking does not cancel requests; they cannot be approved while their nights are blocked. Unblocking removes only manual blocks and never cancels a booking.",
+			"setPrice": "Set price",
+			"resetPrice": "Reset to standard price",
+			"priceSetSuccess": "Price updated for the selected nights.",
+			"priceResetSuccess": "Selected nights use the standard price again."
 		},
 		"MyAccommodationTabCalendarAvailability": {
 			"rules": "Availability rules",

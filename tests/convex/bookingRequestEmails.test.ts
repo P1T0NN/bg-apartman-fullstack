@@ -314,7 +314,12 @@ test('calendar returns real occupancy without guest details and rejects incomple
 	expect(publicResult).not.toHaveProperty('ownerId');
 	expect(await owner.query(hostCalendar, { accommodationId })).toEqual({
 		...expected,
-		pricing: { pricePerNightMinor: 8025, discountBps: 0, weekendPricePerNightMinor: null }
+		pricing: {
+			pricePerNightMinor: 8025,
+			discountBps: 0,
+			weekendPricePerNightMinor: null,
+			customPrices: {}
+		}
 	});
 	await t.run(async (ctx) => {
 		// Duplicate corruption must never be silently truncated into apparently available dates.
@@ -335,7 +340,12 @@ test('checkout availability rejects unpublished listings while the owner calenda
 	expect(await owner.query(hostCalendar, { accommodationId })).toEqual({
 		blockedDates: [],
 		bookings: [],
-		pricing: { pricePerNightMinor: 8025, discountBps: 0, weekendPricePerNightMinor: null }
+		pricing: {
+			pricePerNightMinor: 8025,
+			discountBps: 0,
+			weekendPricePerNightMinor: null,
+			customPrices: {}
+		}
 	});
 });
 
@@ -1176,4 +1186,109 @@ test('expiration batches and continuations process legacy requests once without 
 	expect(await t.mutation(expire, {})).toBe(0);
 	await drain();
 	expect(emails()).toHaveLength(count);
+});
+
+const setDatePrices = api.tables.accommodationDatePrices.mutations.setDatePrices.setDatePrices;
+const resetDatePrices =
+	api.tables.accommodationDatePrices.mutations.resetDatePrices.resetDatePrices;
+
+test('date prices replace nightly rates for new bookings and never reprice existing ones', async () => {
+	const { t, host, accommodationId, args, drain } = await setup();
+	const owner = t.withIdentity({ subject: host._id });
+	await t.run((ctx) =>
+		ctx.db.patch('accommodations', accommodationId, {
+			discountBps: 1000,
+			effectivePricePerNightMinor: 7223
+		})
+	);
+	const range = { accommodationId, startDate: '2026-11-02', lastDate: '2026-11-03' };
+	await owner.mutation(setDatePrices, { ...range, pricePerNightMinor: 12000 });
+	// A second write updates each night in place instead of duplicating it.
+	await owner.mutation(setDatePrices, { ...range, pricePerNightMinor: 15000 });
+	const rows = await t.run((ctx) => ctx.db.query('accommodationDatePrices').collect());
+	expect(rows.map((row) => [row.date, row.pricePerNightMinor])).toEqual([
+		['2026-11-02', 15000],
+		['2026-11-03', 15000]
+	]);
+	const customPrices = { '2026-11-02': 15000, '2026-11-03': 15000 };
+	expect((await owner.query(hostCalendar, { accommodationId })).pricing?.customPrices).toEqual(
+		customPrices
+	);
+	expect((await t.query(publicCalendar, { id: accommodationId }))?.customPrices).toEqual(
+		customPrices
+	);
+
+	// Nights 1-4 November: two regular nights at 7,223 and two date-priced nights at 13,500.
+	const request = withExpectedTotal({ ...args, expectedPricePerNightMinor: 7223 });
+	await expect(
+		t.mutation(create, { ...request, expectedTotalMinor: 4 * 7223 })
+	).rejects.toMatchObject({ data: { code: 'BOOKING_PRICE_CHANGED' } });
+	const id = await t.mutation(create, { ...request, expectedTotalMinor: 41446 });
+	const frozen = (await t.run((ctx) => ctx.db.get('bookings', id)))?.cancellationTerms;
+	expect(frozen?.stayPricing).toEqual({
+		regularNights: 2,
+		weekendNights: 0,
+		weekendBasePricePerNightMinor: null,
+		weekendPricePerNightMinor: null,
+		customNights: 2,
+		customBaseTotalMinor: 30000,
+		customTotalMinor: 27000,
+		totalMinor: 41446
+	});
+
+	await owner.mutation(resetDatePrices, range);
+	await owner.mutation(resetDatePrices, range);
+	expect(await t.run((ctx) => ctx.db.query('accommodationDatePrices').collect())).toEqual([]);
+	expect((await t.run((ctx) => ctx.db.get('bookings', id)))?.cancellationTerms).toEqual(frozen);
+	await drain();
+});
+
+test('date prices enforce ownership, ranges, amounts and nightly listings without writes', async () => {
+	const { t, host, accommodationId } = await setup();
+	const owner = t.withIdentity({ subject: host._id });
+	const stranger = t.withIdentity({ subject: 'stranger' });
+	const range = { accommodationId, startDate: '2026-11-01', lastDate: '2026-11-01' };
+	await expect(
+		stranger.mutation(setDatePrices, { ...range, pricePerNightMinor: 9000 })
+	).rejects.toMatchObject({ data: { code: 'FORBIDDEN' } });
+	await expect(stranger.mutation(resetDatePrices, range)).rejects.toMatchObject({
+		data: { code: 'FORBIDDEN' }
+	});
+	for (const [startDate, lastDate] of [
+		['2026-09-30', '2026-09-30'],
+		['2026-11-01', '2026-12-01']
+	]) {
+		await expect(
+			owner.mutation(setDatePrices, { ...range, startDate, lastDate, pricePerNightMinor: 9000 })
+		).rejects.toMatchObject({ data: { code: 'INVALID_BLOCKED_DATE_RANGE' } });
+	}
+	for (const pricePerNightMinor of [
+		0,
+		-100,
+		90.5,
+		ACCOMMODATION_CONFIG.MAX_NIGHTLY_PRICE_MINOR + 1
+	]) {
+		await expect(
+			owner.mutation(setDatePrices, { ...range, pricePerNightMinor })
+		).rejects.toMatchObject({ data: { code: 'INVALID_DATE_PRICE' } });
+	}
+	// One cent with a 99.99% discount would make the night free.
+	await t.run((ctx) => ctx.db.patch('accommodations', accommodationId, { discountBps: 9999 }));
+	await expect(
+		owner.mutation(setDatePrices, { ...range, pricePerNightMinor: 1 })
+	).rejects.toMatchObject({ data: { code: 'INVALID_DATE_PRICE' } });
+	await t.run((ctx) =>
+		ctx.db.patch('accommodations', accommodationId, {
+			discountBps: 0,
+			monthlyRental: {
+				pricePerMonthMinor: 85050,
+				whiteCardProvided: true,
+				contractRequirement: 'optional'
+			}
+		})
+	);
+	await expect(
+		owner.mutation(setDatePrices, { ...range, pricePerNightMinor: 9000 })
+	).rejects.toMatchObject({ data: { code: 'INVALID_DATE_PRICE' } });
+	expect(await t.run((ctx) => ctx.db.query('accommodationDatePrices').collect())).toEqual([]);
 });

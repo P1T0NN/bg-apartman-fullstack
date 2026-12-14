@@ -14,6 +14,7 @@ import { resolveStoredFileUrls } from '../../../storage/r2.js';
 // HELPERS
 import { getAccommodationReviewSummary } from '../../reviews/helpers/getAccommodationReviewSummary.js';
 import { getAccommodationCalendar } from '../../accommodationBlockedDates/helpers/getAccommodationCalendar.js';
+import { getAccommodationDatePrices } from '../../accommodationDatePrices/helpers/getAccommodationDatePrices.js';
 
 // VALIDATORS
 import { reviewSummary } from '../../reviews/validators/reviewValidators.js';
@@ -21,6 +22,7 @@ import { calendarResult } from '../../accommodationBlockedDates/validators/accom
 
 // UTILS
 import { isAccommodationPublic } from '../helpers/isAccommodationPublic.js';
+import { getIsoDateInTimeZone } from '../../../../shared/features/timezone/utils/getIsoDateInTimeZone.js';
 
 // TYPES
 import type { PublicAccommodation } from '../../../../shared/features/accommodations/types/accommodationTypes.js';
@@ -45,7 +47,8 @@ export const fetchPublicAccommodation = query({
 			.extend({
 				imageUrls: v.array(v.string()),
 				reviews: reviewSummary,
-				availability: calendarResult
+				availability: calendarResult,
+				customPrices: v.record(v.string(), v.number())
 			}),
 		v.null()
 	),
@@ -67,17 +70,20 @@ export const fetchPublicAccommodation = query({
 			...details
 		} = accommodation;
 
-		const [imageUrls, summary, availability] = await Promise.all([
+		const today = getIsoDateInTimeZone(Date.now(), accommodation.timeZone);
+		const [imageUrls, summary, availability, customPrices] = await Promise.all([
 			resolveStoredFileUrls(imageKeys),
 			getAccommodationReviewSummary(ctx, id),
-			getAccommodationCalendar(ctx, accommodation)
+			getAccommodationCalendar(ctx, accommodation),
+			getAccommodationDatePrices(ctx, accommodation, today)
 		]);
 
 		const publicAccommodation: PublicAccommodation = {
 			...details,
 			imageUrls,
 			reviews: summary,
-			availability
+			availability,
+			customPrices
 		};
 
 		return publicAccommodation;
