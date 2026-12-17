@@ -14,7 +14,9 @@
 	aria-label={m['LoyaltyFeature.BookingBenefits.title']()}
 >
 	<h3 class="font-medium">
-		{m['LoyaltyFeature.BookingBenefits.level']({ level: benefits.level })}
+		{benefits.level === 0
+			? m['LoyaltyFeature.BookingBenefits.member']()
+			: m['LoyaltyFeature.BookingBenefits.level']({ level: benefits.level })}
 	</h3>
 	{#if benefits.loyaltyDiscountBps === 0}
 		<p class="text-xs leading-5 text-muted-foreground">

@@ -21,7 +21,7 @@ test('stacking applies loyalty to the property-discounted rate, rather than addi
 
 test('the best offer chooses one discount and keeps the actual loyalty services', () => {
 	const equalDiscounts = calculateLoyaltyQuote(
-		pricing,
+		{ ...pricing, discountBps: 3000 },
 		'2026-10-01',
 		'2026-10-02',
 		1,
@@ -29,11 +29,11 @@ test('the best offer chooses one discount and keeps the actual loyalty services'
 		1,
 		'best'
 	);
-	expect(equalDiscounts.stayPricing.totalMinor).toBe(9000);
+	expect(equalDiscounts.stayPricing.totalMinor).toBe(7000);
 	expect(equalDiscounts.benefits).toMatchObject({
 		propertySavingsMinor: 0,
-		loyaltySavingsMinor: 1000,
-		loyaltyDiscountBps: 1000,
+		loyaltySavingsMinor: 3000,
+		loyaltyDiscountBps: 3000,
 		parking: true
 	});
 	const loyaltyWins = calculateLoyaltyQuote(
@@ -140,9 +140,23 @@ test('breakfast is capped by level and booked guests, and unavailable services a
 	expect(first.benefits).toMatchObject({ breakfast: 'none', spa: false });
 });
 
-test('no level, no property participation, or no confirmed combination mode leaves property pricing intact', () => {
+test('signed-in members get the member discount before earning any level services', () => {
+	const quote = calculateLoyaltyQuote(pricing, '2026-10-01', '2026-10-04', 0, services, 4, 'best');
+	expect(quote.stayPricing.totalMinor).toBe(21000);
+	expect(quote.benefits).toMatchObject({
+		level: 0,
+		loyaltyDiscountBps: 3000,
+		loyaltySavingsMinor: 9000,
+		parking: false,
+		breakfast: 'none',
+		breakfastGuests: 0,
+		spa: false
+	});
+});
+
+test('no property participation (including anonymous guests) or no confirmed combination mode leaves property pricing intact', () => {
 	for (const [level, property, mode] of [
-		[0, services, 'stack'],
+		[0, null, 'stack'],
 		[3, null, 'stack'],
 		[3, services, null]
 	] as const) {
@@ -177,11 +191,11 @@ test('stale-offer checks compare every accepted service and price term without r
 	expect(areLoyaltyBenefitsEqual(undefined, null)).toBe(true);
 });
 
-test('card quotes use the earned tier and better single discount without requiring stay dates', () => {
+test('card quotes use the same member discount at every level without requiring stay dates', () => {
 	for (const [level, expectedPrice, expectedDiscount] of [
-		[0, 9000, 0],
-		[1, 9000, 1000],
-		[2, 8500, 1500],
+		[0, 7000, 3000],
+		[1, 7000, 3000],
+		[2, 7000, 3000],
 		[3, 7000, 3000]
 	] as const) {
 		const quote = calculateLoyaltyQuote(pricing, '', '', level, services, 1, 'best');

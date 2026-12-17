@@ -10,8 +10,12 @@ export async function getBookingBenefitsContext(
 ) {
 	const membership =
 		ownerId && !accommodation.monthlyRental ? await getLoyaltyMembership(ctx, ownerId) : null;
+	// Only signed-in members get the member discount; anonymous bookings keep property pricing.
 	const participates =
-		LOYALTY_CONFIG.BOOKING_ENABLED && accommodation.loyaltyEligible && !accommodation.monthlyRental;
+		ownerId !== undefined &&
+		LOYALTY_CONFIG.BOOKING_ENABLED &&
+		accommodation.loyaltyEligible &&
+		!accommodation.monthlyRental;
 	return {
 		level: membership?.level ?? 0,
 		services: participates

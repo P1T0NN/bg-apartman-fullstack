@@ -3,11 +3,15 @@
 	import { m } from '@/lib/paraglide/messages';
 
 	// COMPONENTS
+	import LoyaltyMemberItem from '@/components/pages/(unprotected)/root/loyalty-section/loyalty-member-item.svelte';
 	import LoyaltyTierItem from '@/components/pages/(unprotected)/root/loyalty-section/loyalty-tier-item.svelte';
 	import Section from '@/components/ui/custom-components/section/section.svelte';
 
 	// DATA
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import {
+		LOYALTY_LEVELS,
+		LOYALTY_MEMBER_DISCOUNT
+	} from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	const uid = $props.id();
 </script>
@@ -19,7 +23,7 @@
 				id={`${uid}-title`}
 				class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl"
 			>
-				{m['LoyaltyProgramPage.LoyaltyProgramLevels.title']()}
+				{m['LoyaltyProgramPage.LoyaltyProgramLevels.title']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 			</h2>
 
 			<p class="text-pretty text-muted-foreground">
@@ -27,11 +31,13 @@
 			</p>
 		</div>
 
+		<!-- The member price comes first; levels only add services on top of it. -->
 		<ul
-			class="grid divide-y divide-border overflow-hidden rounded-3xl border border-border md:grid-cols-3 md:divide-x md:divide-y-0"
+			class="grid gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
 		>
-			{#each LOYALTY_LEVELS as tier, index (tier.level)}
-				<LoyaltyTierItem {tier} featured={index === LOYALTY_LEVELS.length - 1} />
+			<LoyaltyMemberItem />
+			{#each LOYALTY_LEVELS as tier (tier.level)}
+				<LoyaltyTierItem {tier} />
 			{/each}
 		</ul>
 

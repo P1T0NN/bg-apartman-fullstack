@@ -9,7 +9,7 @@ export const loyaltyServicesValidator = v.object({
 });
 export const loyaltyDiscountModeValidator = literals('best', 'stack');
 export const loyaltyBookingBenefitsValidator = v.object({
-	level: literals(1, 2, 3),
+	level: loyaltyLevelValidator,
 	discountMode: loyaltyDiscountModeValidator,
 	propertyDiscountBps: v.number(),
 	loyaltyDiscountBps: v.number(),

@@ -120,7 +120,7 @@ test('two completed eligible bookings unlock rewards for the next booking withou
 	});
 	expect(
 		(await t.run((ctx) => ctx.db.get('bookings', id)))!.cancellationTerms.loyaltyBenefits
-	).toMatchObject({ level: 1, loyaltyDiscountBps: 1000, parking: true });
+	).toMatchObject({ level: 1, loyaltyDiscountBps: 3000, parking: true });
 	for (const pastId of pastIds) {
 		const past = await t.run((ctx) => ctx.db.get('bookings', pastId));
 		expect(past!.cancellationTerms.pricePerNightMinor).toBe(8025);
@@ -302,6 +302,44 @@ test('cash and card receive the same rewards only at enabled properties while ro
 	expect(
 		await member.query(api.tables.loyaltyMemberships.queries.fetchMyBenefits.fetchMyBenefits, {})
 	).toEqual({ level: 3, qualifyingStays: 1, joinedAt: 1000 });
+
+	// Anonymous visitors keep the website price; any signed-in account gets the member discount.
+	expect(
+		await t.query(api.tables.loyaltyMemberships.queries.fetchBookingBenefits.fetchBookingBenefits, {
+			accommodationId
+		})
+	).toEqual({ level: 0, services: null, discountMode: null });
+	const newcomer = t.withIdentity({ subject: 'new-member', tokenIdentifier: 'issuer|new-member' });
+	const newcomerContext = await newcomer.query(
+		api.tables.loyaltyMemberships.queries.fetchBookingBenefits.fetchBookingBenefits,
+		{ accommodationId }
+	);
+	expect(newcomerContext).toEqual({
+		level: 0,
+		services: { parking: false, breakfast: false, spa: false },
+		discountMode: 'stack'
+	});
+	const newcomerQuote = calculateLoyaltyQuote(
+		property,
+		'2999-09-20',
+		'2999-09-23',
+		0,
+		newcomerContext!.services,
+		2,
+		'stack'
+	);
+	const newcomerId = await newcomer.mutation(createBooking, {
+		...request,
+		checkInDate: '2999-09-20',
+		checkOutDate: '2999-09-23',
+		expectedPricePerNightMinor: newcomerQuote.pricing.effectivePricePerNightMinor,
+		expectedTotalMinor: newcomerQuote.stayPricing.totalMinor,
+		expectedLoyaltyBenefits: newcomerQuote.benefits
+	});
+	expect(
+		(await t.run((ctx) => ctx.db.get('bookings', newcomerId)))!.cancellationTerms.loyaltyBenefits
+	).toMatchObject({ level: 0, loyaltyDiscountBps: 3000, parking: false, spa: false });
+
 	LOYALTY_CONFIG.BOOKING_ENABLED = false;
 	const context = await member.query(
 		api.tables.loyaltyMemberships.queries.fetchBookingBenefits.fetchBookingBenefits,

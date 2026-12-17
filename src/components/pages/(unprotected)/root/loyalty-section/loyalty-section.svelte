@@ -5,10 +5,14 @@
 	// COMPONENTS
 	import Section from '@/components/ui/custom-components/section/section.svelte';
 	import LoyaltyFaq from '@/features/loyalty/components/loyalty-faq/loyalty-faq.svelte';
+	import LoyaltyMemberItem from './loyalty-member-item.svelte';
 	import LoyaltyTierItem from './loyalty-tier-item.svelte';
 
 	// DATA
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import {
+		LOYALTY_LEVELS,
+		LOYALTY_MEMBER_DISCOUNT
+	} from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	const uid = $props.id();
 </script>
@@ -24,20 +28,24 @@
 				id={`${uid}-title`}
 				class="text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
 			>
-				{m['HomePage.LoyaltySection.title']()}
+				{m['HomePage.LoyaltySection.title']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 			</h2>
 
 			<p class="text-base text-pretty text-header-foreground/75 sm:text-lg">
-				{m['HomePage.LoyaltySection.description']({ stays: LOYALTY_LEVELS[0].stays })}
+				{m['HomePage.LoyaltySection.description']({
+					discount: LOYALTY_MEMBER_DISCOUNT,
+					stays: LOYALTY_LEVELS[0].stays
+				})}
 			</p>
 		</div>
 
-		<!-- One panel, three steps. The amber final step highlights the top reward. -->
+		<!-- One panel: the amber member price first, then each level's extra perks. -->
 		<ul
-			class="grid divide-y divide-header-foreground/20 overflow-hidden rounded-3xl border border-header-foreground/20 md:grid-cols-3 md:divide-x md:divide-y-0"
+			class="grid gap-px overflow-hidden rounded-3xl border border-header-foreground/20 bg-header-foreground/20 sm:grid-cols-2 lg:grid-cols-4"
 		>
-			{#each LOYALTY_LEVELS as tier, index (tier.level)}
-				<LoyaltyTierItem {tier} featured={index === LOYALTY_LEVELS.length - 1} />
+			<LoyaltyMemberItem />
+			{#each LOYALTY_LEVELS as tier (tier.level)}
+				<LoyaltyTierItem {tier} />
 			{/each}
 		</ul>
 

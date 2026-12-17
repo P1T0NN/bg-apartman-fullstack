@@ -12,14 +12,12 @@
 	import SvelteHead from '@/components/ui/custom-components/svelte-head/svelte-head.svelte';
 
 	// DATA
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
-
-	const maxDiscount = LOYALTY_LEVELS[LOYALTY_LEVELS.length - 1].discount;
+	import { LOYALTY_MEMBER_DISCOUNT } from '@/shared/features/loyalty/data/loyaltyData.js';
 </script>
 
 <SvelteHead
 	title={m['LoyaltyProgramPage.pageTitle']()}
-	description={m['LoyaltyProgramPage.description']({ discount: maxDiscount })}
+	description={m['LoyaltyProgramPage.description']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 />
 
 <LoyaltyProgramHero />

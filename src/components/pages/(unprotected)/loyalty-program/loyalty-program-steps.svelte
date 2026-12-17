@@ -6,12 +6,17 @@
 	import LoyaltyProgramStepsItem from './loyalty-program-steps-item.svelte';
 	import Section from '@/components/ui/custom-components/section/section.svelte';
 
+	// DATA
+	import { LOYALTY_MEMBER_DISCOUNT } from '@/shared/features/loyalty/data/loyaltyData.js';
+
 	const uid = $props.id();
 
 	const steps = [
 		{
 			title: m['LoyaltyProgramPage.LoyaltyProgramSteps.accountTitle'](),
-			description: m['LoyaltyProgramPage.LoyaltyProgramSteps.accountDescription']()
+			description: m['LoyaltyProgramPage.LoyaltyProgramSteps.accountDescription']({
+				discount: LOYALTY_MEMBER_DISCOUNT
+			})
 		},
 		{
 			title: m['LoyaltyProgramPage.LoyaltyProgramSteps.bookTitle'](),

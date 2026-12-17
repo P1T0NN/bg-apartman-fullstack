@@ -8,7 +8,10 @@
 	import StaticImage from '@/components/ui/custom-components/static-image/static-image.svelte';
 
 	// DATA
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import {
+		LOYALTY_LEVELS,
+		LOYALTY_MEMBER_DISCOUNT
+	} from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	const uid = $props.id();
 </script>
@@ -33,7 +36,7 @@
 			id={`${uid}-title`}
 			class="max-w-2xl text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
 		>
-			{m['LoyaltyProgramPage.LoyaltyProgramCta.title']()}
+			{m['LoyaltyProgramPage.LoyaltyProgramCta.title']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 		</h2>
 
 		<p class="max-w-xl text-base text-pretty text-white/80 sm:text-lg">

@@ -60,23 +60,22 @@
 		},
 		"BenefitsSummary": {
 			"title": "Vaše pogodnosti",
-			"startTitle": "Nešto čemu se možete radovati.",
-			"returningTitle": "Vaše ponovne posete su važne.",
-			"startDescription": "Završite 2 boravka koja se računaju da biste otključali nivo 1. Pogodnosti se primenjuju na rezervacije napravljene nakon dostizanja nivoa.",
+			"startDescription": "Završite 2 boravka koja se računaju da biste otključali nivo 1 i besplatan parking. Pogodnosti se primenjuju na rezervacije napravljene nakon dostizanja nivoa.",
 			"recordedStays": "Zabeleženi boravci koji se računaju",
 			"staysDescription": "Ovo je ukupan broj Vaših zabeleženih boravaka koji se računaju u objektima koji učestvuju.",
 			"joined": "Član od {date}",
 			"availability": "Dostupno u objektima koji učestvuju. Uključene usluge zavise od objekta i potvrđuju se u pregledu Vaše rezervacije.",
 			"findStay": "Pronađi smeštaj",
 			"levelRewards": "Nagrade za Vaš nivo",
-			"notMember": "Na putu ka nivou 1",
-			"nextLevel": "Još {stays} do nivoa {level} i {percent}% popusta.",
+			"nextLevel": "Još {stays} do nivoa {level}.",
 			"progress": "Napredak ka nivou {level}",
-			"highestLevel": "Dostignut najviši nivo"
+			"highestLevel": "Dostignut najviši nivo",
+			"member": "Član",
+			"memberDiscount": "članski popust u objektima koji učestvuju"
 		},
 		"BenefitsLevels": {
 			"title": "Istražite nagrade",
-			"description": "Otključajte nivo 1 posle 2 boravka koja se računaju, nivo 2 posle 5 i nivo 3 posle 8. Viši nivoi zamenjuju prethodni popust.",
+			"description": "Vaš članski popust od {discount}% važi od prve rezervacije. Nivoi dodaju usluge posle 2, 5 i 8 boravaka koji se računaju i zadržavaju sve što ste već otključali.",
 			"level": "Nivo",
 			"discount": "Popust",
 			"parking": "Parking",
@@ -90,13 +89,13 @@
 			"notIncluded": "Nije uključeno",
 			"allGuests": "sve goste",
 			"twoGuests": "najviše 2 gosta",
-			"discount": "popust za lojalnost",
 			"parking": "Besplatan parking",
 			"breakfast": "Besplatan doručak za {guests}",
 			"breakfastIncluded": "Besplatno za {guests}",
 			"spa": "Besplatan pristup spa centru",
 			"current": "Vaš nivo",
-			"threshold": "Otključava se posle {stays} završenih boravaka"
+			"threshold": "Otključava se posle {stays} završenih boravaka",
+			"memberDiscount": "{discount}% članskog popusta"
 		},
 		"BenefitsGuide": {
 			"title": "Kako funkcioniše",
@@ -105,7 +104,7 @@
 			"availabilityTitle": "Gde mogu da iskoristim pogodnosti?",
 			"availabilityDescription": "Uključene nagrade zavise od usluga i učešća svakog objekta. Parking, doručak i pristup spa centru nude se samo tamo gde su dostupni.",
 			"discountsTitle": "Kako funkcionišu nivoi?",
-			"discountsDescription": "Otključajte 10% posle 2 boravka koja se računaju, 15% posle 5 i 30% posle 8. Pogodnosti važe za nove rezervacije nakon dostizanja nivoa. Primenjujemo bolji popust — popust objekta ili popust za lojalnost; procenti se nikada ne sabiraju.",
+			"discountsDescription": "Svaki prijavljeni član plaća {discount}% manje od cene na sajtu u objektima koji učestvuju, već od prve rezervacije. Nivoi dodaju besplatan parking posle 2 boravka koja se računaju, doručak posle 5 i pristup spa centru posle 8. Primenjujemo bolji popust – popust objekta ili članski popust; procenti se nikada ne sabiraju.",
 			"progressTitle": "Gde mogu da vidim svoj napredak?",
 			"progressDescription": "Vaš ukupan broj zabeleženih boravaka koji se računaju prikazan je iznad. Svoje boravke možete pogledati u odeljku Moje rezervacije."
 		}
@@ -115,7 +114,7 @@
 			"title": "Uključene pogodnosti lojalnosti",
 			"level": "Pogodnosti lojalnosti · Nivo {level}",
 			"propertyDiscount": "Popust objekta ({percent}%)",
-			"loyaltyDiscount": "Popust lojalnosti ({percent}%)",
+			"loyaltyDiscount": "Članski popust ({percent}%)",
 			"propertyOffer": "Popust objekta Vam daje bolju cenu. Uključene usluge lojalnosti ostaju nepromenjene.",
 			"parking": "Besplatan parking",
 			"breakfastTwo": "Besplatan doručak za do 2 osobe",
@@ -123,11 +122,12 @@
 			"spa": "Besplatan pristup spa centru",
 			"breakfastCoverage": "Doručak uključen za",
 			"guest": "rezervisanog gosta",
-			"guests": "rezervisanih gostiju"
+			"guests": "rezervisanih gostiju",
+			"member": "Članske pogodnosti"
 		},
 		"PropertyBenefits": {
 			"title": "Vaše pogodnosti u ovom objektu",
-			"discount": "{percent}% popusta lojalnosti",
+			"discount": "{percent}% članskog popusta",
 			"payment": "Dostupno uz plaćanje gotovinom ili karticom. Pregled pre plaćanja potvrđuje konačnu cenu i uključene usluge."
 		}
 	},
@@ -135,24 +135,24 @@
 		"title": "Apartmani i smeštaj u Srbiji",
 		"description": "Pronađite apartmane, kuće za odmor i sobe širom Srbije i Balkana, stvarne recenzije gostiju i jasne uslove otkazivanja.",
 		"LoyaltySection": {
-			"title": "Vaši boravci otključavaju više.",
-			"description": "Nagrade počinju nakon {stays} završena boravka koja se računaju.",
+			"title": "Registracija je besplatna. Plaćajte {discount}% manje.",
+			"description": "Članovi plaćaju {discount}% manje od cene na sajtu već od prve rezervacije. Dodatne pogodnosti otključavaju se nakon {stays} završena boravka koja se računaju.",
 			"faqTitle": "Dobro je znati",
 			"accountQuestion": "Ko može da stekne pogodnosti lojalnosti?",
-			"account": "Pogodnosti lojalnosti važe samo za goste prijavljene na BGApartman nalog. Prijavite se ili napravite nalog pre rezervacije i preuzmite rezervacije napravljene kao gost da biste ostvarili kredite za boravke i otključali nove nivoe.",
+			"account": "Napravite besplatan BGApartman nalog i prijavite se pre rezervacije: odmah plaćate {discount}% manje od cene na sajtu u objektima koji učestvuju. Preuzmite rezervacije napravljene kao gost da biste ostvarili kredite za boravke i dodatne pogodnosti.",
 			"availabilityQuestion": "Gde važe pogodnosti?",
 			"availability": "Pogodnosti su dostupne u objektima koji učestvuju u programu. Parking, doručak i pristup spa centru uključeni su samo kada ih objekat nudi.",
 			"qualifyingQuestion": "Kako stičem kredite za boravke?",
 			"qualifying": "Svaka završena rezervacija koja se računa donosi jedan kredit za boravak. Povežite rezervacije napravljene kao gost sa svojim nalogom da biste dobili kredit; otkazane rezervacije se ne računaju.",
 			"futureBookingsQuestion": "Da li moje pogodnosti ističu?",
-			"futureBookings": "Otključane pogodnosti važe za buduće rezervacije. Vaš nivo nikada ne ističe.",
+			"futureBookings": "Članska cena važi za sve buduće rezervacije u objektima koji učestvuju. Otključani nivoi nikada ne ističu.",
 			"discountsQuestion": "Mogu li da kombinujem popuste?",
-			"discounts": "Primenjujemo bolji popust – popust objekta ili popust lojalnosti. Popusti se nikada ne sabiraju."
+			"discounts": "Primenjujemo bolji popust – popust objekta ili Vaš članski popust od {discount}%. Popusti se nikada ne sabiraju, a pogodnosti nivoa uvek zadržavate."
 		},
 		"LoyaltyTierItem": {
 			"level": "Nivo {level}",
 			"threshold": "Nakon {stays} završenih boravaka koji se računaju",
-			"discount": "popust lojalnosti"
+			"plus": "Vaša članska cena (−{discount}%), plus:"
 		},
 		"FeaturedAccommodationsSection": {
 			"title": "Izdvojeni smeštaji iz programa lojalnosti",
@@ -183,6 +183,13 @@
 			"verifiedReviews": "Recenzije sa stvarnih boravaka",
 			"noAccount": "Nalog nije potreban za rezervaciju",
 			"cancellation": "Jasni uslovi otkazivanja"
+		},
+		"LoyaltyMemberItem": {
+			"title": "Član",
+			"threshold": "Odmah po registraciji",
+			"discount": "manje od cene na sajtu",
+			"free": "Besplatna registracija",
+			"firstBooking": "Važi od prve rezervacije"
 		}
 	},
 	"ContactPage": {
@@ -2001,9 +2008,9 @@
 			"uploadProgress": "Napredak otpremanja datoteke"
 		},
 		"HeaderAnnouncement": {
-			"title": "Vaši boravci otključavaju više.",
-			"description": "Otkrijte uštede do {discount}% po osnovu lojalnosti u objektima koji učestvuju.",
-			"mobileDescription": "Do {discount}% na odabrane smeštaje.",
+			"title": "Registracija je besplatna.",
+			"description": "Članovi plaćaju {discount}% manje od cene na sajtu u objektima koji učestvuju.",
+			"mobileDescription": "{discount}% popusta za članove.",
 			"benefits": "Pogledajte pogodnosti"
 		},
 		"Header": {
@@ -3056,33 +3063,37 @@
 	},
 	"LoyaltyProgramPage": {
 		"pageTitle": "Program lojalnosti",
-		"description": "Rezervišite direktno preko BGApartmana i otključajte do {discount}% popusta, uz besplatan parking, doručak i pristup spa centru, u objektima koji učestvuju.",
+		"description": "Registracija na BGApartman je besplatna. Članovi plaćaju {discount}% manje od cene na sajtu u objektima koji učestvuju i otključavaju besplatan parking, doručak i pristup spa centru što više borave.",
 		"LoyaltyProgramHero": {
-			"title": "Što više boravite, to manje plaćate.",
-			"description": "Rezervišite direktno preko BGApartmana i otključajte do {discount}% popusta, uz besplatan parking, doručak i pristup spa centru, u objektima koji učestvuju. Vaš nivo nikada ne ističe."
+			"title": "Registracija je besplatna – kao član odmah plaćate {discount}% manje od cene na sajtu.",
+			"description": "Članska cena važi u objektima koji učestvuju već od prve rezervacije. Što više boravite, dobijate i besplatan parking, doručak i pristup spa centru. Vaš nivo nikada ne ističe.",
+			"eyebrow": "BGApartman program lojalnosti",
+			"memberValue": "−{discount}%",
+			"memberLabel": "Od prve rezervacije kao član",
+			"perk": "+ {perk}"
 		},
 		"LoyaltyProgramActions": {
-			"createAccount": "Napravite nalog",
+			"createAccount": "Registrujte se",
 			"logIn": "Prijavite se"
 		},
 		"LoyaltyProgramLevels": {
-			"title": "Svi nivoi, jedan pored drugog",
-			"description": "Viši nivo zamenjuje prethodni popust i zadržava sve usluge koje ste već otključali."
+			"title": "Dodatne pogodnosti uz Vaših {discount}%",
+			"description": "Članski popust počinje od prve rezervacije i nikada se ne gubi. Svaki nivo dodaje usluge posle 2, 5 i 8 završenih boravaka."
 		},
 		"LoyaltyProgramSteps": {
 			"title": "Kako funkcioniše",
-			"accountTitle": "Napravite nalog",
-			"accountDescription": "Prijavite se pre rezervacije da bi Vam se boravci računali. Rezervisali ste kao gost? Povežite tu rezervaciju sa svojim nalogom.",
+			"accountTitle": "Napravite besplatan nalog",
+			"accountDescription": "Čim se prijavite, plaćate {discount}% manje od cene na sajtu. Rezervisali ste kao gost? Povežite tu rezervaciju sa svojim nalogom.",
 			"bookTitle": "Rezervišite objekat koji učestvuje",
-			"bookDescription": "Potražite oznaku programa lojalnosti. Računaju se i plaćanje gotovinom i plaćanje karticom.",
+			"bookDescription": "Potražite oznaku programa lojalnosti. Članska cena je prikazana pre rezervacije, a računaju se i plaćanje gotovinom i karticom.",
 			"stayTitle": "Završite boravak",
 			"stayDescription": "Svaka završena rezervacija automatski donosi jedan kredit za boravak, uključujući i ponovne posete.",
-			"saveTitle": "Uštedite na sledećoj rezervaciji",
-			"saveDescription": "Pogodnosti važe za rezervacije koje napravite nakon dostizanja nivoa."
+			"saveTitle": "Otključajte dodatne pogodnosti",
+			"saveDescription": "Posle 2, 5 i 8 završenih boravaka Vašim budućim rezervacijama dodaju se besplatan parking, doručak i pristup spa centru."
 		},
 		"LoyaltyProgramCta": {
-			"title": "Vaš prvi boravak pokreće brojanje.",
-			"description": "Dostignite nivo 1 posle {stays} završena boravka u objektima koji učestvuju."
+			"title": "Registrujte se besplatno i platite {discount}% manje već danas.",
+			"description": "Članska cena važi od prve rezervacije. Dostignite nivo 1 posle {stays} završena boravka i dobijte besplatan parking."
 		}
 	},
 	"DonatePage": {

@@ -15,8 +15,11 @@ and [`InfiniteScrollingSystemDesign.md`](./InfiniteScrollingSystemDesign.md).
   (`HeaderAnnouncement`), with copy under `Components.HeaderAnnouncement`.
   It excludes account-access, booking checkout and confirmation pages; protected
   and admin layouts do not inherit it. Public loyalty copy reads shared
-  `LOYALTY_LEVELS`, explains qualifying stays and property-specific availability,
-  and is shown only while `LOYALTY_CONFIG.BOOKING_ENABLED` is true.
+  `LOYALTY_MEMBER_DISCOUNT` and `LOYALTY_LEVELS`: it leads with free sign-up and
+  the member price, then presents levels as extra services (member card first,
+  via `root/loyalty-section/loyalty-member-item.svelte`). It explains qualifying
+  stays and property-specific availability, and is shown only while
+  `LOYALTY_CONFIG.BOOKING_ENABLED` is true.
 - `/loyalty-program` is the shareable public loyalty landing page (404 while
   `LOYALTY_CONFIG.BOOKING_ENABLED` is false), with no announcement bar. Its components live under
   `components/pages/(unprotected)/loyalty-program`; the FAQ is shared with the
@@ -49,6 +52,13 @@ and [`InfiniteScrollingSystemDesign.md`](./InfiniteScrollingSystemDesign.md).
 - `/guest/benefits` reads the authenticated guest's lifetime progress via
   `fetchMyBenefits`. It shows real levels, next-milestone progress and thresholds
   at 2, 5 and 8 completed qualifying stays. Booking history stays in My bookings.
+- Every signed-in account is a member: `LOYALTY_MEMBER_DISCOUNT` (30%) applies
+  from the first booking at participating, non-monthly properties, including
+  level 0. Levels add only services (parking at 1, breakfast for up to two at 2,
+  all-guest breakfast and spa at 3) and never change the percentage.
+  `getBookingBenefitsContext` returns null services for anonymous callers, so
+  anonymous quotes and bookings keep the property price. Frozen benefits may
+  carry `level: 0`; receipts and emails label them as member benefits.
 - `shared/features/loyalty` owns thresholds, rewards and integer-cent pricing.
   `getLoyaltyLevel` maps lifetime counts to levels. `LOYALTY_CONFIG` enables live
   rewards with the approved `best` mode: apply one discount, preserving available

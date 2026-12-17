@@ -2,6 +2,9 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 
+	// DATA
+	import { LOYALTY_MEMBER_DISCOUNT } from '@/shared/features/loyalty/data/loyaltyData.js';
+
 	const items = $derived([
 		{
 			id: 'qualify',
@@ -18,7 +21,9 @@
 		{
 			id: 'discounts',
 			title: m['BenefitsPage.BenefitsGuide.discountsTitle'](),
-			description: m['BenefitsPage.BenefitsGuide.discountsDescription'](),
+			description: m['BenefitsPage.BenefitsGuide.discountsDescription']({
+				discount: LOYALTY_MEMBER_DISCOUNT
+			}),
 			open: false
 		},
 		{

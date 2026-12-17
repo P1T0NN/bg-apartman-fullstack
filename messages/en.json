@@ -60,23 +60,22 @@
 		},
 		"BenefitsSummary": {
 			"title": "Your benefits",
-			"startTitle": "Something to look forward to.",
-			"returningTitle": "Your return visits matter.",
-			"startDescription": "Complete 2 qualifying stays to unlock Level 1. Your benefits apply to bookings made after reaching a level.",
+			"startDescription": "Complete 2 qualifying stays to unlock Level 1 and add free parking. Perks apply to bookings made after reaching a level.",
 			"recordedStays": "Qualifying stays recorded",
 			"staysDescription": "This is your recorded qualifying-stay total at participating properties.",
 			"joined": "Member since {date}",
 			"availability": "Available at participating properties. Included services depend on the property and are confirmed in your booking summary.",
 			"findStay": "Find a stay",
 			"levelRewards": "Your level rewards",
-			"notMember": "Working toward Level 1",
-			"nextLevel": "Complete {stays} more to unlock Level {level} and {percent}% off.",
+			"nextLevel": "Complete {stays} more to unlock Level {level}.",
 			"progress": "Progress toward Level {level}",
-			"highestLevel": "Highest level reached"
+			"highestLevel": "Highest level reached",
+			"member": "Member",
+			"memberDiscount": "member discount at participating properties"
 		},
 		"BenefitsLevels": {
 			"title": "Explore the rewards",
-			"description": "Unlock Level 1 after 2 qualifying stays, Level 2 after 5, and Level 3 after 8. Higher levels replace the previous discount.",
+			"description": "Your {discount}% member discount applies from your first booking. Levels add services after 2, 5 and 8 qualifying stays and keep everything you have already unlocked.",
 			"level": "Level",
 			"discount": "Discount",
 			"parking": "Parking",
@@ -90,13 +89,13 @@
 			"notIncluded": "Not included",
 			"allGuests": "all guests",
 			"twoGuests": "up to 2 guests",
-			"discount": "loyalty discount",
 			"parking": "Free parking",
 			"breakfast": "Free breakfast for {guests}",
 			"breakfastIncluded": "Free for {guests}",
 			"spa": "Free spa access",
 			"current": "Your level",
-			"threshold": "Unlocks after {stays} completed stays"
+			"threshold": "Unlocks after {stays} completed stays",
+			"memberDiscount": "{discount}% member discount"
 		},
 		"BenefitsGuide": {
 			"title": "How it works",
@@ -105,7 +104,7 @@
 			"availabilityTitle": "Where can I use my benefits?",
 			"availabilityDescription": "Included rewards will depend on each property's services and participation. Parking, breakfast and spa access will only be offered where available.",
 			"discountsTitle": "How do the levels work?",
-			"discountsDescription": "Unlock 10% after 2 qualifying stays, 15% after 5, and 30% after 8. Benefits apply to new bookings after reaching a level. We apply the better single property or loyalty discount; percentages are never added.",
+			"discountsDescription": "Every signed-in member pays {discount}% less than the website price at participating properties, from the first booking. Levels add free parking after 2 qualifying stays, breakfast after 5, and spa access after 8. We apply the better of the property or member discount; percentages are never added.",
 			"progressTitle": "Where can I see my progress?",
 			"progressDescription": "Your recorded qualifying-stay total appears above. You can view your stays in My bookings."
 		}
@@ -115,7 +114,7 @@
 			"title": "Included loyalty benefits",
 			"level": "Loyalty benefits · Level {level}",
 			"propertyDiscount": "Property discount ({percent}%)",
-			"loyaltyDiscount": "Loyalty discount ({percent}%)",
+			"loyaltyDiscount": "Member discount ({percent}%)",
 			"propertyOffer": "The property discount gives you the better price. Your included loyalty services are unchanged.",
 			"parking": "Free parking",
 			"breakfastTwo": "Free breakfast for up to 2 people",
@@ -123,11 +122,12 @@
 			"spa": "Free spa access",
 			"breakfastCoverage": "Breakfast included for",
 			"guest": "booked guest",
-			"guests": "booked guests"
+			"guests": "booked guests",
+			"member": "Member benefits"
 		},
 		"PropertyBenefits": {
 			"title": "Your benefits at this property",
-			"discount": "{percent}% loyalty discount",
+			"discount": "{percent}% member discount",
 			"payment": "Available with cash or card payment. Your checkout summary confirms the final price and included services."
 		}
 	},
@@ -135,24 +135,24 @@
 		"title": "Apartments and stays in Serbia",
 		"description": "Find apartments, holiday homes and rooms across Serbia and the Balkans, real guest reviews and clear cancellation terms.",
 		"LoyaltySection": {
-			"title": "Your stays unlock more.",
-			"description": "Rewards start after {stays} completed qualifying stays.",
+			"title": "Join free. Pay {discount}% less.",
+			"description": "Members pay {discount}% less than the website price from their first booking. Extra perks unlock after {stays} completed qualifying stays.",
 			"faqTitle": "Good to know",
 			"accountQuestion": "Who can earn loyalty benefits?",
-			"account": "Loyalty benefits apply only to guests signed in with a BGApartman account. Sign in or create an account before booking, and claim any guest bookings, to earn stay credits and unlock levels.",
+			"account": "Create a free BGApartman account and sign in before booking: you pay {discount}% less than the website price at participating properties right away. Claim any guest bookings to earn stay credits toward extra perks.",
 			"availabilityQuestion": "Where do the benefits apply?",
 			"availability": "Benefits are available at participating properties. Parking, breakfast and spa access are included only when the property offers them.",
 			"qualifyingQuestion": "How do I earn stay credits?",
 			"qualifying": "Each completed qualifying booking earns one stay credit. Link guest bookings to your account to receive credit; cancelled bookings do not count.",
 			"futureBookingsQuestion": "Do my benefits expire?",
-			"futureBookings": "Unlocked benefits apply to future bookings. Your level never expires.",
+			"futureBookings": "Your member price applies to every future booking at participating properties. Levels you unlock never expire.",
 			"discountsQuestion": "Can I combine discounts?",
-			"discounts": "We apply the better property or loyalty discount. Discounts are never stacked."
+			"discounts": "We apply the better of the property discount or your {discount}% member discount. Discounts are never stacked, and your level perks are always kept."
 		},
 		"LoyaltyTierItem": {
 			"level": "Level {level}",
 			"threshold": "After {stays} completed qualifying stays",
-			"discount": "loyalty discount"
+			"plus": "Your {discount}% member price, plus:"
 		},
 		"FeaturedAccommodationsSection": {
 			"title": "Featured loyalty stays",
@@ -183,6 +183,13 @@
 			"verifiedReviews": "Reviews from real stays",
 			"noAccount": "No account needed to book",
 			"cancellation": "Clear cancellation terms"
+		},
+		"LoyaltyMemberItem": {
+			"title": "Member",
+			"threshold": "As soon as you register",
+			"discount": "less than the website price",
+			"free": "Free to join",
+			"firstBooking": "Applies from your first booking"
 		}
 	},
 	"ContactPage": {
@@ -2001,9 +2008,9 @@
 			"uploadProgress": "File upload progress"
 		},
 		"HeaderAnnouncement": {
-			"title": "Your stays unlock more.",
-			"description": "Discover loyalty savings of up to {discount}% at participating properties.",
-			"mobileDescription": "Up to {discount}% on select stays.",
+			"title": "Joining is free.",
+			"description": "Members pay {discount}% less than the website price at participating properties.",
+			"mobileDescription": "{discount}% off for members.",
 			"benefits": "See the benefits"
 		},
 		"Header": {
@@ -3056,33 +3063,37 @@
 	},
 	"LoyaltyProgramPage": {
 		"pageTitle": "Loyalty program",
-		"description": "Book directly with BGApartman and unlock up to {discount}% off, plus free parking, breakfast and spa access, at participating properties.",
+		"description": "Joining BGApartman is free. Members pay {discount}% less than the website price at participating properties and unlock free parking, breakfast and spa access as they stay more.",
 		"LoyaltyProgramHero": {
-			"title": "The more you stay, the less you pay.",
-			"description": "Book directly with BGApartman and unlock up to {discount}% off, plus free parking, breakfast and spa access, at participating properties. Your level never expires."
+			"title": "Joining is free – as a member you pay {discount}% less than the website price, right away.",
+			"description": "Your member price applies at participating properties from your very first booking. Stay more to add free parking, breakfast and spa access on top. Your level never expires.",
+			"eyebrow": "BGApartman loyalty program",
+			"memberValue": "−{discount}%",
+			"memberLabel": "From your first booking as a member",
+			"perk": "+ {perk}"
 		},
 		"LoyaltyProgramActions": {
 			"createAccount": "Create an account",
 			"logIn": "Log in"
 		},
 		"LoyaltyProgramLevels": {
-			"title": "Every level, side by side",
-			"description": "A higher level replaces your previous discount and keeps every service you have already unlocked."
+			"title": "Extra perks on top of your {discount}%",
+			"description": "Your member discount starts with your first booking and never goes away. Each level adds services after 2, 5 and 8 completed stays."
 		},
 		"LoyaltyProgramSteps": {
 			"title": "How it works",
-			"accountTitle": "Create your account",
-			"accountDescription": "Sign in before you book so your stays count. Booked as a guest? Link that booking to your account.",
+			"accountTitle": "Create your free account",
+			"accountDescription": "You pay {discount}% less than the website price as soon as you are signed in. Booked as a guest? Link that booking to your account.",
 			"bookTitle": "Book a participating stay",
-			"bookDescription": "Look for the Loyalty rewards label. Cash and card payments both count.",
+			"bookDescription": "Look for the Loyalty rewards label. Your member price is shown before you book, and cash and card payments both count.",
 			"stayTitle": "Finish your stay",
 			"stayDescription": "Each completed booking adds one stay credit automatically, including repeat visits.",
-			"saveTitle": "Save on your next booking",
-			"saveDescription": "Your benefits apply to bookings you make after reaching a level."
+			"saveTitle": "Unlock extra perks",
+			"saveDescription": "After 2, 5 and 8 completed stays, free parking, breakfast and spa access are added to your future bookings."
 		},
 		"LoyaltyProgramCta": {
-			"title": "Your first stay starts the count.",
-			"description": "Reach Level 1 after {stays} completed stays at participating properties."
+			"title": "Join free and pay {discount}% less today.",
+			"description": "Your member price starts with your first booking. Reach Level 1 after {stays} completed stays for free parking."
 		}
 	},
 	"DonatePage": {

@@ -23,7 +23,7 @@ export type NightlyPricing = {
 
 /** Accepted booking terms, never reconstructed from the current member or property. */
 export type LoyaltyBookingBenefits = {
-	level: 1 | 2 | 3;
+	level: LoyaltyLevel;
 	discountMode: LoyaltyDiscountMode;
 	propertyDiscountBps: number;
 	loyaltyDiscountBps: number;

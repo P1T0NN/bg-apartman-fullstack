@@ -2,10 +2,13 @@
 	// LIBRARIES
 	import { m } from '@/lib/paraglide/messages';
 
+	// DATA
+	import { LOYALTY_MEMBER_DISCOUNT } from '@/shared/features/loyalty/data/loyaltyData.js';
+
 	const faqs = [
 		{
 			question: m['HomePage.LoyaltySection.accountQuestion'](),
-			answer: m['HomePage.LoyaltySection.account']()
+			answer: m['HomePage.LoyaltySection.account']({ discount: LOYALTY_MEMBER_DISCOUNT })
 		},
 		{
 			question: m['HomePage.LoyaltySection.availabilityQuestion'](),
@@ -21,7 +24,7 @@
 		},
 		{
 			question: m['HomePage.LoyaltySection.discountsQuestion'](),
-			answer: m['HomePage.LoyaltySection.discounts']()
+			answer: m['HomePage.LoyaltySection.discounts']({ discount: LOYALTY_MEMBER_DISCOUNT })
 		}
 	];
 </script>

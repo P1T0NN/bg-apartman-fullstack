@@ -9,10 +9,32 @@
 	import StaticImage from '@/components/ui/custom-components/static-image/static-image.svelte';
 
 	// DATA
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import {
+		LOYALTY_LEVELS,
+		LOYALTY_MEMBER_DISCOUNT
+	} from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	const uid = $props.id();
-	const maxDiscount = LOYALTY_LEVELS[LOYALTY_LEVELS.length - 1].discount;
+
+	// The member price leads; each level then names the service it adds.
+	const items = [
+		{
+			value: m['LoyaltyProgramPage.LoyaltyProgramHero.memberValue']({
+				discount: LOYALTY_MEMBER_DISCOUNT
+			}),
+			label: m['LoyaltyProgramPage.LoyaltyProgramHero.memberLabel']()
+		},
+		...LOYALTY_LEVELS.map((tier) => ({
+			value: m['LoyaltyProgramPage.LoyaltyProgramHero.perk']({
+				perk: tier.spa
+					? m['BenefitsPage.BenefitsLevels.spa']()
+					: tier.breakfast !== 'none'
+						? m['BenefitsPage.BenefitsLevels.breakfast']()
+						: m['BenefitsPage.BenefitsLevels.parking']()
+			}),
+			label: m['HomePage.LoyaltyTierItem.threshold']({ stays: tier.stays })
+		}))
+	];
 </script>
 
 <section
@@ -38,23 +60,27 @@
 	<Section as="div" size="none">
 		<div class="flex min-h-[calc(100svh-4rem)] max-w-3xl flex-col justify-center gap-10 py-16">
 			<div class="flex flex-col gap-6">
+				<p class="text-sm font-semibold tracking-wide text-primary uppercase">
+					{m['LoyaltyProgramPage.LoyaltyProgramHero.eyebrow']()}
+				</p>
+
 				<h1
 					id={`${uid}-title`}
-					class="text-5xl leading-[1.02] font-semibold tracking-tight text-balance sm:text-6xl lg:text-7xl"
+					class="text-4xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl"
 				>
-					{m['LoyaltyProgramPage.LoyaltyProgramHero.title']()}
+					{m['LoyaltyProgramPage.LoyaltyProgramHero.title']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 				</h1>
 
 				<p class="max-w-xl text-base text-pretty text-white/80 sm:text-lg">
-					{m['LoyaltyProgramPage.LoyaltyProgramHero.description']({ discount: maxDiscount })}
+					{m['LoyaltyProgramPage.LoyaltyProgramHero.description']()}
 				</p>
 
 				<LoyaltyProgramActions />
 			</div>
 
-			<ul class="grid gap-5 border-t border-white/25 pt-6 sm:grid-cols-3">
-				{#each LOYALTY_LEVELS as tier (tier.level)}
-					<LoyaltyProgramHeroItem {tier} />
+			<ul class="grid gap-5 border-t border-white/25 pt-6 sm:grid-cols-4">
+				{#each items as item (item.value)}
+					<LoyaltyProgramHeroItem {...item} />
 				{/each}
 			</ul>
 		</div>

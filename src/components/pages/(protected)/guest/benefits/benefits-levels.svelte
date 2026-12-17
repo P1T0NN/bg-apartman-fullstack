@@ -6,7 +6,10 @@
 	import BenefitsLevelItem from './benefits-level-item.svelte';
 
 	// CONFIG
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import {
+		LOYALTY_LEVELS,
+		LOYALTY_MEMBER_DISCOUNT
+	} from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	let { currentLevel = 0 }: { currentLevel?: number } = $props();
 </script>
@@ -17,7 +20,7 @@
 			{m['BenefitsPage.BenefitsLevels.title']()}
 		</h2>
 		<p class="max-w-xl text-base leading-7 text-muted-foreground">
-			{m['BenefitsPage.BenefitsLevels.description']()}
+			{m['BenefitsPage.BenefitsLevels.description']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 		</p>
 	</div>
 

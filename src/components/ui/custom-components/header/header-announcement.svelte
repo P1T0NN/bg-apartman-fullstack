@@ -7,10 +7,8 @@
 	import Section from '@/components/ui/custom-components/section/section.svelte';
 
 	// DATA
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import { LOYALTY_MEMBER_DISCOUNT } from '@/shared/features/loyalty/data/loyaltyData.js';
 	import { UNPROTECTED_PAGE_ENDPOINTS } from '@/shared/constants/pageEndpoints.js';
-
-	const maxDiscount = Math.max(...LOYALTY_LEVELS.map((tier) => tier.discount));
 </script>
 
 <aside
@@ -24,11 +22,13 @@
 			</strong>
 
 			<span class="sm:hidden">
-				{m['Components.HeaderAnnouncement.mobileDescription']({ discount: maxDiscount })}
+				{m['Components.HeaderAnnouncement.mobileDescription']({
+					discount: LOYALTY_MEMBER_DISCOUNT
+				})}
 			</span>
 
 			<span class="hidden sm:inline md:ml-2">
-				{m['Components.HeaderAnnouncement.description']({ discount: maxDiscount })}
+				{m['Components.HeaderAnnouncement.description']({ discount: LOYALTY_MEMBER_DISCOUNT })}
 			</span>
 		</p>
 

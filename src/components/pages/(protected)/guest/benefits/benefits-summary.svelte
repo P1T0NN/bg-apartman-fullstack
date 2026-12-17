@@ -14,7 +14,10 @@
 
 	// CONFIG
 	import { UNPROTECTED_PAGE_ENDPOINTS } from '@/shared/constants/pageEndpoints.js';
-	import { LOYALTY_LEVELS } from '@/shared/features/loyalty/data/loyaltyData.js';
+	import {
+		LOYALTY_LEVELS,
+		LOYALTY_MEMBER_DISCOUNT
+	} from '@/shared/features/loyalty/data/loyaltyData.js';
 
 	// TYPES
 	import type { FunctionReturnType } from 'convex/server';
@@ -51,17 +54,23 @@
 				<Badge variant="secondary">
 					{reward
 						? m['BenefitsPage.BenefitsLevelItem.level']({ level: reward.level })
-						: m['BenefitsPage.BenefitsSummary.notMember']()}
+						: m['BenefitsPage.BenefitsSummary.member']()}
 				</Badge>
 			</div>
 
-			{#if reward}
-				<div class="flex flex-col gap-6">
+			<!-- Every signed-in member has the member discount; levels only add services. -->
+			<div class="flex flex-col gap-6">
+				<div class="flex flex-col gap-2">
 					<p class="flex items-start leading-none font-semibold tracking-tighter tabular-nums">
-						<span class="text-8xl sm:text-9xl">{reward.discount}</span>
+						<span class="text-8xl sm:text-9xl">{LOYALTY_MEMBER_DISCOUNT}</span>
 						<span class="mt-2 text-4xl sm:mt-4 sm:text-5xl">%</span>
 					</p>
+					<p class="text-sm text-muted-foreground">
+						{m['BenefitsPage.BenefitsSummary.memberDiscount']()}
+					</p>
+				</div>
 
+				{#if reward}
 					<div class="flex flex-col gap-3">
 						<p class="font-medium">{m['BenefitsPage.BenefitsSummary.levelRewards']()}</p>
 						<ul class="flex flex-col gap-2.5 text-sm">
@@ -78,19 +87,12 @@
 							{/if}
 						</ul>
 					</div>
-				</div>
-			{:else}
-				<div class="flex flex-col gap-3">
-					<h3 class="max-w-md text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-						{benefits.qualifyingStays === 0
-							? m['BenefitsPage.BenefitsSummary.startTitle']()
-							: m['BenefitsPage.BenefitsSummary.returningTitle']()}
-					</h3>
+				{:else}
 					<p class="max-w-md text-sm leading-6 text-muted-foreground">
 						{m['BenefitsPage.BenefitsSummary.startDescription']()}
 					</p>
-				</div>
-			{/if}
+				{/if}
+			</div>
 
 			<div
 				class="mt-auto flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
@@ -121,8 +123,7 @@
 						<p class="text-sm font-medium text-balance">
 							{m['BenefitsPage.BenefitsSummary.nextLevel']({
 								stays: Math.max(0, next.stays - benefits.qualifyingStays),
-								level: next.level,
-								percent: next.discount
+								level: next.level
 							})}
 						</p>
 						<Progress

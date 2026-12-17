@@ -5,6 +5,9 @@
 	// COMPONENTS
 	import { Badge } from '@/components/ui/badge/index.js';
 
+	// DATA
+	import { LOYALTY_MEMBER_DISCOUNT } from '@/shared/features/loyalty/data/loyaltyData.js';
+
 	// TYPES
 	import type { LoyaltyTier } from '@/shared/features/loyalty/types/loyaltyTypes.js';
 
@@ -65,20 +68,15 @@
 			{/if}
 		</div>
 
-		<div class="flex flex-col gap-1">
-			<p class="flex items-start leading-none font-semibold tracking-tighter tabular-nums">
-				<span class="text-6xl">{tier.discount}</span>
-				<span class="mt-1 text-2xl">%</span>
-			</p>
-			<p class="text-sm text-muted-foreground">{m['BenefitsPage.BenefitsLevelItem.discount']()}</p>
-		</div>
-
 		<p class="text-xs text-muted-foreground">
 			{m['BenefitsPage.BenefitsLevelItem.threshold']({ stays: tier.stays })}
 		</p>
 	</div>
 
 	<ul class="flex flex-1 flex-col gap-3 border-t border-dashed p-5 text-sm sm:p-6">
+		{@render included(
+			m['BenefitsPage.BenefitsLevelItem.memberDiscount']({ discount: LOYALTY_MEMBER_DISCOUNT })
+		)}
 		{@render included(m['BenefitsPage.BenefitsLevelItem.parking']())}
 
 		{#if hasBreakfast}

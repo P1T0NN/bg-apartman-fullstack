@@ -3,7 +3,7 @@ import { calculateDiscountedPrice } from '../../accommodations/utils/calculateAc
 import { calculateStayPricing } from '../../bookings/utils/calculateStayPricing.js';
 
 // DATA
-import { LOYALTY_LEVELS } from '../data/loyaltyData.js';
+import { LOYALTY_LEVELS, LOYALTY_MEMBER_DISCOUNT } from '../data/loyaltyData.js';
 
 // TYPES
 import type {
@@ -23,10 +23,10 @@ export function calculateLoyaltyQuote(
 	guests: number,
 	discountMode: LoyaltyDiscountMode | null
 ) {
+	// Level 0 is a signed-in member without earned services; anonymous guests arrive with null services.
 	const reward = LOYALTY_LEVELS.find((tier) => tier.level === level);
-	const eligible =
-		!pricing.monthlyRental && reward !== undefined && services !== null && discountMode !== null;
-	const loyaltyBps = reward ? reward.discount * 100 : 0;
+	const eligible = !pricing.monthlyRental && services !== null && discountMode !== null;
+	const loyaltyBps = LOYALTY_MEMBER_DISCOUNT * 100;
 	const loyaltyWins = eligible && loyaltyBps >= pricing.discountBps;
 
 	const finalPricing: NightlyPricing = eligible
@@ -59,20 +59,20 @@ export function calculateLoyaltyQuote(
 		const propertySavingsMinor = usesPropertyDiscount
 			? original.totalMinor - property.totalMinor
 			: 0;
-		const breakfast = services.breakfast ? reward.breakfast : 'none';
+		const breakfast = services.breakfast && reward ? reward.breakfast : 'none';
 
 		benefits = {
-			level: reward.level,
+			level,
 			discountMode,
 			propertyDiscountBps: usesPropertyDiscount ? pricing.discountBps : 0,
 			loyaltyDiscountBps: discountMode === 'stack' || loyaltyWins ? loyaltyBps : 0,
 			propertySavingsMinor,
 			loyaltySavingsMinor: original.totalMinor - propertySavingsMinor - stayPricing.totalMinor,
-			parking: services.parking && reward.parking,
+			parking: services.parking && (reward?.parking ?? false),
 			breakfast,
 			breakfastGuests:
 				breakfast === 'all' ? guests : breakfast === 'up_to_two' ? Math.min(2, guests) : 0,
-			spa: services.spa && reward.spa
+			spa: services.spa && (reward?.spa ?? false)
 		};
 	}
 
