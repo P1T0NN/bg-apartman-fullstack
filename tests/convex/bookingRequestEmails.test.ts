@@ -1292,3 +1292,56 @@ test('date prices enforce ownership, ranges, amounts and nightly listings withou
 	).rejects.toMatchObject({ data: { code: 'INVALID_DATE_PRICE' } });
 	expect(await t.run((ctx) => ctx.db.query('accommodationDatePrices').collect())).toEqual([]);
 });
+
+const setNewYearPrices =
+	api.tables.accommodationDatePrices.mutations.setNewYearPrices.setNewYearPrices;
+
+test('New Year prices update every nightly listing a host owns in batches, and reset them', async () => {
+	const { t, host, accommodationId, drain } = await setup();
+	const owner = t.withIdentity({ subject: host._id });
+	const original = await t.run((ctx) => ctx.db.get('accommodations', accommodationId));
+	if (!original) throw new Error('Missing accommodation');
+	const { _id, _creationTime, ...listing } = original;
+	// 102 nightly listings force a scheduled second batch; the others must stay untouched.
+	const skippedIds = await t.run(async (ctx) => {
+		for (let i = 0; i < 101; i++) await ctx.db.insert('accommodations', listing);
+		return Promise.all([
+			ctx.db.insert('accommodations', {
+				...listing,
+				monthlyRental: {
+					pricePerMonthMinor: 85050,
+					whiteCardProvided: true,
+					contractRequirement: 'optional'
+				}
+			}),
+			ctx.db.insert('accommodations', { ...listing, status: 'deleted' }),
+			ctx.db.insert('accommodations', { ...listing, ownerId: 'another-host' })
+		]);
+	});
+
+	await expect(owner.mutation(setNewYearPrices, { pricePerNightMinor: 0 })).rejects.toMatchObject({
+		data: { code: 'INVALID_DATE_PRICE' }
+	});
+	expect(await owner.mutation(setNewYearPrices, { pricePerNightMinor: 25000 })).toEqual({
+		updated: 100,
+		isDone: false
+	});
+	await drain();
+	const rows = await t.run((ctx) => ctx.db.query('accommodationDatePrices').take(200));
+	expect(rows).toHaveLength(102);
+	expect(rows.every((row) => row.date === '2026-12-31' && row.pricePerNightMinor === 25000)).toBe(
+		true
+	);
+	expect(rows.some((row) => skippedIds.includes(row.accommodationId))).toBe(false);
+
+	// A second run updates in place instead of duplicating the night.
+	await owner.mutation(setNewYearPrices, { pricePerNightMinor: 30000 });
+	await drain();
+	const updated = await t.run((ctx) => ctx.db.query('accommodationDatePrices').take(200));
+	expect(updated).toHaveLength(102);
+	expect(updated.every((row) => row.pricePerNightMinor === 30000)).toBe(true);
+
+	await owner.mutation(setNewYearPrices, { pricePerNightMinor: null });
+	await drain();
+	expect(await t.run((ctx) => ctx.db.query('accommodationDatePrices').take(1))).toEqual([]);
+});

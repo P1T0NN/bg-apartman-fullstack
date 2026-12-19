@@ -107,8 +107,11 @@ import type * as tables_accommodationBlockedDates_queries_fetchMyAccommodationCa
 import type * as tables_accommodationBlockedDates_validators_accommodationBlockedDatesValidators from "../tables/accommodationBlockedDates/validators/accommodationBlockedDatesValidators.js";
 import type * as tables_accommodationDatePrices_helpers_getAccommodationDatePrices from "../tables/accommodationDatePrices/helpers/getAccommodationDatePrices.js";
 import type * as tables_accommodationDatePrices_helpers_updateDatePrices from "../tables/accommodationDatePrices/helpers/updateDatePrices.js";
+import type * as tables_accommodationDatePrices_helpers_updateOwnerNewYearPrices from "../tables/accommodationDatePrices/helpers/updateOwnerNewYearPrices.js";
+import type * as tables_accommodationDatePrices_internalMutations_continueNewYearPrices from "../tables/accommodationDatePrices/internalMutations/continueNewYearPrices.js";
 import type * as tables_accommodationDatePrices_mutations_resetDatePrices from "../tables/accommodationDatePrices/mutations/resetDatePrices.js";
 import type * as tables_accommodationDatePrices_mutations_setDatePrices from "../tables/accommodationDatePrices/mutations/setDatePrices.js";
+import type * as tables_accommodationDatePrices_mutations_setNewYearPrices from "../tables/accommodationDatePrices/mutations/setNewYearPrices.js";
 import type * as tables_accommodationFeePayments_actions_createFeeCheckout from "../tables/accommodationFeePayments/actions/createFeeCheckout.js";
 import type * as tables_accommodationFeePayments_actions_refreshFeePayment from "../tables/accommodationFeePayments/actions/refreshFeePayment.js";
 import type * as tables_accommodationFeePayments_aggregates_flatFeeRevenueAggregate from "../tables/accommodationFeePayments/aggregates/flatFeeRevenueAggregate.js";
@@ -366,8 +369,11 @@ declare const fullApi: ApiFromModules<{
   "tables/accommodationBlockedDates/validators/accommodationBlockedDatesValidators": typeof tables_accommodationBlockedDates_validators_accommodationBlockedDatesValidators;
   "tables/accommodationDatePrices/helpers/getAccommodationDatePrices": typeof tables_accommodationDatePrices_helpers_getAccommodationDatePrices;
   "tables/accommodationDatePrices/helpers/updateDatePrices": typeof tables_accommodationDatePrices_helpers_updateDatePrices;
+  "tables/accommodationDatePrices/helpers/updateOwnerNewYearPrices": typeof tables_accommodationDatePrices_helpers_updateOwnerNewYearPrices;
+  "tables/accommodationDatePrices/internalMutations/continueNewYearPrices": typeof tables_accommodationDatePrices_internalMutations_continueNewYearPrices;
   "tables/accommodationDatePrices/mutations/resetDatePrices": typeof tables_accommodationDatePrices_mutations_resetDatePrices;
   "tables/accommodationDatePrices/mutations/setDatePrices": typeof tables_accommodationDatePrices_mutations_setDatePrices;
+  "tables/accommodationDatePrices/mutations/setNewYearPrices": typeof tables_accommodationDatePrices_mutations_setNewYearPrices;
   "tables/accommodationFeePayments/actions/createFeeCheckout": typeof tables_accommodationFeePayments_actions_createFeeCheckout;
   "tables/accommodationFeePayments/actions/refreshFeePayment": typeof tables_accommodationFeePayments_actions_refreshFeePayment;
   "tables/accommodationFeePayments/aggregates/flatFeeRevenueAggregate": typeof tables_accommodationFeePayments_aggregates_flatFeeRevenueAggregate;

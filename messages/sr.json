@@ -2401,6 +2401,22 @@
 			"free": "Besplatno",
 			"noFees": "Nema naknada platforme",
 			"forever": "Zauvek"
+		},
+		"MyAccommodationsNewYearPrice": {
+			"title": "Cena za Novu godinu · 31. decembar {year}.",
+			"description": "Postavite jednu cenu noćenja za 31. decembar za sve Vaše apartmane odjednom. Mesečni zakupi se preskaču, popust oglasa i članski popusti gostiju i dalje važe, a postojeće rezervacije zadržavaju svoju cenu.",
+			"priceLabel": "Cena noćenja (EUR)",
+			"apply": "Primeni na sve apartmane",
+			"reset": "Vrati redovne cene",
+			"confirmSetTitle": "Postaviti {price} za 31. decembar {year}. za sve Vaše apartmane?",
+			"confirmSetDescription": "Ovim se menja cena za 31. decembar u svakom Vašem apartmanu sa noćenjem, uključujući cenu koju ste ranije postavili u kalendaru.",
+			"confirmResetTitle": "Vratiti redovne cene za 31. decembar {year}. u svim Vašim apartmanima?",
+			"confirmResetDescription": "Svaki Vaš apartman sa noćenjem vraća se na redovnu ili vikend cenu za 31. decembar.",
+			"cancel": "Otkaži",
+			"confirm": "Da, primeni",
+			"setSuccess": "Novogodišnja cena je postavljena za {count} apartmana.",
+			"resetSuccess": "Za 31. decembar vraćene su redovne cene u {count} apartmana.",
+			"successLarge": "Ažuriramo sve Vaše apartmane. Ovo će biti gotovo za nekoliko trenutaka."
 		}
 	},
 	"MyAccommodationPage": {

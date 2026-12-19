@@ -11,6 +11,7 @@
 	// COMPONENTS
 	import MyAccommodationItem from '@/components/pages/(protected)/host/my-accommodations/my-accommodation-item.svelte';
 	import MyAccommodationsHeader from '@/components/pages/(protected)/host/my-accommodations/my-accommodations-header.svelte';
+	import MyAccommodationsNewYearPrice from '@/components/pages/(protected)/host/my-accommodations/my-accommodations-new-year-price.svelte';
 	import MyAccommodationItemLoading from '@/components/pages/(protected)/host/my-accommodations/loading/my-accommodation-item-loading.svelte';
 	import DataTable from '@/components/ui/custom-components/data-table/data-table.svelte';
 	import { TableHead } from '@/components/ui/table/index.js';
@@ -55,6 +56,9 @@
 {#snippet listHeader()}
 	<div class="flex flex-col gap-4">
 		<MyAccommodationsHeader {total} showTotal={!isFiltering} />
+		{#if total !== 0 || isFiltering}
+			<MyAccommodationsNewYearPrice />
+		{/if}
 		<div class="flex flex-wrap items-center gap-2">
 			<SearchInput
 				bind:value={search.value}

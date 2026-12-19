@@ -2401,6 +2401,22 @@
 			"free": "Free",
 			"noFees": "No platform fees",
 			"forever": "Forever"
+		},
+		"MyAccommodationsNewYearPrice": {
+			"title": "New Year's Eve price · 31 December {year}",
+			"description": "Set one nightly price for 31 December on all your apartments at once. Monthly rentals are skipped, your listing discount and guest member discounts still apply, and existing bookings keep their price.",
+			"priceLabel": "Price per night (EUR)",
+			"apply": "Apply to all apartments",
+			"reset": "Reset to regular prices",
+			"confirmSetTitle": "Set {price} for 31 December {year} on all your apartments?",
+			"confirmSetDescription": "This replaces the 31 December price on every nightly apartment you own, including any price you set there before in the calendar.",
+			"confirmResetTitle": "Reset 31 December {year} on all your apartments?",
+			"confirmResetDescription": "Every nightly apartment you own goes back to its regular or weekend price for 31 December.",
+			"cancel": "Cancel",
+			"confirm": "Yes, apply",
+			"setSuccess": "New Year's Eve price set on {count} apartments.",
+			"resetSuccess": "31 December reset to regular prices on {count} apartments.",
+			"successLarge": "Updating all your apartments. This finishes in a few moments."
 		}
 	},
 	"MyAccommodationPage": {
